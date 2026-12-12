@@ -6,38 +6,63 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.prepare.outputs.artifact }}
+      checksums: ${{ steps.prepare.outputs.checksums }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test and build static files
+        id: prepare
+        run: |
+          npm test
+          npm run build
+          cd dist
+          {
+            echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT"
+            echo 'checksums<<END'
+            sha256sum index.html zh-Hans/index.html work/index.html site.js style.css sculpture.js assets/anim0.mp4
+            echo END
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ steps.prepare.outputs.artifact }}
+          path: dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Prepare static files
-        run: npm test && npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
       - name: Publish site
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
       - name: Verify the live site over HTTPS
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
         run: |
-          for file in index.html zh-Hans/index.html work/index.html site.js style.css sculpture.js assets/anim0.mp4; do
+          test -n "$CHECKSUMS"
+          while read -r hash file; do
             path="${file%index.html}"
             url="https://kitafold.com/${path}?v=${GITHUB_SHA}"
             for attempt in {1..10}; do
-              if curl -fsS --max-time 15 -o "$RUNNER_TEMP/live" "$url" && cmp -s "dist/$file" "$RUNNER_TEMP/live"; then
+              if curl -fsS --max-time 15 -o live "$url" && echo "$hash  live" | sha256sum -c --status; then
                 echo "Verified https://kitafold.com/$path against $file"
                 break
               fi
@@ -47,4 +72,4 @@ jobs:
               fi
               sleep 6
             done
-          done
+          done <<< "$CHECKSUMS"
