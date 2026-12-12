@@ -1,3 +1,4 @@
+import { traditional, southeastAsia, international } from './regions.mjs'
 export const locales = {
   en: 'English',
   'zh-Hans': '简体中文',
@@ -7,11 +8,14 @@ export const locales = {
   id: 'Bahasa Indonesia',
 }
 export const copy = Object.fromEntries(Object.keys(locales).map((lang) => [lang, {}]))
-export function add(rows) {
+function add(rows, languages = Object.keys(locales)) {
   for (const row of rows.trim().split('\n')) {
     const [key, ...values] = row.split('|')
-    if (values.length !== 6 || key in copy.en) throw Error(row)
-    Object.keys(locales).forEach((lang, i) => (copy[lang][key] = values[i]))
+    if (values.length !== languages.length || !values.every(Boolean)) throw Error(row)
+    languages.forEach((lang, i) => {
+      if (key in copy[lang]) throw Error('Duplicate translation: ' + lang + '/' + key)
+      copy[lang][key] = values[i]
+    })
   }
 }
 add(`
@@ -122,3 +126,18 @@ neon|Using neon on screen|如何使用荧光绿|Neon pada skrin|蛍光色の使�
 neonD|Neon green is hard to read on white. Put black text on a green surface and check the result in grayscale. The action should stay easy to find.|荧光绿文字在白底上难以阅读。将黑字放在绿底上，用灰阶检查操作入口是否依然清晰。|Teks hijau neon sukar dibaca pada putih. Gunakan teks hitam di atas hijau dan semak dalam skala kelabu.|白地に蛍光色の文字は読みにくいため、緑地に黒文字を置き、グレー表示で視認性を確認します。|흰 바탕에 네온 글자는 읽기 어렵습니다. 녹색 위에 검은 글씨를 놓고 흑백으로 확인하세요.|Hijau neon sulit dibaca di atas putih. Gunakan teks hitam di atas hijau dan periksa dalam skala abu-abu.
 refs|Visual references · Cuberto|视觉参考 · Cuberto|Rujukan visual · Cuberto|参考作品 · Cuberto|디자인 참고 · Cuberto|Referensi visual · Cuberto
 `)
+
+function include(names, rows) {
+  const languages = Object.keys(names)
+  Object.assign(locales, names)
+  for (const lang of languages) copy[lang] = {}
+  add(rows, languages)
+  for (const lang of languages) {
+    for (const key of Object.keys(copy.en)) {
+      if (!copy[lang][key]) throw Error('Missing translation: ' + lang + '/' + key)
+    }
+  }
+}
+include({ 'zh-HK': '繁體中文（香港）', 'zh-TW': '繁體中文（台灣）' }, traditional)
+include({ vi: 'Tiếng Việt', th: 'ภาษาไทย', km: 'ភាសាខ្មែរ' }, southeastAsia)
+include({ es: 'Español', fr: 'Français', de: 'Deutsch', 'pt-BR': 'Português (Brasil)' }, international)

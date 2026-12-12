@@ -4,6 +4,29 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter-vietnamese.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Sans Thai';
+  src: url(assets/thai.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Khmer';
+  src: url(assets/khmer.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
 :root {
   --green: #a3ff19;
   --ink: #10110f;
@@ -25,6 +48,8 @@ body {
   background: var(--paper);
   font:
     460 clamp(16px, 1.15vw, 21px) / 1.42 Inter,
+    'Noto Sans Thai',
+    'Noto Sans Khmer',
     'Noto Sans CJK SC',
     sans-serif;
   letter-spacing: -0.032em;
@@ -247,8 +272,11 @@ summary::-webkit-details-marker {
   display: none;
 }
 .langs summary {
-  gap: 0.38em;
+  gap: 0.46em;
   padding: 10px 0;
+}
+.langs b {
+  font-weight: 550;
 }
 .langs i {
   width: 7px;
@@ -262,23 +290,155 @@ summary::-webkit-details-marker {
   transform: rotate(225deg);
   margin-top: 3px;
 }
-.langs div {
+.flag {
+  flex: 0 0 auto;
+  border-radius: 3px;
+  width: 24px;
+  height: 18px;
+  outline: 1px solid #0001;
+  outline-offset: -1px;
+}
+.language-panel {
+  width: min(455px, 90vw);
   position: absolute;
   right: 0;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 12px 50px #1112;
-  padding: 8px;
-  min-width: 155px;
-  animation: rise 0.35s var(--ease);
+  top: calc(100% + 7px);
+  background: #fff;
+  border: 1px solid #0001;
+  border-radius: 21px;
+  box-shadow: 0 12px 55px #1112;
+  padding: 12px;
+  animation: rise 0.32s var(--ease);
+  font-size: 15px;
+  font-weight: 490;
+  letter-spacing: -0.018em;
+  line-height: 1.45;
+}
+.language-panel label {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #f3f4f0;
+  padding: 0 14px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.language-panel label:focus-within {
+  box-shadow: inset 0 0 0 1px #93978d;
+}
+.language-panel input {
+  height: 46px;
+  font-size: 16px;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+.language-scroll {
+  max-height: min(454px, 100dvh - 195px);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.native-languages,
+.more-languages div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
 }
 .langs a {
-  display: block;
-  padding: 0.64em 0.85em;
-  border-radius: 9px;
+  display: flex;
+  gap: 0.68em;
+  padding: 0.6em 0.65em;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
 }
-.langs a:hover {
-  background: #eee;
+.langs a:hover,
+.langs a:focus-visible {
+  background: #eef0eb;
+  outline-offset: -2px;
+}
+.langs [aria-current] {
+  background: #ecffd1;
+}
+.langs [aria-current] span {
+  color: #111;
+  border-radius: 50%;
+  font-size: 13px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  text-align: center;
+  line-height: 20px;
+  background: var(--green);
+}
+.langs a span {
+  margin-left: auto;
+  color: #63685d;
+}
+.langs a small {
+  display: block;
+  color: #676963;
+  font-size: 12px;
+}
+.more-languages h3 {
+  position: sticky;
+  top: 0;
+  padding: 14px 10px 10px;
+  margin-top: 8px;
+  background: white;
+  border-top: 1px solid #e0e1dd;
+  color: #545652;
+  font-size: 14px;
+  letter-spacing: -0.018em;
+}
+.language-scroll p {
+  padding: 22px 10px;
+  text-align: center;
+}
+@media (max-width: 740px) {
+  .langs {
+    position: static;
+  }
+  .language-panel {
+    right: 0;
+    top: 94%;
+    width: min(455px, 100%);
+    padding: 9px;
+  }
+  .language-scroll {
+    max-height: min(60svh, 100dvh - 153px);
+  }
+  .langs summary b {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  header .pill .arrow {
+    display: none;
+  }
+  header .actions {
+    gap: 0.45em;
+  }
+  header .langs summary i {
+    display: none;
+  }
+}
+.language-panel output {
+  color: #61655d;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 455px) {
+  .native-languages,
+  .more-languages div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .langs a {
+    min-height: 44px;
+    padding: 0.45em 0.7em;
+  }
 }
 .hero {
   position: relative;
@@ -1474,18 +1634,12 @@ progress {
   .actions {
     gap: 0.85em;
   }
-  .langs summary svg {
-    display: none;
-  }
   header .pill {
     padding: 0.85em 1.08em;
     gap: 0.48em;
   }
   #menu {
     width: 27px;
-  }
-  .langs div {
-    right: -2em;
   }
   .hero {
     display: flex;
@@ -1693,6 +1847,53 @@ progress {
   }
   .project strong {
     margin-top: 0.5em;
+  }
+}
+html:is(:lang(es), :lang(de), :lang(fr), :lang(pt)) .hero h1 {
+  font-size: min(7vw, 135px);
+}
+@media (max-width: 740px) {
+  html:is(:lang(es), :lang(de), :lang(fr), :lang(pt)) .hero h1 {
+    font-size: 13.4vw;
+  }
+}
+@media (max-width: 960px) {
+  html:is(:lang(es), :lang(de), :lang(fr), :lang(pt)) .cta {
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+}
+/* Leave space for script-specific vowel signs above and below the baseline. */
+html:is(:lang(km), :lang(th)) body {
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+html:is(:lang(km), :lang(th)) :is(h1, h2, h3, .hero h1, .project strong, #services summary, .journal) {
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+}
+html:is(:lang(km), :lang(th)) :is(.pill, .under, .hero p, .intro p, .demos p, .feature p) {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.hero h1:lang(th),
+.hero h1:lang(km) {
+  font-size: min(7.2vw, 138px);
+}
+:lang(vi) .hero h1 {
+  line-height: 1.16;
+}
+html:lang(vi) :is(h1, h2, h3) {
+  line-height: 1.21;
+}
+@media (max-width: 740px) {
+  .hero h1:lang(th),
+  .hero h1:lang(km) {
+    font-size: 13vw;
+  }
+  html:is(:lang(km), :lang(th)) .cta {
+    flex-wrap: wrap;
+    gap: 1em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2007,9 +2208,6 @@ progress {
     opacity: 0;
     transform: translateY(36%) rotate(-20deg);
   }
-}
-@view-transition {
-  navigation: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
   .arriving:after {

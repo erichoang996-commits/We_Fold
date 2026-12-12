@@ -4,10 +4,10 @@ from playwright.sync_api import sync_playwright
 import json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
 site='http://127.0.0.1:3000/'
-languages=['en','zh-Hans','ms','ja','ko','id']
+languages=['en','zh-Hans','ms','ja','ko','id','zh-HK','zh-TW','vi','th','km','es','fr','de','pt-BR']
 routes=['','work/','services/','lab/','pricing/','studio/','quote/']
 urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
-assert len(set(urls))==42
+assert len(set(urls))==len(languages)*len(routes)
 titles,descriptions=set(),set()
 errors=[]
 with sync_playwright() as p:
@@ -49,6 +49,6 @@ with sync_playwright() as p:
                 if results:errors.append((path,width,results))
         print(lang,'checked',flush=True)
     print(len(titles),'titles',len(descriptions),'descriptions',errors,flush=True)
-    assert len(titles)==len(descriptions)==42
+    assert len(titles)==len(descriptions)==len(languages)*len(routes)
     assert not errors
     b.close()

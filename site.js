@@ -4,6 +4,7 @@ const { t, root, config, quote, lang } = JSON.parse($('#state').textContent)
 const asset = (file) => window.kfOffline?.files[file] || root + 'assets/' + file
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const menu = $('#menu')
+installLanguageMenu()
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open)
   menu.setAttribute('aria-label', open ? t.close : t.menu)

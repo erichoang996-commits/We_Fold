@@ -1,5 +1,6 @@
-import { mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
+import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
 import { copy, locales } from './src/text.mjs'
+import { languageMenu } from './src/languages.mjs'
 import { cover, works } from './src/gallery.mjs'
 import { load } from './tools/finance.mjs'
 import { services, monthly } from './pricing.mjs'
@@ -16,9 +17,13 @@ const arrow = (dir = 'up') =>
 const indexes = (i) => String(i + 1).padStart(2, '0')
 const save = (file, html) => writeFileSync('dist/' + file, html)
 mkdirSync('dist/assets', { recursive: true })
+cpSync('assets/flags', 'dist/assets/flags', { recursive: true })
 for (const file of ['style.css', 'sculpture.js']) copyFileSync(file, 'dist/' + file)
 for (const file of [
   'LICENSE',
+  'thai.woff2',
+  'khmer.woff2',
+  'inter-vietnamese.woff2',
   'k.svg',
   'poster.webp',
   'inter-latin-wght-normal.woff2',
@@ -38,7 +43,14 @@ for (const file of [
   copyFileSync('assets/' + file, 'dist/assets/' + file)
 save(
   'site.js',
-  ['pricing.mjs', 'src/gallery.mjs', 'src/motion.js', 'site.js']
+  [
+    'pricing.mjs',
+    'src/gallery.mjs',
+    'src/motion.js',
+    'src/translate-options.js',
+    'src/language-menu.js',
+    'site.js',
+  ]
     .map((f) => readFileSync(f, 'utf8').replaceAll('export ', ''))
     .join('\n'),
 )
@@ -61,8 +73,7 @@ for (const lang of langs)
       .slice(1, -1)
       .map((p) => `<a href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${t[p]}</a>`)
       .join('')}</nav>
-    <div class="actions"><details class="langs"><summary aria-label="${lang.slice(0, 2).toUpperCase()} · ${locales[lang]}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></svg>${lang.slice(0, 2).toUpperCase()}<i></i></summary>
-    <div>${langs.map((l) => `<a lang="${l}" href="${link(page, l)}">${locales[l]} ${l === lang ? '✓' : ''}</a>`).join('')}</div></details>
+    <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
     ${btn('quote', t.talk)}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
  </header>`
     const hero = `<section class="wrap hero">

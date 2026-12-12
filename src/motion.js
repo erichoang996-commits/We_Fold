@@ -31,7 +31,7 @@ function installWheel(preference) {
       e.shiftKey ||
       e.altKey ||
       $('dialog').open ||
-      e.target.closest('input,textarea,select,aside,[contenteditable]')
+      e.target.closest('input,textarea,select,aside,.langs,[contenteditable]')
     )
       return stop()
 
@@ -87,7 +87,7 @@ function installPointer(preference) {
     const target = document.elementFromPoint(toX, toY)
     if (
       !target ||
-      target.closest('dialog,input,select,textarea,[contenteditable]') ||
+      target.closest('dialog,input,select,textarea,.language-panel,[contenteditable]') ||
       $('dialog').open
     ) {
       return hide()
@@ -205,7 +205,10 @@ function installMotion() {
   }
   if (window.kfOffline?.enter) enter()
   window.addEventListener('pagereveal', (e) => {
-    if (e.viewTransition && !e.activation?.from?.url?.startsWith('about:')) enter()
+    if (!e.viewTransition || e.activation?.from?.url?.startsWith('about:')) return
+    enter()
+    // A second navigation can cancel the snapshot. Show the destination immediately.
+    e.viewTransition.ready.catch(() => document.body.classList.remove('arriving'))
   })
   installWheel(preference)
   installPointer(preference)
@@ -238,14 +241,21 @@ function installMotion() {
   for (const title of $$('.intro h1, #projects h2, .spread h2, #blog h2')) {
     const text = title.firstChild
     if (text.nodeType !== Node.TEXT_NODE || title.closest('aside')) continue
-    const words = text.data.includes(' ') ? text.data.split(' ') : [...text.data]
+    // Keep Thai vowels, tone marks and Khmer consonant clusters attached.
+    const words = ['th', 'km'].includes(lang)
+      ? typeof Intl.Segmenter === 'function'
+        ? [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(text.data)].map((s) => s.segment)
+        : [text.data]
+      : text.data.includes(' ')
+        ? text.data.split(/( +)/)
+        : [...text.data]
     const fragment = document.createDocumentFragment()
-    words.forEach((word, i) => {
+    words.forEach((word) => {
+      if (!word.trim()) return fragment.append(word)
       const span = document.createElement('span')
       span.className = 'slice'
-      span.style.setProperty('--i', i)
+      span.style.setProperty('--i', Math.min(8, fragment.childElementCount))
       span.textContent = word
-      if (i && text.data.includes(' ')) fragment.append(' ')
       fragment.append(span)
     })
     text.replaceWith(fragment)

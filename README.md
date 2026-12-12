@@ -6,13 +6,19 @@
 
 ## 结构
 
-- `index.html` 是模板。入口、页面和元数据来自 `build.mjs`，导航及文案来自 `src/text.mjs`。六个版本使用同一份结构。
+- `index.html` 是模板。入口、页面和元数据来自 `build.mjs`，导航及文案来自 `src/text.mjs` 与 `src/regions.mjs`。15 个站内语言及地区版本共 105 页，均有独立网址。
 - `style.css` 负责排版、响应式布局和动态效果。标志在 `assets/k.svg`，荧光绿为 `#a3ff19`。
 - `src/motion.js` 负责桌面鼠标跟随、滚轮缓动、标题进场、作品悬停预览及首页服务区的自动展开。触屏沿用原生滚动，开启系统减少动态效果后可手动展开服务。页面过渡采用 View Transition API，旧版浏览器沿用正常跳转。
 - `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
 - `src/gallery.mjs` 和 `site.js` 包含作品、体验、交互和询价。真实作品可在这里替换个人实验。工作室参考图来自用户提供的 Cuberto 视频，公开使用前请替换或确认授权。
 - `pricing.mjs` 将公开价格按美分计算。`tools/finance.mjs` 在构建时检查私有成本、毛利下限及汇率。
-- `npm test` 执行计算测试。启动预览后，可用安装了 Playwright 和 Chromium 的 Python 环境运行 `python tests/check.py`、`python tests/interactions.py` 和 `python tests/motion.py`。浏览器脚本使用本环境的 `/usr/bin/chromium`。
+- `npm test` 执行计算测试。启动预览后，可用安装了 Playwright 和 Chromium 的 Python 环境运行 `python tests/check.py`、`python tests/interactions.py`、`python tests/languages.py` 和 `python tests/motion.py`。浏览器脚本使用本环境的 `/usr/bin/chromium`。
+
+## 语言切换
+
+在右上角点击旗帜，可按语言、地区或代码搜索。站内选项由 `src/languages.mjs` 生成，保留当前页面和有效的页内位置，报价与备注留在本标签。香港和台湾分别使用 zh-HK 和 zh-TW。越南语、泰语、高棉语分别使用 vi、th、km。
+
+其余 235 个选项由 `src/translate-options.js` 提供，点击后在新标签页打开 Google Translate。只传送对应英文页面的公开网址，不传送查询参数、报价或表单资料。此部分依赖第三方网络服务及其支持的语种，没有独立的站内 SEO 页面。旗帜代表常用地区，不限定一种语言的使用范围。SVG 图标来自 flag-icons，字体和语言列表的授权说明见 `assets/LICENSE`。
 
 ## 补充报价资料
 

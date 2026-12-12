@@ -4,9 +4,9 @@ from pathlib import Path
 root=Path('dist')
 pages={p.relative_to(root).as_posix():p.read_text() for p in root.rglob('index.html')}
 assets={}
-for path in [*root.glob('*.js'),*root.glob('*.css'),*(root/'assets').glob('*')]:
-    if path.name!='LICENSE':
-        assets[path.name]=[mimetypes.guess_type(str(path))[0],base64.b64encode(path.read_bytes()).decode()]
+for path in [*root.glob('*.js'),*root.glob('*.css'),*(root/'assets').rglob('*')]:
+    if path.is_file() and path.name!='LICENSE':
+        assets[path.relative_to(root/'assets').as_posix() if path.parent!=root else path.name]=[mimetypes.guess_type(str(path))[0],base64.b64encode(path.read_bytes()).decode()]
 data=json.dumps([pages,assets],ensure_ascii=False).replace('<',r'\u003c')
 license=(root/'assets/LICENSE').read_text().replace('--','—')
 doc=r"""<!doctype html>
@@ -25,7 +25,7 @@ for(const [key,[type,data]] of Object.entries(assets)){
  files[key]=blob(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),type)
 }
 function resolveMedia(html){
- return html.replace(/(?:\.\.?\/)*assets\/([a-zA-Z0-9.-]+)/g,(match,name)=>files[name]||match)
+ return html.replace(/(?:\.\.?\/)*assets\/((?:flags\/)?[a-zA-Z0-9.-]+)/g,(match,name)=>files[name]||match)
 }
 files['style.css']=blob(resolveMedia(atob(assets['style.css'][1])),'text/css')
 // Give the offline frame the same page transition as the multi-page build.
