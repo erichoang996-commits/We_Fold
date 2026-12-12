@@ -1,0 +1,54 @@
+"""Run after npm start with Python Playwright and system Chromium."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json,xml.etree.ElementTree as ET
+root=Path('dist').resolve()
+site='http://127.0.0.1:3000/'
+languages=['en','zh-Hans','ms','ja','ko','id']
+routes=['','work/','services/','lab/','pricing/','studio/','quote/']
+urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
+assert len(set(urls))==42
+titles,descriptions=set(),set()
+errors=[]
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/chromium')
+    t=b.new_page(reduced_motion='reduce')
+    t.on('pageerror',lambda e:errors.append(str(e)))
+    t.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
+    for lang in languages:
+        for route in routes:
+            path=('' if lang=='en' else lang+'/')+route
+            t.goto(site+path)
+            t.evaluate('document.fonts.ready')
+            assert t.locator('html').get_attribute('lang')==lang
+            assert t.locator('h1').count()==1
+            canonical=t.locator('[rel=canonical]').get_attribute('href')
+            assert canonical in urls and canonical=='https://kitafold.com/'+path
+            assert json.loads(t.locator('script[type="application/ld+json"]').inner_text())['url']==canonical
+            assert t.locator('[property="og:url"]').get_attribute('content')==canonical
+            alts=t.locator('link[hreflang]').evaluate_all('els=>Object.fromEntries(els.map(e=>[e.hreflang,e.href]))')
+            assert set(alts)==set(languages+['x-default'])
+            for code,url in alts.items():
+                assert url in urls and url=='https://kitafold.com/'+('' if code in ['x-default','en'] else code+'/')+route
+            titles.add(t.title())
+            descriptions.add(t.locator('meta[name=description]').get_attribute('content'))
+            for href in t.locator('a[href]').evaluate_all('els=>els.map(el=>el.href.split(/[?#]/)[0])'):
+                assert href.startswith(site) and (root/href[len(site):]).exists(),href
+            for width in [320,390,768,1024,1440]:
+                t.set_viewport_size(dict(width=width,height=880))
+                results=t.evaluate("""()=>{
+                  const issues=[]
+                  if(document.body.scrollWidth>innerWidth+1)issues.push(document.body.scrollWidth)
+                  for(const el of document.querySelectorAll('header,.hero h1 span,.cta,footer .spread,.row,.project,.feature')){
+                    if(el.getBoundingClientRect().right>innerWidth+1)issues.push(el.className)
+                  }
+                  const nav=document.querySelector('nav')
+                  if(nav.clientWidth&&nav.getBoundingClientRect().right>document.querySelector('.actions').getBoundingClientRect().left)issues.push('navigation')
+                  return issues
+                }""")
+                if results:errors.append((path,width,results))
+        print(lang,'checked',flush=True)
+    print(len(titles),'titles',len(descriptions),'descriptions',errors,flush=True)
+    assert len(titles)==len(descriptions)==42
+    assert not errors
+    b.close()

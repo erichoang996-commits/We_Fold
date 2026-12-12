@@ -1,67 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeFold — Digital design & development agency</title>
-<link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{meta}}
+  <link rel="icon" href="{{root}}assets/k.svg">
+  <link rel="preload" href="{{root}}assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}style.css">
+  {{sculpture}}
+  <script defer src="{{root}}site.js"></script>
 </head>
-<body>
-<svg style="display:none"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
-<header class="wrap">
-<a class="logo" href="#top" aria-label="WeFold home"><svg viewBox="0 0 52 34" fill="currentColor"><path d="M0 2h11l6 19 6-19h10L22 33H10zm24 31L35 2h11L35 33z"/></svg>WeFold</a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav">
-<a href="#services">Services <i></i></a><a href="#projects">Projects</a><a href="#about">About</a><a href="#blog">Blog</a>
-</nav>
-<a class="pill" href="#contact">Contacts <svg><use href="#arrow"/></svg></a>
-</header>
-<main>
-<section class="intro wrap">
-<h1>Digital design &amp;<br>development agency<span>.</span></h1>
-<p>We design and build digital products, brands and websites for companies ready to move beyond the ordinary.</p>
-</section>
-<section class="feature wrap">
-<video muted loop playsinline preload="metadata" poster="assets/poster.webp" src="assets/fold.mp4" aria-hidden="true"></video>
-<div><h2>AI Video<br>Production</h2>
-<p>We create branded films and campaigns with AI, motion design and editing.</p>
-<button class="pill" data-story="motion">Explore <svg><use href="#arrow"/></svg></button></div>
-<button id="play" aria-label="Play animation"></button>
-</section>
-<section id="services" class="inner">
-<div class="split"><small>What we do</small><h3>From the first sketch to the final interaction, we bring design and engineering together.</h3></div>
-<details open><summary>Digital Product Design</summary><p>We map how people use a product, prototype key flows and test them before building a reusable interface system.</p></details>
-<details><summary>Web Design &amp; Development</summary><p>We build responsive websites, from campaign pages to content platforms, with accessible navigation and fast media delivery.</p></details>
-<details><summary>Brand Identity</summary><p>We shape a brand’s voice, wordmark, typography and color palette, then document how to use them in print and on screen.</p></details>
-<details><summary>Creative Development</summary><p>We develop interactive 3D scenes, motion studies and playful transitions that respond to touch and scrolling.</p></details>
-</section>
-<section class="dark" id="projects"><div class="inner">
-<h2>Selected work</h2>
-<div class="grid">
-<button data-story="architecture"><img loading="lazy" src="assets/architecture.webp" alt="Modern apartments at dusk">Real estate — Digital identity</button>
-<button data-story="calendar"><img loading="lazy" src="assets/calendar.webp" alt="Mobile schedule interface">Daily planner — Product design</button>
-<button data-story="drawing"><img loading="lazy" src="assets/drawing.webp" alt="Drawing app on a black laptop">Drawing tools — Website</button>
-<button data-story="people"><img loading="lazy" src="assets/people.webp" alt="HR platform on a tablet">People platform — Brand system</button>
-</div>
-<p class="credit">Design references from Cuberto · Sample portfolio</p>
-</div></section>
-<section class="inner" id="about">
-<h2>Creativity meets<br>technology<span>.</span></h2>
-<img loading="lazy" src="assets/studio.webp" alt="Open design studio, reference via Cuberto">
-<h3>WeFold is an independent team of designers, developers and motion artists. We work alongside founders and product teams to turn early ideas into digital experiences.</h3>
-</section>
-<section class="inner" id="blog"><h2>Blog</h2>
-<button data-story="loop">Designing a seamless loop <svg><use href="#arrow"/></svg></button>
-<button data-story="color">Making neon work on screen <svg><use href="#arrow"/></svg></button>
-</section>
-</main>
-<footer class="dark" id="contact"><div class="inner">
-<small>Contacts</small><h2>Let’s work together<span>.</span></h2>
-<a class="pill" href="mailto:hello@wefold.studio">hello@wefold.studio <svg><use href="#arrow"/></svg></a>
-<a href="#top">Back to top ↑</a>
-</div></footer>
-<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><img hidden alt=""><h3 id="title"></h3><p></p><a href="#contact" class="pill">Get in touch <svg><use href="#arrow"/></svg></a></dialog>
+<body id="top" class="page-{{page}}">
+  {{header}}
+  <main>{{intro}}{{content}}</main>
+  {{footer}}
+  <dialog aria-labelledby="title">
+    <button id="close" aria-label="{{close}}">×</button>
+    <div id="detail"></div>
+  </dialog>
+  <script type="application/json" id="state">{{state}}</script>
 </body>
 </html>

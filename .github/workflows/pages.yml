@@ -1,4 +1,4 @@
-name: Publish WeFold
+name: Publish KitaFold
 on:
   push:
     branches: [main]
@@ -24,12 +24,27 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare static files
-        run: |
-          mkdir public
-          cp -R index.html style.css site.js assets public/
+        run: npm test && npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
       - name: Publish site
         id: deploy
         uses: actions/deploy-pages@v4
+      - name: Verify the live site over HTTPS
+        run: |
+          for file in index.html zh-Hans/index.html work/index.html site.js style.css sculpture.js assets/anim0.mp4; do
+            path="${file%index.html}"
+            url="https://kitafold.com/${path}?v=${GITHUB_SHA}"
+            for attempt in {1..10}; do
+              if curl -fsS --max-time 15 -o "$RUNNER_TEMP/live" "$url" && cmp -s "dist/$file" "$RUNNER_TEMP/live"; then
+                echo "Verified https://kitafold.com/$path against $file"
+                break
+              fi
+              if [ "$attempt" -eq 10 ]; then
+                echo "::error::The live response for $path did not match $file"
+                exit 1
+              fi
+              sleep 6
+            done
+          done

@@ -1,0 +1,67 @@
+"""Pack the built site into one self-contained review file, without publishing."""
+import base64,json,mimetypes,sys
+from pathlib import Path
+root=Path('dist')
+pages={p.relative_to(root).as_posix():p.read_text() for p in root.rglob('index.html')}
+assets={}
+for path in [*root.glob('*.js'),*root.glob('*.css'),*(root/'assets').glob('*')]:
+    if path.name!='LICENSE':
+        assets[path.name]=[mimetypes.guess_type(str(path))[0],base64.b64encode(path.read_bytes()).decode()]
+data=json.dumps([pages,assets],ensure_ascii=False).replace('<',r'\u003c')
+license=(root/'assets/LICENSE').read_text().replace('--','—')
+doc=r"""<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KitaFold · Offline preview</title><style>body{margin:0}iframe{border:0;width:100%;height:100%;position:fixed;inset:0}</style></head>
+<body><iframe title="KitaFold"></iframe>
+<script>
+const [pages,assets]=DATA_HERE
+const frame=document.querySelector('iframe')
+const files={}
+function blob(data,mime){
+ return URL.createObjectURL(new Blob([data],{type:mime}))
+}
+for(const [key,[type,data]] of Object.entries(assets)){
+ if(key==='style.css')continue
+ files[key]=blob(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),type)
+}
+function resolveMedia(html){
+ return html.replace(/(?:\.\.?\/)*assets\/([a-zA-Z0-9.-]+)/g,(match,name)=>files[name]||match)
+}
+files['style.css']=blob(resolveMedia(atob(assets['style.css'][1])),'text/css')
+// Give the offline frame the same page transition as the multi-page build.
+const style=document.createElement('link')
+style.rel='stylesheet'
+style.href=files['style.css']
+document.head.append(style)
+function draw(){
+ if(document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+   document.startViewTransition(()=>new Promise(render))
+ }else render()
+}
+function render(ready){
+ let route=new URL(location.hash.slice(1)||'index.html','https://offline.invalid/')
+ let page=pages[route.pathname.slice(1)]||pages['index.html']
+ page=resolveMedia(page.replace(/(?:\.\.?\/)+(site\.js|style\.css|sculpture\.js)/g,(_,name)=>files[name]))
+ const state=JSON.stringify({files,search:route.search,enter:!!ready}).replace(/</g,'\\u003c')
+ frame.srcdoc=page.replace('<head>','<head><script>window.kfOffline='+state+'<\/script>')
+ frame.onload=()=>{
+   const d=frame.contentDocument
+   document.title=d.title
+   ready?.()
+   if(route.hash)d.getElementById(route.hash.slice(1))?.scrollIntoView()
+   d.addEventListener('click',e=>{
+     const href=e.target.closest('a')?.getAttribute('href')
+     if(!href || /^(https?:|data:|blob:|mailto:)/.test(href))return
+     e.preventDefault()
+     if(href.startsWith('#')){d.getElementById(href.slice(1))?.scrollIntoView();return}
+     const path=new URL(href,route)
+     const to=path.pathname.slice(1)+path.search+path.hash
+     if(location.hash==='#'+to)draw()
+     else location.hash=to
+   })
+ }
+}
+onhashchange=draw
+render()
+</script></body></html>"""
+Path(sys.argv[1]).write_text(doc.replace('DATA_HERE',data)+'\n<!--'+license+'-->')
