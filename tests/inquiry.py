@@ -113,6 +113,11 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         assert p.input_value('#customer')=='' and p.input_value('#reply')==''
         assert not p.locator('input[name=siteType]:checked').count()
         assert p.evaluate('document.body.scrollWidth<=innerWidth')
+        p.goto(site+'zh-Hans/quote/#activate-inbox')
+        expect(p.locator('#activate-form')).to_be_visible()
+        assert p.locator('#activate-form').get_attribute('action')=='https://formsubmit.co/Sales@kitafold.com'
+        assert p.locator('#activate-form').evaluate('f=>Array.from(new FormData(f).keys())')==['_subject','name','message']
+        assert len(submitted)==2
         print(width,'type, extras, contact, restore, retry, email and WhatsApp match, reset OK',flush=True)
         p.close()
     browser.close()

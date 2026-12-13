@@ -453,6 +453,50 @@ function installQuotation(fx) {
     refresh()
   }
   $('#final').onclick = () => form.requestSubmit()
+  // The setup link is a normal HTML form. The page never auto-submits or copies
+  // any fields from the visitor's enquiry into an activation request.
+  function showInboxSetup() {
+    if (config.demo || location.hash !== '#activate-inbox' || pending || provider !== 'FormSubmit')
+      return
+    const mailbox = config.inquiry.split('/').at(-1)
+    if (!mailbox.includes('@')) return
+    const zh = lang.startsWith('zh')
+    open(zh ? '启用询价邮箱' : 'Activate the sales inbox')
+    const description = document.createElement('p')
+    description.textContent = zh
+      ? '仅供 KitaFold 管理员使用。点击下方按钮，在 FormSubmit 完成验证，然后在 ' +
+        mailbox +
+        ' 查找激活邮件并点击 Activate Form。请同时检查垃圾邮件。'
+      : 'For KitaFold administrators. Continue to FormSubmit, complete any verification and select Activate Form in the email sent to ' +
+        mailbox +
+        '. Check your spam folder too.'
+    const setup = document.createElement('form')
+    setup.action = config.inquiry.replace('/ajax/', '/')
+    setup.method = 'post'
+    setup.id = 'activate-form'
+    for (const [name, value] of Object.entries({
+      _subject: 'KitaFold · Sales inbox activation',
+      name: 'KitaFold',
+      message: 'Please activate the kitafold.com project enquiry form. No customer data is included.',
+    })) {
+      const input = document.createElement('input')
+      input.type = 'hidden'
+      input.name = name
+      input.value = value
+      setup.append(input)
+    }
+    const button = document.createElement('button')
+    button.type = 'submit'
+    button.className = 'pill lime follow'
+    button.textContent = zh ? '发送激活邮件 ↗' : 'Send activation email ↗'
+    setup.append(button)
+    setup.onsubmit = () => {
+      button.disabled = true
+    }
+    detail.append(description, setup)
+  }
+  window.addEventListener('hashchange', showInboxSetup)
+  showInboxSetup()
   fx.onchange = refresh
   refresh()
   window.addEventListener('pageshow', (e) => {

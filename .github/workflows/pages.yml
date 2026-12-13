@@ -120,24 +120,21 @@ jobs:
             console.log('::notice::Verified 14 gross USD prices, 8% included. Market '+config.market.date+' via '+config.market.source+' for '+Object.keys(config.market.rates).length+' currencies.')
           } else console.log('::warning::No market snapshot available. Published in inquiry-only mode.')
           JS
-      # Explicitly requested once by the business owner. Scheduled builds and retries never send mail.
-      - name: Request sales inbox activation once
-        if: github.event_name == 'push' && github.run_attempt == '1' && contains(github.event.head_commit.message, '[activate-kita-inbox]')
+      # Only an explicitly marked initial push can initiate the standard form setup.
+      - name: Request sales inbox activation by standard form
+        if: github.event_name == 'push' && github.run_attempt == '1' && contains(github.event.head_commit.message, '[setup-sales-form]')
         run: |
           node --input-type=module <<'JS'
           const origin='https://kitafold.com'
-          const referer=origin+'/zh-Hans/quote/'
           try {
-            const res=await fetch('https://formsubmit.co/ajax/Sales@kitafold.com',{
-              method:'POST', redirect:'error', signal:AbortSignal.timeout(25000),
-              headers:{'Content-Type':'application/json',Accept:'application/json',Origin:origin,Referer:referer},
-              body:JSON.stringify({_subject:'KitaFold · Sales inbox activation',name:'KitaFold',message:'Please activate the kitafold.com project enquiry form. This is a setup request from KitaFold. No customer data is included.'})
+            const res=await fetch('https://formsubmit.co/Sales@kitafold.com',{
+              method:'POST',redirect:'manual',signal:AbortSignal.timeout(20000),
+              headers:{Origin:origin,Referer:origin+'/zh-Hans/quote/',Accept:'text/html'},
+              body:new URLSearchParams({_subject:'KitaFold · Sales inbox activation',name:'KitaFold',message:'Please activate the kitafold.com project enquiry form. No customer data is included.'})
             })
-            const data=await res.json().catch(()=>null)
-            const activation=/activat|verify|confirmation/i.test(data?.message||'')
-            const ok=res.ok&&(data?.success===true||data?.success==='true')
-            if(activation)console.log('::notice::FormSubmit requires inbox activation. Check the sales mailbox. HTTP '+res.status)
-            else if(ok)console.log('::notice::FormSubmit accepted the inbox setup request. HTTP '+res.status)
-            else console.log('::warning::Inbox setup request not confirmed. HTTP '+res.status+'; JSON received '+Boolean(data))
-          } catch(e){ console.log('::warning::Unable to confirm inbox setup. '+e.name) }
+            const text=(await res.text()).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')
+            if (res.ok && /(?:sent.*activat|activat.*(?:sent|email|inbox)|check your (?:email|inbox))/i.test(text)) console.log('::notice::FormSubmit returned the email activation instructions. HTTP '+res.status)
+            else if (res.ok && /successfully submitted|form was submitted/i.test(text)) console.log('::notice::FormSubmit accepted the setup form.')
+            else console.log('::warning::Inbox activation not confirmed. HTTP '+res.status+'; browser verification indicated '+/captcha|challenge|verify you are human|just a moment/i.test(text))
+          }catch(e){console.log('::warning::Unable to confirm inbox setup. '+e.name)}
           JS
