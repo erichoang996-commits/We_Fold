@@ -176,7 +176,16 @@ modal.onclick = (e) => {
   if (e.target === modal) modal.close()
 }
 modal.addEventListener('close', () => detail.replaceChildren())
-function openDemo(key) {
+function openDemo(button) {
+  const key = button.dataset.demo
+  const artwork = button.querySelector('.sample')
+  if (artwork) openExample(key, artwork)
+  else openExperiment(key)
+  $('.feature video')?.pause()
+  modal.showModal()
+  modal.scrollTop = 0
+}
+function openExperiment(key) {
   const ref = !t[key],
     name = ref ? t.refs : t[key]
   const resource = ref
@@ -184,17 +193,14 @@ function openDemo(key) {
     : key === 'kinetic'
       ? `<video src="${asset('fold.mp4')}" poster="${asset('poster.webp')}" muted playsinline loop controls ${reduced ? '' : 'autoplay'}></video>`
       : ''
-  const service = works[key] ? 'web' : ''
+  const service = experiments.includes(key) ? 'web' : ''
   detail.innerHTML = `<h2 id="title">${name}</h2><p>${t[key + 'D'] || ''}</p>${resource}<div id="demo"></div>
     <a class="under follow" href="${quote}${service ? '?add=' + service : ''}">${t.project} ↗</a>`
   if (key === 'poster') editPoster()
   if (key === 'planner') planner()
   if (key === 'book') booking()
-  $('.feature video')?.pause()
-  modal.showModal()
-  modal.scrollTop = 0
 }
-$$('[data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn.dataset.demo)))
+$$('[data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn)))
 function editPoster() {
   const colors = ['#ff562c', '#a3ff19', '#93b2ff', '#e7d9bd']
   let color = colors[0]

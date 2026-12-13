@@ -266,8 +266,8 @@ function installMotion() {
   )) {
     entrances.observe(node)
   }
-  // Decode a preview only after someone actually points to the motion study.
-  const study = $('.project[data-demo=kinetic]')
+  // The moving sculpture lives in the playground. Decode only on hover.
+  const study = $('.demos .kinetic')
   if (study) {
     let film
     study.onpointerenter = (e) => {

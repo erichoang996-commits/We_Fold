@@ -55,7 +55,7 @@ jobs:
             echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT"
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
-              zh-Hans/{services,pricing,quote}/index.html market.json \
+              zh-Hans/{work,services,pricing,quote}/index.html assets/showcase.webp market.json \
               site.js style.css sculpture.js assets/anim0.mp4 assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
             echo END
           } >> "$GITHUB_OUTPUT"

@@ -95,6 +95,13 @@ nextStep|Continue|下一步|Seterusnya|Tiếp tục|ถัดไป|បន្ត
 demo|Test prices and rates · not a live quote|测试价格及汇率 · 非正式报价|Harga dan kadar ujian · bukan sebut harga sebenar|Giá và tỷ giá thử nghiệm · không phải báo giá chính thức|ราคาและอัตราทดลอง ไม่ใช่ใบเสนอราคาจริง|តម្លៃ និងអត្រាសាកល្បង មិនមែនសម្រង់តម្លៃផ្លូវការ|測試價格及匯率 · 非正式報價
 `,
 )
+add(
+  ['ja', 'ko', 'id', 'es', 'fr', 'de', 'pt-BR'],
+  `
+corporate|企業サイト|기업 홈페이지|Situs perusahaan|Web corporativa|Site vitrine|Firmenwebsite|Site institucional
+landing|ランディングページ|랜딩 페이지|Halaman promosi|Página de campaña|Page de campagne|Landingpage|Página de campanha
+`,
+)
 export function billingText(lang) {
   return { ...texts.en, ...texts[lang.startsWith('zh-') && lang !== 'zh-Hans' ? 'zh-Hant' : lang] }
 }

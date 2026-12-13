@@ -20,25 +20,32 @@ function add(rows, languages = Object.keys(locales)) {
 }
 add(`
 home|Home|首页|Utama|ホーム|홈|Beranda
-work|Work|作品|Portfolio|作品|작업|Karya
+work|Demos|示例|Demo|制作例|예시|Demo
 services|Services|服务|Servis|サービス|서비스|Layanan
 pricing|Pricing|价格|Harga|料金|가격|Harga
 lab|Playground|实验室|Interaktif|体験ラボ|실험실|Eksperimen
 studio|Studio|工作室|Studio|スタジオ|스튜디오|Studio
 quote|Get a quote|获取报价|Minta sebut harga|見積もり|견적 받기|Minta penawaran
 talk|Let’s talk|获取报价|Hubungi saya|お問い合わせ|문의하기|Hubungi saya
-view|View work|查看示例|Lihat karya|作品を見る|작업 보기|Lihat karya
+view|Explore demos|查看示例|Lihat demo|制作例を見る|예시 보기|Lihat demo
 design|Web design|网站设计|Reka bentuk|デザインで|디자인으로|Desain yang
 unfold|& SEO.|与 SEO|berlapis.|ひらく。|펼치다.|berkembang.
 intro|I design and build websites, then improve how customers find them through search.|我为个人和企业设计、制作网站，也通过 SEO 帮助顾客在搜索时找到你的服务。|Saya mereka bentuk dan membina laman web serta membantu pelanggan menemui perniagaan anda melalui SEO.|ウェブサイトのデザインと制作から、検索で見つけてもらうための SEO まで対応します。|웹사이트 디자인과 제작부터 검색을 통한 고객 유입을 돕는 SEO까지 함께합니다.|Saya mendesain dan membangun situs web serta membantu pelanggan menemukan bisnis Anda melalui SEO.
 homeTitle|Independent web design and development studio|网站设计、制作与 SEO 优化|Studio reka bentuk dan pembangunan web|ウェブデザインと開発スタジオ|독립 웹 디자인 및 개발 스튜디오|Studio desain dan pengembangan web
-workTitle|Web experiments|网页设计练习|Eksperimen web|ウェブデザインの試作|웹 디자인 실험|Latihan desain web
-workIntro|Explore four interactive design exercises, from a moving sculpture to a booking form. Each runs in your browser.|这里有四个网页交互练习。点开看看动画如何响应鼠标，或试试修改一笔模拟预约。|Cuba empat latihan interaktif dalam pelayar, daripada arca bergerak hingga borang tempahan.|動く彫刻から予約フォームまで、ブラウザで試せる4つのウェブ制作練習です。|움직이는 조형물부터 예약 양식까지, 네 가지 웹 디자인 연습을 브라우저에서 체험하세요.|Coba empat latihan desain interaktif di peramban, dari patung bergerak hingga formulir pemesanan.
+workTitle|Web & SEO demos|建站与 SEO 示例|Demo laman dan SEO|サイト制作とSEOの例|웹사이트와 SEO 예시|Contoh situs dan SEO
+workIntro|Try an online store, a campaign page or a company site. Preview a search result, then get a quote for the services you need.|体验顾客怎样浏览官网、选购商品或报名活动，再看看你的网站在搜索结果中如何显示。选好服务，就能获取报价。|Terokai laman seni bina, cuba membeli-belah atau daftar untuk larian. Lihat juga contoh paparan laman anda dalam hasil carian.|建築事務所のサイトで写真を切り替えたり、商品を選んだり、ランニングの参加登録を試せます。検索結果の表示もプレビューできます。|건축 사무소의 사진을 넘기고 상품을 고르거나 러닝 참가 신청을 체험해 보세요. 검색 결과에 내 사이트가 어떻게 표시될지도 살펴볼 수 있어요.|Jelajahi rumah, coba keranjang belanja, atau daftar lari. Lihat juga contoh tampilan situs Anda di hasil pencarian.
 all|All|全部|Semua|すべて|전체|Semua
-allWork|All demos|全部练习|Semua karya|作品一覧|모든 작업|Semua karya
-motion|Motion|动态设计|Gerakan|モーション|모션|Gerak
-identity|Branding|视觉排版|Penjenamaan|ブランディング|브랜딩|Identitas
-product|Digital product|数字产品|Produk digital|プロダクト|디지털 제품|Produk digital
+allWork|Browse all demos|浏览全部示例|Semua demo|制作例一覧|전체 예시 보기|Semua demo
+sites|Websites|网站设计|Laman web|ウェブサイト|웹사이트|Situs web
+corporateSample|Switch between the exterior and interior of a house in this architecture studio demo.|切换外景与室内照片，看看建筑事务所如何在官网展示一栋住宅。|Beralih antara gambar luar dan dalam rumah di laman contoh studio seni bina ini.|建築事務所のサイト例で、家の外観と内観を切り替えてみましょう。|건축 사무소 사이트 예시에서 주택 외관과 실내 사진을 전환해 보세요.|Beralih antara foto luar dan dalam rumah di contoh situs studio arsitektur ini.
+shopSample|Choose a finish and add headphones to the demo bag. Each colour has its own quantity.|选个颜色，把耳机放入模拟购物袋。每种颜色都能单独调整数量。|Pilih warna dan masukkan fon kepala ke dalam beg demo. Laraskan kuantiti setiap warna.|色を選んでヘッドホンをカートに追加。色ごとに数量を変更できます。|색상을 고르고 헤드폰을 체험용 장바구니에 담아 보세요. 색상별로 수량을 변경할 수 있어요.|Pilih warna dan masukkan headphone ke keranjang demo. Atur jumlah tiap warna.
+landingSample|Pick a distance and try the sign-up. This demo won’t register you for a race.|选择跑步距离，体验活动报名。这里只做模拟，不会提交报名信息。|Pilih jarak dan cuba mendaftar. Demo ini tidak menghantar pendaftaran sebenar.|距離を選んで参加申し込みを体験できます。実際の登録は行われません。|거리를 선택하고 참가 신청을 체험해 보세요. 실제로 등록되지는 않아요.|Pilih jarak dan coba mendaftar. Demo ini tidak mengirim pendaftaran asli.
+seoSample|Edit the page title and description to preview a search result. Search engines may show different text.|修改网页标题和简介，实时预览搜索结果。搜索引擎实际显示的内容可能不同。|Ubah tajuk dan keterangan untuk melihat pratonton hasil carian. Paparan sebenar mungkin berbeza.|ページのタイトルと説明を変更して検索結果をプレビューできます。実際の表示とは異なる場合があります。|페이지 제목과 설명을 바꿔 검색 결과를 미리 보세요. 실제 표시 내용은 다를 수 있어요.|Edit judul dan deskripsi untuk melihat pratinjau hasil pencarian. Tampilan sebenarnya bisa berbeda.
+bag|Add to bag|加入购物袋|Masuk beg|カートに追加|장바구니에 담기|Tambah ke keranjang
+tones|Red,Blue,Black|红色,蓝色,黑色|Merah,Biru,Hitam|レッド,ブルー,ブラック|레드,블루,블랙|Merah,Biru,Hitam
+joinRun|Try signing up|模拟报名|Cuba daftar|申し込み体験|신청 체험|Coba daftar
+signedUp|Demo complete|模拟报名成功|Demo selesai|体験完了|체험 완료|Demo selesai
+description|Description|网页简介|Keterangan|説明文|설명|Deskripsi
 pause|Pause|暂停|Jeda|一時停止|일시 정지|Jeda
 play|Play|播放|Main|再生|재생|Putar
 back|Previous|上一个|Sebelumnya|前へ|이전|Sebelumnya

@@ -21,8 +21,21 @@ with sync_playwright() as pw:
         p.click('#pause')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="work/"]')
-        p.click('[data-filter=product]')
+        p.click('[data-filter=sites]')
         assert p.locator('.project:visible').count()==2
+        p.click('[data-filter=shop]')
+        assert p.locator('.project:visible').count()==1
+        p.click('[data-filter=seo]')
+        assert p.locator('.project:visible').count()==1
+        p.click('[data-filter=all]')
+        assert p.locator('.project:visible').count()==4
+        p.click('[data-demo=shop]')
+        p.click('.variants button:nth-child(2)')
+        p.click('.bag-controls button:last-child')
+        assert p.inner_text('dialog .bag-icon b')=='1'
+        p.click('#close')
+        if width<=960:p.click('#menu')
+        p.click('nav a[href*="lab/"]')
         p.click('[data-demo=planner]')
         p.fill('.new-task input','New layout')
         p.click('.new-task button')
@@ -44,7 +57,6 @@ with sync_playwright() as pw:
         p.click('#cancel')
         assert p.locator('.reserve').count()
         p.click('#close')
-        p.click('[data-filter=all]')
         p.click('[data-demo=poster]')
         p.fill('.editor input','Kita & Fold')
         p.click('.swatches button:nth-child(2)')

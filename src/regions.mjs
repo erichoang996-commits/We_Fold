@@ -1,25 +1,32 @@
 // Each row contains the same key in Hong Kong and Taiwan Traditional Chinese.
 export const traditional = `
 home|首頁|首頁
-work|作品|作品
+work|示範|範例
 services|服務|服務
 pricing|收費|價格
 lab|實驗室|實驗室
 studio|工作室|工作室
 quote|索取報價|取得報價
 talk|聯絡我|聯絡我
-view|瀏覽作品|查看作品
+view|瀏覽示範|查看範例
 design|創意設計|設計靈感
 unfold|逐層展開。|層層展開。
 intro|我為個人及企業設計和製作網站，透過 SEO 讓顧客搜尋服務時更容易找到你。|我為個人和企業設計、製作網站，並透過 SEO 讓顧客搜尋服務時更容易找到你。
 homeTitle|香港繁體中文｜獨立網頁設計及開發工作室|台灣繁體中文｜獨立網站設計與開發工作室
-workTitle|網頁互動示範|網頁設計練習
-workIntro|試玩四個網頁互動練習，由動態雕塑到模擬預約表格。|試試四個網頁互動練習，從動態雕塑到模擬預約表單。
+workTitle|網站與 SEO 示範|網站與 SEO 範例
+workIntro|瀏覽建築事務所網站、試用購物袋或體驗跑步活動報名流程，也可以預覽網站在搜尋結果中的顯示方式。|從建築事務所的官網到路跑報名頁，試試顧客如何瀏覽、選購和報名。你也可以預覽網站出現在搜尋結果的樣子。
 all|全部|全部
-allWork|所有作品|所有作品
-motion|動態設計|動態設計
-identity|品牌形象|品牌識別
-product|數碼產品|數位產品
+allWork|瀏覽所有示範|瀏覽全部範例
+sites|網站設計|網站設計
+corporateSample|切換室外和室內相片，看看建築事務所如何在網站展示住宅。|切換外觀與室內照片，看看建築事務所如何在官網展示一棟住宅。
+shopSample|選擇顏色，將耳機加入模擬購物袋。每種顏色可獨立調整數量。|挑個顏色，將耳機放入模擬購物車。每種顏色都能單獨調整數量。
+landingSample|選擇跑步距離，試用活動報名流程。示範不會提交報名資料。|選擇路跑距離，體驗活動報名。這是模擬流程，不會送出報名資料。
+seoSample|修改網頁標題和簡介，預覽搜尋結果。搜尋器實際顯示的內容可能不同。|修改網頁標題和描述，預覽搜尋結果。搜尋引擎實際顯示的內容可能不同。
+bag|加入購物袋|加入購物車
+tones|紅色,藍色,黑色|紅色,藍色,黑色
+joinRun|模擬報名|模擬報名
+signedUp|模擬報名成功|模擬報名完成
+description|網頁簡介|網頁描述
 pause|暫停|暫停
 play|播放|播放
 back|上一個|上一個
@@ -108,25 +115,32 @@ refs|視覺參考 · Cuberto|視覺參考 · Cuberto
 // Vietnamese, Thai and Khmer.
 export const southeastAsia = `
 home|Trang chủ|หน้าแรก|ទំព័រដើម
-work|Dự án|ผลงาน|ស្នាដៃ
+work|Mẫu|ตัวอย่าง|គំរូ
 services|Dịch vụ|บริการ|សេវាកម្ម
 pricing|Bảng giá|ราคา|តម្លៃ
 lab|Thử nghiệm|ทดลองใช้|សាកល្បង
 studio|Studio|สตูดิโอ|ស្ទូឌីយោ
 quote|Nhận báo giá|ขอใบเสนอราคา|សុំតម្លៃ
 talk|Liên hệ|ติดต่อเรา|ទាក់ទង
-view|Xem dự án|ดูผลงาน|មើលស្នាដៃ
+view|Xem mẫu|ดูตัวอย่าง|មើលគំរូ
 design|Thiết kế|งานออกแบบ|ការរចនា
 unfold|mở lối.|เปิดมิติใหม่|លេចធ្លោ
 intro|Tôi thiết kế, xây dựng website và tối ưu SEO để khách hàng dễ tìm thấy dịch vụ của bạn.|ออกแบบและพัฒนาเว็บไซต์ พร้อมทำ SEO เพื่อให้ลูกค้าค้นหาธุรกิจของคุณเจอง่ายขึ้น|ខ្ញុំរចនា និងបង្កើតគេហទំព័រ ព្រមទាំងធ្វើ SEO ដើម្បីឱ្យអតិថិជនងាយស្វែងរកអាជីវកម្មរបស់អ្នក។
 homeTitle|Studio thiết kế và phát triển website độc lập|สตูดิโอออกแบบและพัฒนาเว็บไซต์อิสระ|ស្ទូឌីយោរចនា និងអភិវឌ្ឍគេហទំព័រឯករាជ្យ
-workTitle|Thử nghiệm web|ตัวอย่างเว็บ|ការសាកល្បងគេហទំព័រ
-workIntro|Thử bốn bài thực hành tương tác, từ hình khối chuyển động đến biểu mẫu đặt lịch.|ลองแบบฝึกหัดเว็บทั้งสี่แบบ ตั้งแต่ประติมากรรมเคลื่อนไหวถึงแบบฟอร์มจอง|សាកល្បងលំហាត់រចនាអន្តរកម្មទាំងបួន ពីរូបចម្លាក់ចលនាដល់ទម្រង់កក់។
+workTitle|Mẫu web và SEO|ตัวอย่างเว็บและ SEO|គំរូគេហទំព័រ និង SEO
+workIntro|Xem nhà, dùng thử giỏ hàng hoặc đăng ký chạy bộ trên các trang mẫu. Bạn cũng có thể xem trước trang của mình trong kết quả tìm kiếm.|ลองชมบ้าน เลือกสินค้า หรือสมัครวิ่งในเว็บตัวอย่าง แล้วดูว่าเว็บไซต์ของคุณอาจปรากฏในผลการค้นหาอย่างไร|សាកមើលផ្ទះ ជ្រើសទំនិញ ឬចុះឈ្មោះរត់នៅលើគេហទំព័រគំរូ។ មើលរបៀបដែលគេហទំព័ររបស់អ្នកអាចបង្ហាញក្នុងលទ្ធផលស្វែងរក។
 all|Tất cả|ทั้งหมด|ទាំងអស់
-allWork|Tất cả dự án|ดูผลงานทั้งหมด|ស្នាដៃទាំងអស់
-motion|Chuyển động|ภาพเคลื่อนไหว|ចលនា
-identity|Thương hiệu|แบรนด์|ម៉ាកយីហោ
-product|Sản phẩm số|ผลิตภัณฑ์ดิจิทัล|ផលិតផលឌីជីថល
+allWork|Xem tất cả mẫu|ดูตัวอย่างทั้งหมด|មើលគំរូទាំងអស់
+sites|Trang web|เว็บไซต์|គេហទំព័រ
+corporateSample|Chuyển giữa ảnh ngoại thất và nội thất trên trang mẫu của một văn phòng kiến trúc.|สลับภาพภายนอกและภายในบ้านบนเว็บไซต์ตัวอย่างของสตูดิโอสถาปัตยกรรม|ប្ដូររវាងរូបខាងក្រៅ និងខាងក្នុងផ្ទះលើគេហទំព័រគំរូរបស់ស្ទូឌីយោស្ថាបត្យកម្ម។
+shopSample|Chọn màu và thêm tai nghe vào giỏ hàng mẫu. Điều chỉnh số lượng cho từng màu.|เลือกสีแล้วใส่หูฟังลงในตะกร้าทดลอง ปรับจำนวนแยกตามสีได้|ជ្រើសពណ៌ និងបន្ថែមកាសទៅកន្ត្រកសាកល្បង។ អាចកែចំនួនតាមពណ៌។
+landingSample|Chọn cự ly và thử đăng ký. Bản mẫu không gửi đăng ký thật.|เลือกระยะทางและลองสมัครวิ่ง ระบบจะไม่ส่งใบสมัครจริง|ជ្រើសចម្ងាយ ហើយសាកចុះឈ្មោះរត់។ នេះជាការសាកល្បងប៉ុណ្ណោះ។
+seoSample|Sửa tiêu đề và mô tả để xem trước kết quả tìm kiếm. Nội dung thực tế có thể khác.|แก้ไขชื่อและคำอธิบายหน้าเว็บเพื่อดูตัวอย่างผลการค้นหา ข้อความจริงอาจแตกต่างออกไป|កែចំណងជើង និងសេចក្ដីពិពណ៌នា ដើម្បីមើលគំរូលទ្ធផលស្វែងរក។ លទ្ធផលពិតអាចខុសគ្នា។
+bag|Thêm vào giỏ|ใส่ตะกร้า|ដាក់ក្នុងកន្ត្រក
+tones|Đỏ,Xanh dương,Đen|แดง,น้ำเงิน,ดำ|ក្រហម,ខៀវ,ខ្មៅ
+joinRun|Thử đăng ký|ลองสมัคร|សាកចុះឈ្មោះ
+signedUp|Đã đăng ký thử|ทดลองสมัครสำเร็จ|សាកចុះឈ្មោះរួចរាល់
+description|Mô tả|คำอธิบาย|សេចក្ដីពិពណ៌នា
 pause|Tạm dừng|หยุดชั่วคราว|ផ្អាក
 play|Phát|เล่น|ចាក់
 back|Trước|ก่อนหน้า|មុន
@@ -215,25 +229,32 @@ refs|Tham khảo hình ảnh · Cuberto|ภาพอ้างอิง · Cubert
 // Spanish, French, German and Brazilian Portuguese.
 export const international = `
 home|Inicio|Accueil|Startseite|Início
-work|Proyectos|Projets|Projekte|Projetos
+work|Demos|Démos|Demos|Demos
 services|Servicios|Services|Leistungen|Serviços
 pricing|Precios|Tarifs|Preise|Preços
 lab|Laboratorio|Labo|Labor|Laboratório
 studio|Estudio|Studio|Studio|Estúdio
 quote|Pedir presupuesto|Demander un devis|Angebot anfragen|Pedir orçamento
 talk|Hablemos|Contact|Kontakt|Contato
-view|Ver proyectos|Voir les projets|Projekte ansehen|Ver projetos
+view|Ver demos|Voir les démos|Demos ansehen|Ver demos
 design|Diseño en|Le design|Design in|Design em
 unfold|movimiento.|se déploie.|Bewegung.|movimento.
 intro|Diseño y desarrollo sitios web y trabajo el SEO para que tus clientes encuentren tus servicios.|Je conçois et développe des sites web et travaille leur référencement pour aider vos clients à vous trouver.|Ich gestalte und entwickle Websites und optimiere sie für Suchmaschinen, damit Kunden Ihr Angebot finden.|Crio e desenvolvo sites e trabalho o SEO para que os clientes encontrem seus serviços.
 homeTitle|Estudio independiente de diseño y desarrollo web|Studio indépendant de design et développement web|Unabhängiges Studio für Webdesign und Entwicklung|Estúdio independente de design e desenvolvimento web
-workTitle|Pruebas web|Essais web|Webexperimente|Experimentos web
-workIntro|Prueba cuatro ejercicios de diseño interactivo, desde una escultura animada hasta un formulario de reserva.|Testez quatre exercices de conception interactive, de la sculpture animée au formulaire de réservation.|Vier interaktive Designübungen zum Ausprobieren, von einer bewegten Skulptur bis zum Buchungsformular.|Teste quatro exercícios de design interativo, da escultura em movimento ao formulário de reserva.
+workTitle|Demos web y SEO|Démos web et SEO|Web- und SEO-Demos|Demos de sites e SEO
+workIntro|Visita una casa, prueba una tienda o inscríbete en una carrera de ejemplo. Descubre cómo podría aparecer tu web en las búsquedas.|Visitez une maison, testez un panier ou simulez une inscription à une course. Découvrez aussi comment votre site pourrait apparaître dans les résultats de recherche.|Erkunde ein Haus, teste den Warenkorb oder simuliere eine Laufanmeldung. Sieh dir auch an, wie deine Seite in der Suche aussehen könnte.|Conheça uma casa, teste o carrinho ou simule uma inscrição em uma corrida. Veja como seu site pode aparecer nas buscas.
 all|Todo|Tout|Alle|Todos
-allWork|Todos los proyectos|Tous les projets|Alle Projekte|Todos os projetos
-motion|Animación|Animation|Animation|Animação
-identity|Marca|Identité|Marke|Marca
-product|Producto digital|Produit numérique|Digitalprodukt|Produto digital
+allWork|Ver todas las demos|Toutes les démos|Alle Demos|Ver todas as demos
+sites|Sitios web|Sites web|Websites|Sites
+corporateSample|Alterna entre el exterior y el interior de una casa en esta web de arquitectura de ejemplo.|Passez de la façade à l’intérieur d’une maison sur ce site de démonstration pour un atelier d’architecture.|Wechsle auf der Beispielseite eines Architekturbüros zwischen Außen- und Innenansicht.|Alterne entre o exterior e o interior de uma casa neste exemplo de site de arquitetura.
+shopSample|Elige un color y añade auriculares a la cesta de prueba. Ajusta la cantidad de cada color.|Choisissez une couleur et ajoutez un casque au panier de démonstration. Ajustez la quantité par couleur.|Wähle eine Farbe und lege den Kopfhörer in den Demo-Warenkorb. Die Menge lässt sich pro Farbe ändern.|Escolha a cor e adicione o fone ao carrinho de teste. Ajuste a quantidade por cor.
+landingSample|Elige una distancia y prueba la inscripción. Es una simulación sin registro real.|Choisissez une distance et testez le formulaire. Aucune inscription réelle ne sera envoyée.|Wähle eine Strecke und teste die Anmeldung. Es erfolgt keine echte Registrierung.|Escolha a distância e teste a inscrição. A simulação não envia dados reais.
+seoSample|Edita el título y la descripción para previsualizar un resultado de búsqueda. El texto real puede variar.|Modifiez le titre et la description pour prévisualiser un résultat de recherche. Le texte affiché peut varier.|Ändere Titel und Beschreibung für eine Vorschau des Suchergebnisses. Die tatsächliche Anzeige kann abweichen.|Edite o título e a descrição para visualizar um resultado de busca. O texto real pode variar.
+bag|Añadir a la cesta|Ajouter au panier|In den Warenkorb|Adicionar ao carrinho
+tones|Rojo,Azul,Negro|Rouge,Bleu,Noir|Rot,Blau,Schwarz|Vermelho,Azul,Preto
+joinRun|Simular inscripción|Tester l’inscription|Anmeldung testen|Simular inscrição
+signedUp|Simulación completada|Simulation terminée|Test abgeschlossen|Simulação concluída
+description|Descripción|Description|Beschreibung|Descrição
 pause|Pausar|Pause|Pause|Pausar
 play|Reproducir|Lecture|Abspielen|Reproduzir
 back|Anterior|Précédent|Zurück|Anterior

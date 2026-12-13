@@ -52,13 +52,13 @@ with sync_playwright() as pw:
     page.wait_for_function("Math.abs(document.querySelector('#projects').getBoundingClientRect().top)<1")
     assert page.locator('header').bounding_box()['y'] < -70
     assert projects.evaluate('el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)') > 40
-    art = page.locator('.project .kinetic')
+    art = page.locator('.project .sample-corporate')
     art.hover()
-    page.wait_for_function("document.querySelector('.kinetic video')?.currentTime>0")
+    page.wait_for_function("getComputedStyle(document.querySelector('.inside')).opacity==='1'")
     assert dot.get_attribute('data-mode') == 'project'
-    page.locator('.project .prints').hover()
-    assert page.locator('.kinetic video').evaluate('v=>v.paused')
-    page.locator('.project .prints').click()
+    page.locator('.project .sample-shop').hover()
+    page.wait_for_function("getComputedStyle(document.querySelector('.inside')).opacity==='0'")
+    page.locator('.project .sample-shop').click()
     page.wait_for_selector('dialog[open]')
     y = page.evaluate('scrollY')
     mouse.wheel(0, 400)
@@ -80,9 +80,15 @@ with sync_playwright() as pw:
     assert not row.evaluate('el=>el.open')
     page.locator('.all-work a').click()
     page.wait_for_url('**/work/index.html')
-    assert page.locator('h1 .slice').count() == 2
+    assert page.locator('h1 .slice').count() == 4
     page.wait_for_function("!document.body.classList.contains('arriving')")
-    print('Section reveal, video hover, dialog, service rows and page change passed', flush=True)
+    page.goto(site+'lab/')
+    assert not page.locator('.kinetic video').count()
+    page.locator('.demos .kinetic').hover()
+    page.wait_for_function("document.querySelector('.kinetic video')?.currentTime>0")
+    page.mouse.move(5, 100)
+    assert page.locator('.kinetic video').evaluate('v=>v.paused')
+    print('Section reveal, gallery and video hover, dialog, service rows and page change passed', flush=True)
     page.close()
 
     touch = load(browser, viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)

@@ -1,7 +1,8 @@
 import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
 import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
-import { cover, works } from './src/gallery.mjs'
+import { cover, experiments } from './src/gallery.mjs'
+import { examples, sampleArt } from './src/showcase.mjs'
 import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
 import { billingText } from './src/billing-text.mjs'
@@ -31,7 +32,7 @@ const path = (lang, page) => (lang === 'en' ? '' : lang + '/') + (page === 'home
 const canonical = (lang, page) => domain + path(lang, page)
 const arrow = (dir = 'up') =>
   `<svg class="arrow ${dir}" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>`
-const indexes = (i) => String(i + 1).padStart(2, '0')
+const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
 cpSync('assets/flags', dataDir + '/assets/flags', { recursive: true })
@@ -43,6 +44,7 @@ for (const file of [
   'inter-vietnamese.woff2',
   'k.svg',
   'poster.webp',
+  'showcase.webp',
   'inter-latin-wght-normal.woff2',
   'fold.mp4',
   'mobile.mp4',
@@ -63,6 +65,7 @@ save(
   [
     'pricing.mjs',
     'src/gallery.mjs',
+    'src/showcase-ui.js',
     'src/motion.js',
     'src/translate-options.js',
     'src/language-menu.js',
@@ -124,14 +127,15 @@ for (const lang of langs)
     </div>
  </section>`
     const filters = (keys) =>
-      `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${t[k]}</button>`).join('')}</div>`
+      `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
     const gallery = `<section id="projects" class="${page === 'home' ? 'dark' : ''}"><div class="wrap block">
-    ${page === 'home' ? `<h2>${t.workTitle}<sup>(04)</sup></h2>` : filters(['motion', 'identity', 'product'])}
-    <div class="works">${Object.entries(works)
+    ${page === 'home' ? `<h2>${t.workTitle}<sup>(${twoDigits(Object.keys(examples).length)})</sup></h2>` : filters([...new Set(Object.values(examples))])}
+    <div class="works">${Object.entries(examples)
       .map(
-        ([key, category]) => `<button class="project" data-kind="${category}" data-demo="${key}">
-    <div aria-hidden="true">${cover(key, t, root)}</div>
-    <strong>${t[key]} ${arrow()}</strong><span>${t[category]}</span></button>`,
+        ([key, category]) => `<button class="project" aria-haspopup="dialog" data-kind="${category}" data-demo="${key}">
+    <div aria-hidden="true">${sampleArt(key)}</div>
+    <strong>${t[key]} ${arrow()}</strong><span>${t.tryIt}</span>
+    ${page === 'work' ? `<small>${t[key + 'Sample']}</small>` : ''}</button>`,
       )
       .join('')}</div>
     ${page === 'home' ? `<div class="all-work">${btn('work', t.allWork, 'outline')}</div>` : ''}
@@ -149,7 +153,7 @@ for (const lang of langs)
     const items = coreServices
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary><small>/ ${indexes(i)}</small>${t[k]}<i></i></summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary><small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i></summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
       )
       .join('')
     const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread">${page === 'home' ? `<h2>${t.servicesTitle}</h2>` : `<a class="under" href="#types">${t.compare} ${arrow('down')}</a>`}${btn(page === 'home' ? 'services' : 'pricing', page === 'home' ? t.services : t.pricing, 'lime')}</div>${items}</div></section>`
@@ -220,7 +224,7 @@ for (const lang of langs)
         <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
         <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
       </aside><pre id="print-quote"></pre></div>`
-    const lab = `<section class="wrap block demos">${['poster', 'planner', 'book', 'kinetic'].map((key, i) => `<div><div aria-hidden="true">${cover(key, t, root)}</div><div><small>/ ${indexes(i)}</small><h2>${t[key]}</h2><p>${t[key + 'D']}</p><button class="pill ink" data-demo="${key}">${t.tryIt}${arrow()}</button></div></div>`).join('')}</section>`
+    const lab = `<section class="wrap block demos">${experiments.map((key, i) => `<div><div aria-hidden="true">${cover(key, t, root)}</div><div><small>/ ${twoDigits(i + 1)}</small><h2>${t[key]}</h2><p>${t[key + 'D']}</p><button class="pill ink" data-demo="${key}">${t.tryIt}${arrow()}</button></div></div>`).join('')}</section>`
     const notes = `<div class="wrap block" id="blog"><h2>${t.journal}</h2>${['loop', 'neon'].map((k) => `<button class="journal" data-demo="${k}">${t[k]}${arrow()}</button>`).join('')}</div>`
     const studio = `<section id="about" class="wrap block"><div class="feature"> <video muted playsinline loop preload="none" poster="${root}assets/poster.webp" src="${root}assets/fold.mp4"></video><div><h2>${t.kinetic}</h2><p>${t.kineticD}</p><button class="pill lime" data-demo="kinetic">${t.tryIt}${arrow()}</button></div><button id="play" class="pause stopped" aria-label="${t.play}"></button></div></section>`
     const refs = `<section class="wrap block"><h3>${t.refs}</h3><div class="refs">${['architecture', 'calendar', 'drawing', 'people', 'studio'].map((k, i) => `<button data-demo="${k}" aria-label="${t.refs} ${i + 1}"><img src="${root}assets/${k}.webp" loading="lazy" alt=""></button>`).join('')}</div></section>`
