@@ -1,16 +1,38 @@
 function installQuotation(fx) {
   const prefix = config.demo ? 'kf-demo-' : 'kf-'
-  const note = $('aside textarea')
+  const note = $('#brief-note')
+  const form = $('#brief-form')
+  const customer = $('#customer'),
+    reply = $('#reply')
   const jump = $('.jump')
   const historyKey = prefix + 'saved-quotes'
+  const siteKeys = [...packages, 'web']
   let selection = {},
+    siteType = '',
     saved = [],
     inView = false
+  let submitted = null,
+    pending = false,
+    attempt = null
+  function chooseSite(key, n = 1) {
+    for (const k of siteKeys) delete selection[k]
+    siteType = key
+    if (siteKeys.includes(key)) selection[key] = n
+  }
   try {
     const items = JSON.parse(sessionStorage.getItem(prefix + 'items')) || {}
-    for (const key of services)
-      if (Number.isInteger(items[key]) && items[key] > 0 && items[key] <= 99) selection[key] = items[key]
+    if (sessionStorage.getItem(prefix + 'site') === 'existing') siteType = 'existing'
+    // Older drafts may have included both a custom site and a package.
+    for (const key of services) {
+      if (!Number.isInteger(items[key]) || items[key] <= 0 || items[key] > 99) continue
+      if (siteKeys.includes(key)) chooseSite(key, items[key])
+      else selection[key] = items[key]
+    }
+    if (!siteType && Object.keys(selection).length) siteType = 'existing'
     note.value = sessionStorage.getItem(prefix + 'note') || ''
+    customer.value = sessionStorage.getItem(prefix + 'customer') || ''
+    reply.value = sessionStorage.getItem(prefix + 'reply') || ''
+    submitted = JSON.parse(sessionStorage.getItem(prefix + 'submitted') || 'null')
   } catch {}
   try {
     const entries = JSON.parse(localStorage.getItem(historyKey))
@@ -27,7 +49,11 @@ function installQuotation(fx) {
   jump.onclick = () => $('aside').scrollIntoView({ block: 'start' })
   const addKey = new URLSearchParams(window.kfOffline?.search || location.search).get('add')
   if (services.includes(addKey)) {
-    selection[addKey] = selection[addKey] || 1
+    if (siteKeys.includes(addKey)) chooseSite(addKey, selection[addKey] || 1)
+    else {
+      if (!siteType) siteType = 'existing'
+      selection[addKey] = selection[addKey] || 1
+    }
     if (!window.kfOffline && location.protocol !== 'file:')
       history.replaceState(null, '', location.pathname + location.hash)
   }
@@ -40,6 +66,9 @@ function installQuotation(fx) {
     const id = 'KF-' + issued.toISOString().replace(/\D/g, '').slice(0, 17)
     const parts = [t.quoteTitle + ' · KitaFold (USD)', fx.date()]
     if (config.demo) parts.unshift(t.demo)
+    if (siteType === 'existing') parts.push(t.existingSite)
+    if (customer.value.trim()) parts.push(t.customerName + '   ' + customer.value.trim())
+    if (reply.value.trim()) parts.push(t.replyTo + '   ' + reply.value.trim())
     const layout = {}
     let html = ''
     for (const g of groups) {
@@ -56,10 +85,12 @@ function installQuotation(fx) {
         html += `<div class="bill-row ${style}"><span>${label}</span><b>${price}${secondary ? `<small>${secondary}</small>` : ''}</b></div>`
       }
       for (const line of lines.filter((l) => l.monthly === g.recurring)) {
-        row(t[line.key] + ' × ' + line.n, line.net, 'line', line.from)
+        row(t[line.key] + ' × ' + line.n, line.included ? line.total : line.net, 'line', line.from)
       }
-      row(t.subtotal, g.subtotal, 'subtotal', g.from)
-      row(t.tax + (g.taxable ? ' ' + fx.rateLabel : ''), g.tax, '', g.from)
+      if (g.usd != null) {
+        row(t.subtotal, g.subtotal, 'subtotal', g.from)
+        row(t.tax + (g.taxable ? ' ' + fx.rateLabel : ''), g.tax, '', g.from)
+      }
       row(t.total, g.usd, 'bill-total', g.from)
       if (g.usd != null && !g.recurring) {
         row(t.deposit, g.deposit, 'deposit', g.from)
@@ -84,6 +115,12 @@ function installQuotation(fx) {
     return {
       id,
       createdAt: issued.toISOString(),
+      siteType,
+      customer: customer.value.trim(),
+      reply: reply.value.trim(),
+      note: note.value.trim(),
+      language: lang,
+      demo: !!config.demo,
       market: config.market,
       code: fx.code,
       items: lines,
@@ -92,7 +129,7 @@ function installQuotation(fx) {
       text,
       layout,
       html,
-      enabled: !!(lines.length || note.value.trim()),
+      enabled: !!lines.length,
     }
   }
   function refresh() {
@@ -100,9 +137,22 @@ function installQuotation(fx) {
     try {
       sessionStorage.setItem(prefix + 'items', JSON.stringify(selection))
       sessionStorage.setItem(prefix + 'note', note.value)
+      sessionStorage.setItem(prefix + 'site', siteType)
+      sessionStorage.setItem(prefix + 'customer', customer.value)
+      sessionStorage.setItem(prefix + 'reply', reply.value)
     } catch {}
-    $('#result').innerHTML = current.html || t.empty
-    jump.textContent = t.estimate + ' (' + current.items.reduce((n, l) => n + l.n, 0) + ') ↓'
+    for (const radio of $$('[name=siteType]')) radio.checked = radio.value === siteType
+    $('.extras-list').disabled = !siteType
+    $('[data-step=extra-services]').disabled = !siteType
+    $('[data-step=brief]').disabled = !current.enabled
+    $('#brief-error').textContent = ''
+    $('#result').innerHTML = current.html || (siteType ? t.pickMore : t.chooseSite)
+    const totals = current.groups.filter((g) => g.count)
+    jump.textContent = totals.some((g) => g.usd != null)
+      ? totals
+          .map((g) => (g.recurring ? t.monthly : t.once) + ' · ' + amount(g.usd, g.from))
+          .join('\n') + ' ↓'
+      : t.estimate + ' (' + current.items.length + ') ↓'
     showJump()
     $('#fallback').value = current.text
     $('#print-quote').textContent = current.text
@@ -110,7 +160,10 @@ function installQuotation(fx) {
     for (const id of ['copy', 'print', 'pdf', 'final', 'save-quote'])
       $('#' + id).disabled = !current.enabled
     $('#history').disabled = !saved.length
-    if (current.enabled) $('#send').href = message(current.text)
+    if (current.enabled)
+      $('#send').href = message(
+        (submitted?.key === fingerprint(current) ? submitted.id : current.id) + '\n' + current.text,
+      )
     else $('#send').removeAttribute('href')
     $$('.qty').forEach((div) => {
       const n = selection[div.dataset.key] || 0
@@ -119,13 +172,27 @@ function installQuotation(fx) {
       div.firstElementChild.disabled = !n
       div.lastElementChild.disabled = n >= 99
       div.parentNode.classList.toggle('selected', n > 0)
+      if (siteKeys.includes(div.dataset.key)) div.parentNode.hidden = siteType !== div.dataset.key
     })
   }
+  for (const radio of $$('[name=siteType]'))
+    radio.onchange = () => {
+      chooseSite(radio.value)
+      refresh()
+    }
+  for (const button of $$('[data-step]'))
+    button.onclick = () => {
+      const target = document.getElementById(button.dataset.step)
+      target.scrollIntoView({ block: 'start' })
+      target.querySelector('button:not(:disabled),input:not(:disabled)')?.focus({ preventScroll: true })
+    }
   $$('.qty').forEach((div) => {
     const k = div.dataset.key,
       input = div.querySelector('input')
     const set = (n) => {
       selection[k] = Math.min(99, Math.max(0, Math.floor(n || 0)))
+      if (!selection[k] && siteKeys.includes(k))
+        siteType = Object.keys(selection).some((x) => selection[x]) ? 'existing' : ''
       if (input.value !== '') input.value = selection[k]
       refresh()
     }
@@ -139,11 +206,16 @@ function installQuotation(fx) {
   })
   $('#reset').onclick = () => {
     selection = {}
-    note.value = ''
+    siteType = ''
+    customer.value = reply.value = note.value = ''
+    reply.setCustomValidity('')
+    attempt = submitted = null
+    try {
+      sessionStorage.removeItem(prefix + 'submitted')
+    } catch {}
     $('#fallback').hidden = true
     refresh()
   }
-  note.oninput = refresh
   $('#copy').onclick = async () => {
     const { text } = snapshot()
     try {
@@ -226,27 +298,161 @@ function installQuotation(fx) {
   $('#history').onclick = historyDialog
   $('#send').onclick = () => {
     const receipt = snapshot()
-    $('#send').href = message(receipt.text)
+    if (submitted?.key === fingerprint(receipt)) receipt.id = submitted.id
+    $('#send').href = message(receipt.id + '\n' + receipt.text)
     save(receipt)
   }
-  $('#final').onclick = () => {
-    const receipt = snapshot()
-    open(t.final)
-    showReceipt(receipt, detail)
-    const link = document.createElement('a')
-    link.className = 'pill lime'
-    link.textContent = t.send + ' ↗'
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
-    link.href = message(t.final + '\n\n' + receipt.text)
-    link.onclick = () => save(receipt)
-    detail.append(link)
-    if (!config.whatsapp) {
-      const p = document.createElement('p')
-      p.textContent = t.chooser
-      detail.append(p)
+  // A click opens a review. No personal data is sent until the customer explicitly confirms.
+  const provider = inquiryProvider(config.inquiry)
+  const fingerprint = (receipt) =>
+    JSON.stringify([
+      receipt.siteType,
+      receipt.items.map((x) => [x.key, x.n, x.total]),
+      receipt.code,
+      receipt.market?.date,
+      receipt.groups,
+      receipt.customer,
+      receipt.reply,
+      receipt.note,
+    ])
+  function review(event) {
+    event.preventDefault()
+    if (!siteType || !Object.values(selection).some((n) => n)) {
+      $('#brief-error').textContent = t.pickMore
+      const target = siteType ? $('#extra-services') : $('#website-type')
+      target.scrollIntoView({ block: 'start' })
+      target.querySelector('input,button')?.focus({ preventScroll: true })
+      return
     }
+    reply.setCustomValidity(contactType(reply.value.trim()) ? '' : t.badReply)
+    if (!form.reportValidity() || $('.blank-field').value) return
+    const current = snapshot()
+    const key = fingerprint(current)
+    // Retries retain their reference. A changed brief gets a new reference.
+    if (attempt?.key !== key || attempt.receipt.language !== lang) attempt = { key, receipt: current }
+    const receipt = attempt.receipt
+    const done = submitted?.key === key
+    if (done) receipt.id = submitted.id
+    open(t.review)
+    const ref = document.createElement('p')
+    ref.className = 'inquiry-ref'
+    ref.textContent = receipt.id
+    detail.append(ref)
+    showReceipt(receipt, detail)
+    const controls = document.createElement('div')
+    controls.className = 'submit-controls'
+    const status = document.createElement('p')
+    status.setAttribute('role', 'status')
+    status.id = 'submission-status'
+    const send = document.createElement('button')
+    send.className = 'pill lime'
+    send.id = 'deliver'
+    const consent = document.createElement('label')
+    consent.className = 'consent'
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    consent.append(box, document.createTextNode(t.privacyBrief.replace('{provider}', provider)))
+    const wa = document.createElement('a')
+    wa.id = 'review-wa'
+    wa.className = 'pill ink'
+    wa.textContent = t.send + ' ↗'
+    wa.target = '_blank'
+    wa.rel = 'noopener noreferrer'
+    wa.href = message(receipt.id + '\n' + receipt.text)
+    wa.onclick = () => save(receipt)
+    const backup = document.createElement('a')
+    backup.hidden = true
+    const mailbox = config.inquiry?.split('/').at(-1)
+    if (provider === 'FormSubmit' && mailbox.includes('@')) {
+      backup.className = 'under'
+      backup.textContent = mailbox + ' ↗'
+      backup.href =
+        'mailto:' +
+        mailbox +
+        '?subject=' +
+        encodeURIComponent('KitaFold · ' + receipt.id) +
+        '&body=' +
+        encodeURIComponent(receipt.text)
+    }
+    const hint = document.createElement('small')
+    hint.textContent = config.whatsapp ? t.manualBrief : t.chooser
+    if (config.demo) {
+      status.textContent = t.localBrief
+      send.textContent = t.testBrief
+      send.onclick = () => {
+        const output = document.createElement('pre')
+        output.className = 'receipt merchant-preview'
+        output.textContent = Object.entries(inquiryFields(receipt))
+          .map(([k, v]) => k + '   ' + v)
+          .join('\n')
+        controls.append(output)
+        send.hidden = true
+        output.scrollIntoView({ block: 'nearest' })
+      }
+      controls.append(status, send)
+    } else {
+      const success = () => {
+        backup.hidden = consent.hidden = send.hidden = true
+        status.className = 'delivered'
+        status.textContent = t.sentBrief + ' ' + receipt.id
+        wa.className = 'pill lime'
+      }
+      if (provider) {
+        controls.append(consent, send, status, backup)
+        if (done) success()
+        send.disabled = true
+        send.textContent = t.submitBrief
+        box.onchange = () => {
+          send.disabled = !box.checked || pending
+        }
+        send.onclick = async () => {
+          if (!box.checked || pending || submitted?.key === key) return
+          pending = true
+          send.disabled = box.disabled = true
+          send.textContent = t.submitting
+          $('#close').disabled = true
+          status.textContent = ''
+          try {
+            await deliverInquiry(config.inquiry, receipt)
+            submitted = { id: receipt.id, key }
+            try {
+              sessionStorage.setItem(prefix + 'submitted', JSON.stringify(submitted))
+            } catch {}
+            save(receipt)
+            $('#send').href = wa.href
+            success()
+            wa.focus()
+          } catch {
+            if (backup.href) backup.hidden = false
+            status.textContent = t.failedBrief
+            send.textContent = t.submitBrief
+            send.disabled = box.disabled = false
+          } finally {
+            pending = false
+            $('#close').disabled = false
+          }
+        }
+      }
+      controls.append(wa, hint)
+    }
+    detail.append(controls)
   }
+  modal.addEventListener('cancel', (e) => {
+    if (pending) e.preventDefault()
+  })
+  modal.addEventListener(
+    'click',
+    (e) => {
+      if (e.target === modal && pending) e.stopImmediatePropagation()
+    },
+    true,
+  )
+  form.onsubmit = review
+  form.oninput = () => {
+    reply.setCustomValidity('')
+    refresh()
+  }
+  $('#final').onclick = () => form.requestSubmit()
   fx.onchange = refresh
   refresh()
   window.addEventListener('pageshow', (e) => {

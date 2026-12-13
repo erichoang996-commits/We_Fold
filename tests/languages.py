@@ -16,7 +16,7 @@ with sync_playwright() as pw:
         tab.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
         tab.set_default_timeout(5500)
         tab.goto(site + 'quote/?add=web')
-        tab.fill('aside label textarea', 'Private inquiry 设计')
+        tab.fill('#brief-note', 'Private inquiry 设计')
         tab.click('[data-key=web] button:last-child')
         field = tab.locator('.language-panel input')
         summary = tab.locator('.langs summary')
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
             assert summary.locator('img').get_attribute('src').endswith(f'/flags/{region}.svg')
             assert summary.locator('img').evaluate('el=>el.complete && el.naturalWidth>0')
             assert tab.input_value('[data-key=web] input') == '2'
-            assert tab.input_value('aside label textarea') == 'Private inquiry 设计'
+            assert tab.input_value('#brief-note') == 'Private inquiry 设计'
             print(width, code, 'flag, locale, note and quantity OK', flush=True)
         summary.click()
         field.fill('tieng viet')

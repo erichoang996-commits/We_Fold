@@ -55,7 +55,7 @@ with sync_playwright() as pw:
         assert p.input_value('[data-key=web] input')=='1'
         p.click('[data-key=web] button:last-child')
         p.click('[data-key=seo] button:last-child')
-        p.fill('aside label textarea','Review & confirm 设计')
+        p.fill('#brief-note','Review & confirm 设计')
         msg=unquote(p.get_attribute('#send','href'))
         assert '× 2' in msg and 'Monthly' in msg and 'Review & confirm 设计' in msg and 'USD' in msg
         p.click('.langs summary')

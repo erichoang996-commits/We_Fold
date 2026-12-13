@@ -52,7 +52,7 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         p.goto(demo+'zh-Hans/quote/?add=business')
         p.click('[data-key=pages] button:last-child')
         p.click('[data-key=seo] button:last-child')
-        p.fill('aside label textarea','网站预算 & dates')
+        p.fill('#brief-note','网站预算 & dates')
         before=seo(p)
         msg=unquote(p.get_attribute('#send','href'))
         for required in ('US$477.91','US$38.23','US$516.14','US$258.07','US$108.00','RM450.63','网站预算 & dates'):
@@ -73,18 +73,17 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         assert seo(p)==before
         p.reload()
         assert code(p)=='SGD' and p.input_value('[data-key=seo] input')=='1'
-        assert p.input_value('aside label textarea')=='网站预算 & dates'
+        assert p.input_value('#brief-note')=='网站预算 & dates'
         choose(p,'auto')
         assert code(p)=='MYR'
         p.click('#save-quote')
         old=p.inner_text('.receipt')
         p.click('#close')
         choose(p,'JPY')
-        p.click('[data-filter=compare]')
-        assert p.locator('.row:visible').count()==8
-        p.click('[data-filter=addons]')
-        assert p.locator('.row:visible').count()==4
-        p.click('[data-filter=all]')
+        assert p.locator('.site-choice').count()==10
+        assert p.locator('.extras-list .row').count()==5
+        p.fill('#customer','Demo customer')
+        p.fill('#reply','demo@example.com')
         check_width(p)
         p.click('#history')
         assert p.inner_text('.receipt')==old

@@ -168,6 +168,16 @@ export function calculate(items, config) {
     if (!group.length || group.some((l) => l.net == null))
       return { ...summary, subtotal: null, tax: null, usd: null, deposit: null, balance: null }
     const sum = (fn) => group.reduce((acc, l) => acc + fn(l), 0)
+    // Reverse the tax on the gross subtotal once. Allocate any rounding cent
+    // across lines so displayed net prices, tax and the approved gross reconcile.
+    let inclusiveGross = 0n,
+      inclusiveNet = 0
+    for (const line of group.filter((l) => l.included)) {
+      inclusiveGross += BigInt(line.total)
+      const net = roundRatio(inclusiveGross * 10000n, 10000n + taxBps)
+      line.net = net - inclusiveNet
+      inclusiveNet = net
+    }
     const subtotal = sum((l) => l.net)
     const taxable = sum((l) => (l.taxable && !l.included ? l.net : 0))
     const includedTax = sum((l) => (l.included ? l.total - l.net : 0))

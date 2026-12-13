@@ -43,6 +43,7 @@ jobs:
       - name: Build USD catalogue
         if: steps.rates.outputs.skip != 'true'
         env:
+          KITAFOLD_INQUIRY_URL: ${{ vars.KITAFOLD_INQUIRY_URL }}
           KITAFOLD_CONFIG_JSON: ${{ secrets.KITAFOLD_CONFIG_JSON }}
         run: npm run build
       - name: Record checksums
@@ -100,3 +101,43 @@ jobs:
               sleep 6
             done
           done <<< "$CHECKSUMS"
+      - name: Check published catalogue and contact routes
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          const response = await fetch('https://kitafold.com/zh-Hans/quote/?release=' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT)
+          assert.equal(response.status,200)
+          const page = await response.text()
+          const {config} = JSON.parse(page.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
+          assert.ok(!config.demo && !page.includes('class="test-strip"'))
+          assert.equal(config.whatsapp,'601137952214')
+          assert.ok(config.inquiry && page.includes('id="brief-form"'))
+          if(config.market){
+            assert.equal(config.taxBps,800)
+            assert.equal(Object.keys(config.prices).length,14)
+            assert.equal(config.included.length,14)
+            assert.equal(config.prices.business+config.prices.pages,51614)
+            console.log('::notice::Verified 14 gross USD prices, 8% included. Market '+config.market.date+' via '+config.market.source+' for '+Object.keys(config.market.rates).length+' currencies.')
+          } else console.log('::warning::No market snapshot available. Published in inquiry-only mode.')
+          JS
+      # Explicitly requested once by the business owner. Scheduled builds and retries never send mail.
+      - name: Request sales inbox activation once
+        if: github.event_name == 'push' && github.run_attempt == '1' && contains(github.event.head_commit.message, '[activate-kita-inbox]')
+        run: |
+          node --input-type=module <<'JS'
+          const origin='https://kitafold.com'
+          const referer=origin+'/zh-Hans/quote/'
+          try {
+            const res=await fetch('https://formsubmit.co/ajax/Sales@kitafold.com',{
+              method:'POST', redirect:'error', signal:AbortSignal.timeout(25000),
+              headers:{'Content-Type':'application/json',Accept:'application/json',Origin:origin,Referer:referer},
+              body:JSON.stringify({_subject:'KitaFold · Sales inbox activation',name:'KitaFold',message:'Please activate the kitafold.com project enquiry form. This is a setup request from KitaFold. No customer data is included.'})
+            })
+            const data=await res.json().catch(()=>null)
+            const activation=/activat|verify|confirmation/i.test(data?.message||'')
+            const ok=res.ok&&(data?.success===true||data?.success==='true')
+            if(activation)console.log('::notice::FormSubmit requires inbox activation. Check the sales mailbox. HTTP '+res.status)
+            else if(ok)console.log('::notice::FormSubmit accepted the inbox setup request. HTTP '+res.status)
+            else console.log('::warning::Inbox setup request not confirmed. HTTP '+res.status+'; JSON received '+Boolean(data))
+          } catch(e){ console.log('::warning::Unable to confirm inbox setup. '+e.name) }
+          JS

@@ -1,6 +1,8 @@
 // Only the public USD minor units and rate snapshot cross the build boundary.
 import { readFileSync } from 'node:fs'
 import { services, inactiveServices, cents, scaled, toUsd, rateScale, roundRatio } from '../pricing.mjs'
+import { catalogue } from '../src/contact.mjs'
+import { inquiryProvider } from '../src/inquiry.mjs'
 import { validateSnapshot, readCache } from './rates.mjs'
 
 export function publish(input = {}, market = null) {
@@ -11,6 +13,7 @@ export function publish(input = {}, market = null) {
   const taxBps = Number(scaled(taxPercent, 2))
   if (taxBps > 10000) throw RangeError('Invalid tax')
   const output = { whatsapp, taxBps, prices: {}, taxable: [], included: [], from: [], market }
+  if (inquiryProvider(input.inquiry)) output.inquiry = input.inquiry
   const report = {}
   for (const [key, offer] of Object.entries(offers)) {
     if (inactiveServices.includes(key)) continue
@@ -48,6 +51,30 @@ export function publish(input = {}, market = null) {
   }
   return { output, report }
 }
+// Public gross prices do not imply zero costs. Private costs, when supplied,
+// still pass the existing margin checks before a release can proceed.
+export function storefront(input = {}, market = null) {
+  const result = publish(input, market)
+  const { output } = result
+  if (output.taxBps !== 800)
+    throw Error('Review published gross prices before changing the approved tax rate')
+  for (const key of services) {
+    const gross = cents(catalogue[key])
+    if (!gross) throw Error('Missing approved price for ' + key)
+    if (input.offers?.[key] && market) {
+      const approved = output.included.includes(key)
+        ? output.prices[key]
+        : output.prices[key] +
+          (output.taxable.includes(key) ? roundRatio(BigInt(output.prices[key]) * 800n, 10000n) : 0)
+      if (approved !== gross) throw Error('Private and public prices differ for ' + key)
+    }
+    if (market) output.prices[key] = gross
+  }
+  output.included = [...services]
+  output.taxable = [...services]
+  output.from = [...new Set(['web', 'landing', ...output.from])]
+  return result
+}
 export function load() {
   const raw = process.env.KITAFOLD_CONFIG
     ? readFileSync(process.env.KITAFOLD_CONFIG, 'utf8')
@@ -60,6 +87,7 @@ export function load() {
       throw Error('Invalid private pricing JSON')
     }
   }
-  return publish(input, readCache())
+  if (process.env.KITAFOLD_INQUIRY_URL) input.inquiry = process.env.KITAFOLD_INQUIRY_URL
+  return storefront(input, readCache())
 }
 if (process.argv[1] === import.meta.filename) console.table(load().report)

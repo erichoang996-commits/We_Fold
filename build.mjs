@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'no
 import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, works } from './src/gallery.mjs'
+import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
 import { billingText } from './src/billing-text.mjs'
 import {
@@ -16,6 +17,10 @@ import {
 const demo = process.argv.includes('--demo')
 if (demo && process.env.CI) throw Error('Test rates are disabled for deployments')
 const config = demo ? (await import('./tests/example.mjs')).example() : load().output
+if (!demo) {
+  config.whatsapp ||= businessContact.whatsapp
+  config.inquiry ||= businessContact.inquiry
+}
 const dataDir = demo ? 'demo-dist' : 'dist'
 const template = readFileSync('index.html', 'utf8')
 const pages = ['home', 'work', 'services', 'lab', 'pricing', 'studio', 'quote']
@@ -62,6 +67,7 @@ save(
     'src/translate-options.js',
     'src/language-menu.js',
     'src/currency.js',
+    'src/inquiry.mjs',
     'src/quotation.js',
     'src/pdf.js',
     'site.js',
@@ -147,6 +153,8 @@ for (const lang of langs)
       )
       .join('')
     const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread">${page === 'home' ? `<h2>${t.servicesTitle}</h2>` : `<a class="under" href="#types">${t.compare} ${arrow('down')}</a>`}${btn(page === 'home' ? 'services' : 'pricing', page === 'home' ? t.services : t.pricing, 'lime')}</div>${items}</div></section>`
+    const quantity = (k) =>
+      `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`
     const rows = (keys) =>
       keys
         .map((k) => {
@@ -158,22 +166,60 @@ for (const lang of langs)
               : ''
           const desc = t[k + 'D'] || t[category || kind]
           return `<div class="row" data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small></div>${price(k)}
-      ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`}</div>`
+      ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
     const types = `<section class="wrap block site-types" id="types"><h2>${t.compare}</h2>
       ${rows(packages)}</section>`
-    const listing = marketNote + filters(['once', 'monthly', 'compare', 'addons']) + rows(services)
+    const listing =
+      page === 'pricing'
+        ? marketNote + filters(['once', 'monthly', 'compare', 'addons']) + rows(services)
+        : ''
     const pricing = `<section class="wrap block">${listing}</section>`
-    const quote = `<div class="wrap block calculator"><section>${listing}</section>
-    <button class="jump pill lime" hidden></button>
-    <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
-      <div id="result" aria-live="polite"></div><label>${t.note}<textarea rows="3" maxlength="600"></textarea></label>
-      <a id="send" target="_blank" rel="noopener noreferrer" class="pill lime">${t.send}${arrow()}</a>
-      ${config.whatsapp ? '' : `<small>${t.chooser}</small>`}
-      <div class="quote-actions"><button id="copy">${t.copy}</button><button id="print">${t.print}</button><button id="pdf">${t.pdf}</button><button id="final">${t.final}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
-      <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
-    </aside><pre id="print-quote"></pre></div>`
+    const siteChoices = [...packages, 'web', 'existing']
+      .map((k) => {
+        const title = k === 'web' ? t.customSite : k === 'existing' ? t.existingSite : t[k]
+        return `<div class="site-choice">
+        <label><input type="radio" name="siteType" value="${k}"><span>${title}</span></label>
+        <p>${t[k + 'D']}</p>
+        ${k === 'existing' ? '' : price(k)}
+      </div>`
+      })
+      .join('')
+    const siteQuantity = [...packages, 'web']
+      .map(
+        (k) => `<div class="site-count" hidden><span>${t[k]} · ${t.quantity}</span>${quantity(k)}</div>`,
+      )
+      .join('')
+    const step = (n, label) => `<h2 class="step-title"><span>0${n}</span>${label}</h2>`
+    const quote = `<div class="wrap block calculator"><section class="build-steps">
+      <div id="website-type">${step(1, t.chooseSite)}${marketNote}
+        <div class="site-grid" role="radiogroup" aria-label="${t.chooseSite}">${siteChoices}</div>
+        ${siteQuantity}
+        <button class="under proceed" data-step="extra-services" disabled>${t.nextStep} · ${t.chooseExtras} ${arrow('down')}</button>
+      </div>
+      <div id="extra-services">${step(2, t.chooseExtras)}
+        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}">${rows(['pages', 'languages', 'features', 'seo', 'maintenance'])}</fieldset>
+        <button class="under proceed" data-step="brief" disabled>${t.nextStep} · ${t.briefTitle} ${arrow('down')}</button>
+      </div>
+      <div id="brief">${step(3, t.briefTitle)}
+      <form id="brief-form" method="post">
+        <label>${t.customerName}<input id="customer" required autocomplete="name" maxlength="80" pattern=".*\\S.*"></label>
+        <label>${t.replyTo}<input id="reply" required autocomplete="on" autocapitalize="off" spellcheck="false" maxlength="160"></label>
+        <label class="brief-wide">${t.note}<textarea id="brief-note" rows="4" maxlength="600" placeholder="${t.briefHint}"></textarea></label>
+        <input class="blank-field" tabindex="-1" aria-hidden="true" aria-label="Leave empty" autocomplete="off">
+        <div class="brief-wide"><button type="submit" class="pill lime" id="review">${t.review} ${arrow()}</button>
+        <small id="brief-error" role="status"></small></div>
+      </form></div></section>
+      <button class="jump pill lime" hidden></button>
+      <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
+        <div id="result" aria-live="polite"></div>
+        <button class="pill lime" id="final">${t.review} ${arrow()}</button>
+        <a id="send" target="_blank" rel="noopener noreferrer" class="pill">${t.send}${arrow()}</a>
+        ${config.whatsapp || config.inquiry || demo ? '' : `<small>${t.chooser}</small>`}
+        <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
+        <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
+      </aside><pre id="print-quote"></pre></div>`
     const lab = `<section class="wrap block demos">${['poster', 'planner', 'book', 'kinetic'].map((key, i) => `<div><div aria-hidden="true">${cover(key, t, root)}</div><div><small>/ ${indexes(i)}</small><h2>${t[key]}</h2><p>${t[key + 'D']}</p><button class="pill ink" data-demo="${key}">${t.tryIt}${arrow()}</button></div></div>`).join('')}</section>`
     const notes = `<div class="wrap block" id="blog"><h2>${t.journal}</h2>${['loop', 'neon'].map((k) => `<button class="journal" data-demo="${k}">${t[k]}${arrow()}</button>`).join('')}</div>`
     const studio = `<section id="about" class="wrap block"><div class="feature"> <video muted playsinline loop preload="none" poster="${root}assets/poster.webp" src="${root}assets/fold.mp4"></video><div><h2>${t.kinetic}</h2><p>${t.kineticD}</p><button class="pill lime" data-demo="kinetic">${t.tryIt}${arrow()}</button></div><button id="play" class="pause stopped" aria-label="${t.play}"></button></div></section>`
