@@ -773,7 +773,7 @@ summary::-webkit-details-marker {
   color: inherit;
   opacity: 0.66;
 }
-.page-home #services details div {
+.page-home #services details .service-body {
   position: relative;
   z-index: 1;
   padding-left: 8%;
@@ -823,7 +823,7 @@ summary::-webkit-details-marker {
     font-size: 5.45vw;
     gap: 0.5em;
   }
-  .page-home #services details div {
+  .page-home #services details .service-body {
     padding: 0 6% 1.6em 0;
   }
   #services .fold-lines {
@@ -1102,7 +1102,7 @@ sup {
 #services summary:hover {
   color: var(--green);
 }
-#services details div {
+#services details .service-body {
   padding: 0 5% 2.5em 11%;
   animation: rise 0.5s var(--ease);
 }
@@ -1292,18 +1292,6 @@ aside button {
   padding: 1em 0;
   border-block: 1px solid #c4c4be;
   font-variant-numeric: tabular-nums;
-}
-#result .spread {
-  font-size: 0.92em;
-  margin: 0.65em 0;
-}
-#result strong {
-  white-space: nowrap;
-}
-#result .sum {
-  border-top: 1px solid #c4c4be;
-  padding-top: 0.8em;
-  font-size: 1em;
 }
 textarea,
 dialog :is(input:not([type='radio']), select) {
@@ -1736,7 +1724,7 @@ progress {
     font-size: 12px;
     min-width: 13%;
   }
-  #services details div {
+  #services details .service-body {
     padding-left: 13%;
   }
   #services p {
@@ -1905,27 +1893,6 @@ html:lang(vi) :is(h1, h2, h3) {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-}
-@media print {
-  header,
-  footer,
-  .calculator section,
-  aside :is(button, a, label, small),
-  .intro p {
-    display: none;
-  }
-  .calculator {
-    display: block;
-  }
-  aside {
-    max-height: none;
-    position: static;
-  }
-  #fallback {
-    display: block !important;
-    height: 32em;
-    border: 0;
   }
 }
 .follow {
@@ -2275,5 +2242,457 @@ html:lang(vi) :is(h1, h2, h3) {
   ::view-transition-new(*),
   ::view-transition-old(*) {
     animation: none;
+  }
+}
+
+/* Currency selector shares the language switcher's typography and spacing. */
+header nav {
+  margin-left: 1.5vw;
+  gap: min(2.05vw, 40px);
+  white-space: nowrap;
+}
+header .actions {
+  gap: 1.22em;
+}
+.currency {
+  position: relative;
+  font-size: 0.94em;
+}
+.currency summary {
+  padding: 10px 0;
+  gap: 0.42em;
+  min-height: 44px;
+}
+.currency summary b {
+  min-width: 2.4em;
+  font-weight: 560;
+}
+.currency summary i {
+  width: 7px;
+  height: 7px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: -0.25em 0.25em 0 0;
+}
+.currency[open] summary i {
+  transform: rotate(225deg);
+  margin-top: 0.25em;
+}
+.currency-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 7px);
+  width: min(378px, 90vw);
+  border-radius: 21px;
+  background: white;
+  box-shadow: 0 12px 55px #1112;
+  border: 1px solid #0001;
+  padding: 14px;
+  font-size: 15px;
+  letter-spacing: -0.018em;
+  animation: rise 0.32s var(--ease);
+  font-weight: 480;
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.currency-panel .spread {
+  padding: 0 5px;
+}
+.currency-panel input {
+  width: 100%;
+  background: #f2f3ee;
+  font-size: 16px;
+  border-radius: 12px;
+  padding: 0.78em 0.9em;
+  margin: 0.6em 0;
+}
+[data-info] {
+  min-width: 1.75em;
+  min-height: 1.75em;
+  text-align: center;
+  font-size: 1.15em;
+  vertical-align: middle;
+}
+[data-info]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#fx-list {
+  max-height: min(43dvh, 378px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#fx-list button {
+  display: grid;
+  grid-template-columns: 24px 1fr 2.45em 2em 1em;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.44em 0.55em;
+  border-radius: 10px;
+}
+#fx-list button:hover,
+#fx-list button:focus-visible {
+  background: #eeefe9;
+  outline-offset: -2px;
+}
+#fx-list [aria-pressed='true'] {
+  background: #e0ffb0;
+}
+#fx-list em {
+  font-style: normal;
+  text-align: center;
+  color: #5c6057;
+  font-size: 0.9em;
+}
+#fx-list i {
+  font-style: normal;
+  visibility: hidden;
+}
+#fx-list [aria-pressed='true'] i {
+  visibility: visible;
+}
+#fx-list small {
+  display: block;
+  font-weight: 400;
+}
+#fx-list p {
+  text-align: center;
+  padding: 1em;
+}
+.detect {
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+}
+.market-status {
+  color: #62645c;
+  display: block;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.currency-panel .market-status {
+  padding: 12px 4px 0;
+  margin-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.market-note {
+  display: flex;
+  gap: 0.4em 1em;
+  align-items: center;
+  margin-bottom: 1.45em;
+  flex-wrap: wrap;
+}
+.market-note button {
+  font-size: 0.92em;
+  font-weight: 630;
+}
+.test-strip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: var(--ink);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 570;
+  border-radius: 0 0 10px 10px;
+  padding: 2px 12px;
+  white-space: nowrap;
+  max-width: 100vw;
+  pointer-events: none;
+}
+.fx-data {
+  margin: 2em 0 1em;
+}
+.fx-data div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding: 0.7em 0;
+}
+.fx-data dd {
+  margin: 0;
+  font-weight: 610;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cost {
+  font-variant-numeric: tabular-nums;
+}
+.cost strong {
+  display: block;
+  font-size: clamp(20px, 1.68vw, 32px);
+  letter-spacing: -0.045em;
+  font-weight: 680;
+}
+.cost .reference {
+  display: block;
+  min-height: 1.48em;
+  font-size: 1em;
+  color: #565950;
+}
+.cost small {
+  margin: 0;
+  display: block;
+  font-size: 0.84em;
+}
+#services .cost {
+  margin: 0 0 1.4em;
+}
+#services .cost small {
+  opacity: 0.85;
+}
+.dark .reference {
+  color: #c7c8c1;
+}
+.calculator section,
+.calculator aside {
+  min-width: 0;
+}
+.calculator .row small {
+  line-height: 1.58;
+}
+.calculator .row .cost {
+  flex: 0 0 auto;
+}
+.calculator .row .cost strong {
+  font-size: clamp(19px, 1.44vw, 26px);
+}
+.calculator .filters {
+  font-size: 0.9em;
+  margin-bottom: 1.5em;
+}
+.calculator .filters button {
+  padding: 0.65em 1em;
+}
+aside {
+  padding: clamp(20px, 2.2vw, 38px);
+  scroll-margin-top: 25px;
+}
+aside h2 {
+  font-size: clamp(24px, 2vw, 36px);
+}
+#result h3 {
+  font-size: 0.9em;
+  line-height: 1.5;
+  font-weight: 660;
+  margin: 0 0 0.8em;
+}
+#result h3:not(:first-child) {
+  margin-top: 2em;
+}
+.bill-row {
+  display: flex;
+  gap: 0.65em;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0.75em 0;
+  font-size: 0.91em;
+}
+.bill-row b {
+  font-weight: 560;
+  text-align: right;
+}
+.bill-row small {
+  margin: 0.1em 0 0;
+  font-size: 0.86em;
+  font-weight: 470;
+}
+.subtotal {
+  border-top: 1px solid #cccdc6;
+  padding-top: 1em;
+  margin-top: 1em;
+}
+.bill-total {
+  font-size: 1.18em;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  border-top: 1px solid var(--ink);
+  padding-top: 0.75em;
+}
+.bill-total b {
+  font-weight: 700;
+}
+.bill-total small {
+  font-size: 0.74em;
+}
+.quote-fx {
+  font-size: 0.8em;
+  color: #5b5e56;
+  margin-top: 1.55em;
+  line-height: 1.6;
+}
+.quote-actions {
+  margin-top: 1.6em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15em;
+}
+.quote-actions button {
+  line-height: 1.6;
+}
+.saved {
+  margin-top: 1.5em;
+  border-top: 1px solid var(--rule);
+  padding: 1em 0;
+}
+.saved summary {
+  overflow-wrap: anywhere;
+}
+.receipt,
+#print-quote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 0.91em;
+  line-height: 1.7;
+}
+#detail .receipt {
+  padding: 1.4em;
+  background: #eeefe9;
+  border-radius: 16px;
+  margin: 1.35em 0;
+}
+.receipt + button {
+  margin: 0 0.7em 0.7em 0;
+}
+#print-quote {
+  display: none;
+}
+@media (min-width: 961px) and (max-width: 1340px) {
+  header nav {
+    margin-left: 0;
+    gap: 1.35vw;
+  }
+  header .actions {
+    gap: 1em;
+  }
+  header .langs summary b {
+    display: none;
+  }
+}
+@media (max-width: 1240px) {
+  .calculator .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .calculator .row > div:first-child {
+    grid-column: 1/-1;
+  }
+  .calculator .row > div:nth-child(2) {
+    text-align: left;
+  }
+}
+@media (max-width: 960px) {
+  header nav {
+    margin-left: 0;
+    white-space: normal;
+    gap: 0;
+  }
+  header .actions {
+    gap: 0.85em;
+  }
+}
+@media (max-width: 740px) {
+  .currency {
+    position: static;
+  }
+  .currency-panel {
+    right: 0;
+    top: 94%;
+    width: min(378px, 100%);
+    padding: 10px;
+    max-height: calc(100dvh - 87px);
+  }
+  .test-strip {
+    font-size: 10px;
+    padding: 1px 8px;
+  }
+}
+@media (max-width: 550px) {
+  header .actions {
+    gap: 0.9em;
+  }
+  header .pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    gap: 0;
+    font-size: 0;
+    padding: 0;
+  }
+  header .pill .arrow {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+  }
+  .langs summary i {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  header .logo {
+    font-size: 21px;
+  }
+  header .actions {
+    gap: 0.62em;
+  }
+  header .flag {
+    width: 20px;
+    height: 15px;
+  }
+  header .currency summary i {
+    display: none;
+  }
+  #fx-list button {
+    gap: 0.35em;
+    font-size: 14px;
+  }
+  .calculator .row {
+    gap: 0.75em;
+  }
+}
+@media print {
+  .page-quote
+    :is(header, footer, .calculator section, aside, .intro, dialog, .test-strip, .jump, .pointer) {
+    display: none !important;
+  }
+  .calculator,
+  #print-quote {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    font-size: 11pt;
+  }
+}
+
+.site-types h2 {
+  margin-bottom: 0.8em;
+}
+.page-home #services details[open] .reference {
+  color: #c7c8c1;
+}
+.page-services #services .spread {
+  margin-bottom: 2em;
+  gap: 1em;
+}
+.page-services #types {
+  scroll-margin-top: 7vw;
+}
+@media (max-width: 740px) {
+  .page-home #services .spread {
+    gap: 0.8em;
+    flex-wrap: wrap;
+  }
+  .page-home #services .spread h2 {
+    font-size: clamp(27px, 7vw, 45px);
   }
 }

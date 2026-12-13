@@ -11,10 +11,10 @@ talk|聯絡我|聯絡我
 view|瀏覽作品|查看作品
 design|創意設計|設計靈感
 unfold|逐層展開。|層層展開。
-intro|獨立數碼設計工作室，專注品牌形象、網站設計及數碼產品開發。|獨立數位設計工作室，專注於品牌識別、網站設計與數位產品開發。
+intro|我為個人及企業設計和製作網站，透過 SEO 讓顧客搜尋服務時更容易找到你。|我為個人和企業設計、製作網站，並透過 SEO 讓顧客搜尋服務時更容易找到你。
 homeTitle|香港繁體中文｜獨立網頁設計及開發工作室|台灣繁體中文｜獨立網站設計與開發工作室
-workTitle|作品選輯|精選作品
-workIntro|探索我的動態設計、品牌形象及產品設計實驗。點選作品即可親身試用。|探索我的動態設計、品牌識別與產品設計實驗。點開作品即可親自操作。
+workTitle|網頁互動示範|網頁設計練習
+workIntro|試玩四個網頁互動練習，由動態雕塑到模擬預約表格。|試試四個網頁互動練習，從動態雕塑到模擬預約表單。
 all|全部|全部
 allWork|所有作品|所有作品
 motion|動態設計|動態設計
@@ -31,7 +31,7 @@ top|返回頁首|回到頁首
 project|展開合作|開始專案
 contact|一齊創作新意念。|一起做點新東西。
 servicesTitle|服務範疇|服務項目
-servicesIntro|可選擇單項服務，亦可將設計、開發及持續支援整合至同一份項目簡介。|可選擇單項服務，或將設計、開發與長期支援整合成一份專案需求。
+servicesIntro|由推廣專頁、作品集到企業網站及網店，我負責設計及開發，並提供上線後的 SEO 優化。|從行銷頁、作品集到企業官網與購物網站，我負責設計及開發，也提供上線後的 SEO 優化。
 pricingTitle|服務及收費|服務與價格
 pricingIntro|比較一次性項目及每月支援服務。收費以美元計算，未列明收費的服務請另行查詢。|比較單次專案與每月支援方案。所有價格以美元計算，未標價的服務請另行詢價。
 labTitle|互動體驗室|互動實驗室
@@ -54,7 +54,6 @@ reset|重設|重設
 note|項目要求及時間表|專案需求與時程
 empty|請選擇服務以估算費用。|請先選擇服務以開始估價。
 missing|有待確認|待確認
-rate|馬幣換算|馬幣換算
 quantity|數量|數量
 unit|單位|單位
 print|列印 / PDF|列印 / PDF
@@ -119,10 +118,10 @@ talk|Liên hệ|ติดต่อเรา|ទាក់ទង
 view|Xem dự án|ดูผลงาน|មើលស្នាដៃ
 design|Thiết kế|งานออกแบบ|ការរចនា
 unfold|mở lối.|เปิดมิติใหม่|លេចធ្លោ
-intro|Studio thiết kế số độc lập, tạo dấu ấn riêng cho thương hiệu, website và sản phẩm số.|สตูดิโอออกแบบดิจิทัลอิสระ สร้างเอกลักษณ์ให้แบรนด์ เว็บไซต์ และผลิตภัณฑ์ดิจิทัล|ស្ទូឌីយោរចនាឌីជីថលឯករាជ្យ សម្រាប់ម៉ាកយីហោ គេហទំព័រ និងផលិតផលឌីជីថលដែលមានអត្តសញ្ញាណផ្ទាល់ខ្លួន។
+intro|Tôi thiết kế, xây dựng website và tối ưu SEO để khách hàng dễ tìm thấy dịch vụ của bạn.|ออกแบบและพัฒนาเว็บไซต์ พร้อมทำ SEO เพื่อให้ลูกค้าค้นหาธุรกิจของคุณเจอง่ายขึ้น|ខ្ញុំរចនា និងបង្កើតគេហទំព័រ ព្រមទាំងធ្វើ SEO ដើម្បីឱ្យអតិថិជនងាយស្វែងរកអាជីវកម្មរបស់អ្នក។
 homeTitle|Studio thiết kế và phát triển website độc lập|สตูดิโอออกแบบและพัฒนาเว็บไซต์อิสระ|ស្ទូឌីយោរចនា និងអភិវឌ្ឍគេហទំព័រឯករាជ្យ
-workTitle|Dự án nổi bật|ผลงานคัดสรร|ស្នាដៃជ្រើសរើស
-workIntro|Các thử nghiệm cá nhân về chuyển động, nhận diện thương hiệu và thiết kế sản phẩm. Mở một dự án để trải nghiệm.|งานทดลองส่วนตัวด้านภาพเคลื่อนไหว อัตลักษณ์แบรนด์ และการออกแบบผลิตภัณฑ์ เลือกผลงานเพื่อลองใช้|ការសាកល្បងផ្ទាល់ខ្លួនលើចលនា អត្តសញ្ញាណម៉ាក និងការរចនាផលិតផល។ បើកស្នាដៃដើម្បីសាកល្បង។
+workTitle|Thử nghiệm web|ตัวอย่างเว็บ|ការសាកល្បងគេហទំព័រ
+workIntro|Thử bốn bài thực hành tương tác, từ hình khối chuyển động đến biểu mẫu đặt lịch.|ลองแบบฝึกหัดเว็บทั้งสี่แบบ ตั้งแต่ประติมากรรมเคลื่อนไหวถึงแบบฟอร์มจอง|សាកល្បងលំហាត់រចនាអន្តរកម្មទាំងបួន ពីរូបចម្លាក់ចលនាដល់ទម្រង់កក់។
 all|Tất cả|ทั้งหมด|ទាំងអស់
 allWork|Tất cả dự án|ดูผลงานทั้งหมด|ស្នាដៃទាំងអស់
 motion|Chuyển động|ภาพเคลื่อนไหว|ចលនា
@@ -139,7 +138,7 @@ top|Về đầu trang|กลับขึ้นด้านบน|ត្រឡប
 project|Bắt đầu dự án|เริ่มโปรเจกต์|ចាប់ផ្ដើមគម្រោង
 contact|Cùng hợp tác nhé.|มาร่วมงานกัน|តោះធ្វើការជាមួយគ្នា
 servicesTitle|Dịch vụ của tôi|บริการของเรา|សេវាកម្មរបស់ខ្ញុំ
-servicesIntro|Chọn từng dịch vụ hoặc kết hợp thiết kế, phát triển và hỗ trợ dài hạn trong một yêu cầu.|เลือกบริการเดียวหรือรวมงานออกแบบ พัฒนา และดูแลระยะยาวไว้ในคำขอเดียว|ជ្រើសរើសសេវាតែមួយ ឬរួមបញ្ចូលការរចនា ការអភិវឌ្ឍ និងការគាំទ្ររយៈពេលវែងក្នុងសំណើតែមួយ។
+servicesIntro|Tôi thiết kế và xây dựng trang đích, hồ sơ cá nhân, website doanh nghiệp và cửa hàng trực tuyến, đồng thời hỗ trợ SEO sau khi ra mắt.|รับออกแบบและพัฒนาแลนดิ้งเพจ พอร์ตโฟลิโอ เว็บไซต์ธุรกิจ และร้านค้าออนไลน์ พร้อมบริการ SEO หลังเปิดเว็บ|ខ្ញុំរចនា និងបង្កើតទំព័រផ្សព្វផ្សាយ គេហទំព័រអាជីវកម្ម និងហាងអនឡាញ ហើយផ្តល់សេវា SEO ក្រោយបើកដំណើរការ។
 pricingTitle|Dịch vụ và bảng giá|บริการและราคา|សេវាកម្ម និងតម្លៃ
 pricingIntro|So sánh chi phí một lần và gói hỗ trợ hằng tháng bằng USD. Liên hệ để nhận báo giá cho dịch vụ chưa niêm yết.|เปรียบเทียบงานแบบครั้งเดียวกับบริการรายเดือน ราคาทั้งหมดเป็นดอลลาร์สหรัฐ สอบถามราคางานที่ยังไม่ระบุได้|ប្រៀបធៀបការងារម្ដង និងសេវាប្រចាំខែ។ តម្លៃគិតជា USD។ សូមសុំតម្លៃសម្រាប់សេវាដែលមិនទាន់មានតម្លៃ។
 labTitle|Góc thử nghiệm|พื้นที่ทดลอง|កន្លែងសាកល្បង
@@ -162,7 +161,6 @@ reset|Đặt lại|ล้างค่า|កំណត់ឡើងវិញ
 note|Chi tiết dự án và tiến độ|รายละเอียดและระยะเวลาโครงการ|ព័ត៌មាន និងពេលវេលាគម្រោង
 empty|Chọn dịch vụ để bắt đầu.|เลือกบริการเพื่อเริ่มต้น|ជ្រើសរើសសេវាដើម្បីចាប់ផ្ដើម។
 missing|Chờ xác nhận|รอยืนยัน|រង់ចាំការបញ្ជាក់
-rate|Quy đổi MYR|แปลงเป็น MYR|ប្ដូរទៅ MYR
 quantity|Số lượng|จำนวน|ចំនួន
 unit|Đơn vị|หน่วย|ឯកតា
 print|In / PDF|พิมพ์ / PDF|បោះពុម្ព / PDF
@@ -227,10 +225,10 @@ talk|Hablemos|Contact|Kontakt|Contato
 view|Ver proyectos|Voir les projets|Projekte ansehen|Ver projetos
 design|Diseño en|Le design|Design in|Design em
 unfold|movimiento.|se déploie.|Bewegung.|movimento.
-intro|Estudio digital independiente de identidad de marca, diseño web y productos digitales.|Studio numérique indépendant spécialisé en identité de marque, sites web et produits numériques.|Unabhängiges Designstudio für unverwechselbare Marken, Websites und digitale Produkte.|Estúdio digital independente que cria marcas, sites e produtos digitais com identidade própria.
+intro|Diseño y desarrollo sitios web y trabajo el SEO para que tus clientes encuentren tus servicios.|Je conçois et développe des sites web et travaille leur référencement pour aider vos clients à vous trouver.|Ich gestalte und entwickle Websites und optimiere sie für Suchmaschinen, damit Kunden Ihr Angebot finden.|Crio e desenvolvo sites e trabalho o SEO para que os clientes encontrem seus serviços.
 homeTitle|Estudio independiente de diseño y desarrollo web|Studio indépendant de design et développement web|Unabhängiges Studio für Webdesign und Entwicklung|Estúdio independente de design e desenvolvimento web
-workTitle|Proyectos destacados|Sélection de projets|Ausgewählte Projekte|Projetos em destaque
-workIntro|Exploraciones personales de animación, identidad visual y diseño de producto. Abre un proyecto para probarlo.|Mes recherches en animation, identité visuelle et design produit. Ouvrez un projet pour le tester.|Eigene Studien zu Bewegung, visueller Identität und Produktdesign. Öffne ein Projekt zum Ausprobieren.|Experimentos pessoais em animação, identidade visual e design de produto. Abra um projeto para testar.
+workTitle|Pruebas web|Essais web|Webexperimente|Experimentos web
+workIntro|Prueba cuatro ejercicios de diseño interactivo, desde una escultura animada hasta un formulario de reserva.|Testez quatre exercices de conception interactive, de la sculpture animée au formulaire de réservation.|Vier interaktive Designübungen zum Ausprobieren, von einer bewegten Skulptur bis zum Buchungsformular.|Teste quatro exercícios de design interativo, da escultura em movimento ao formulário de reserva.
 all|Todo|Tout|Alle|Todos
 allWork|Todos los proyectos|Tous les projets|Alle Projekte|Todos os projetos
 motion|Animación|Animation|Animation|Animação
@@ -247,7 +245,7 @@ top|Volver arriba|Haut de page|Nach oben|Voltar ao topo
 project|Iniciar un proyecto|Démarrer un projet|Projekt starten|Iniciar um projeto
 contact|Trabajemos juntos.|Travaillons ensemble.|Lass uns loslegen.|Vamos trabalhar juntos.
 servicesTitle|Mis servicios|Mes services|Mein Angebot|Meus serviços
-servicesIntro|Elige un servicio o combina diseño, desarrollo y soporte continuo en una sola solicitud.|Choisissez une prestation ou associez design, développement et suivi dans une même demande.|Wähle eine einzelne Leistung oder kombiniere Design, Entwicklung und laufende Betreuung in einer Anfrage.|Escolha um serviço ou combine design, desenvolvimento e suporte contínuo em um só pedido.
+servicesIntro|Diseño y desarrollo páginas de campaña, portafolios, sitios corporativos y tiendas en línea. También ofrezco SEO tras el lanzamiento.|Je réalise des pages de campagne, portfolios, sites vitrines et boutiques en ligne. Je propose un suivi SEO après la mise en ligne.|Ich gestalte und entwickle Landingpages, Portfolios, Firmenwebsites und Onlineshops und betreue nach dem Start die Suchmaschinenoptimierung.|Crio páginas de campanha, portfólios, sites corporativos e lojas virtuais. Também ofereço SEO após o lançamento.
 pricingTitle|Servicios y precios|Services et tarifs|Leistungen und Preise|Serviços e preços
 pricingIntro|Compara proyectos puntuales y soporte mensual. Precios en USD. Solicita un presupuesto si no se indica el precio.|Comparez les prestations ponctuelles et le suivi mensuel. Les tarifs sont en USD. Demandez un devis pour les prix non indiqués.|Vergleiche einmalige Projekte und monatliche Betreuung. Alle Preise in USD. Nicht aufgeführte Preise auf Anfrage.|Compare projetos avulsos e suporte mensal. Valores em USD. Peça um orçamento para serviços sem preço indicado.
 labTitle|Laboratorio interactivo|Labo interactif|Interaktives Labor|Laboratório interativo
@@ -270,7 +268,6 @@ reset|Borrar|Effacer|Löschen|Limpar
 note|Detalles y plazos del proyecto|Détails et délais du projet|Projektdetails und Zeitraum|Detalhes e prazo do projeto
 empty|Elige un servicio para empezar.|Choisissez un service pour commencer.|Wähle zuerst eine Leistung.|Escolha um serviço para começar.
 missing|Por confirmar|À confirmer|Noch offen|A confirmar
-rate|Conversión a MYR|Conversion en MYR|Umrechnung in MYR|Conversão em MYR
 quantity|Cantidad|Quantité|Menge|Quantidade
 unit|Unidad|Unité|Einheit|Unidade
 print|Imprimir / PDF|Imprimer / PDF|Drucken / PDF|Imprimir / PDF

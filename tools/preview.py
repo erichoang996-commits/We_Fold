@@ -1,7 +1,7 @@
 """Pack the built site into one self-contained review file, without publishing."""
 import base64,json,mimetypes,sys
 from pathlib import Path
-root=Path('dist')
+root=Path(sys.argv[2]) if len(sys.argv)>2 else Path('dist')
 pages={p.relative_to(root).as_posix():p.read_text() for p in root.rglob('index.html')}
 assets={}
 for path in [*root.glob('*.js'),*root.glob('*.css'),*(root/'assets').rglob('*')]:
@@ -11,7 +11,7 @@ data=json.dumps([pages,assets],ensure_ascii=False).replace('<',r'\u003c')
 license=(root/'assets/LICENSE').read_text().replace('--','—')
 doc=r"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KitaFold · Offline preview</title><style>body{margin:0}iframe{border:0;width:100%;height:100%;position:fixed;inset:0}</style></head>
+<link rel="icon" href="data:image/svg+xml;base64,PREVIEW_ICON"><title>KitaFold · Offline preview</title><style>body{margin:0}iframe{border:0;width:100%;height:100%;position:fixed;inset:0}</style></head>
 <body><iframe title="KitaFold"></iframe>
 <script>
 const [pages,assets]=DATA_HERE
@@ -39,7 +39,7 @@ function draw(){
  }else render()
 }
 function render(ready){
- let route=new URL(location.hash.slice(1)||'index.html','https://offline.invalid/')
+ let route=new URL(location.hash.slice(1)||START_ROUTE,'https://offline.invalid/')
  let page=pages[route.pathname.slice(1)]||pages['index.html']
  page=resolveMedia(page.replace(/(?:\.\.?\/)+(site\.js|style\.css|sculpture\.js)/g,(_,name)=>files[name]))
  const state=JSON.stringify({files,search:route.search,enter:!!ready}).replace(/</g,'\\u003c')
@@ -64,4 +64,4 @@ function render(ready){
 onhashchange=draw
 render()
 </script></body></html>"""
-Path(sys.argv[1]).write_text(doc.replace('DATA_HERE',data)+'\n<!--'+license+'-->')
+Path(sys.argv[1]).write_text(doc.replace('PREVIEW_ICON',assets['k.svg'][1]).replace('START_ROUTE',json.dumps(sys.argv[3] if len(sys.argv)>3 else 'index.html').replace('<',r'\u003c')).replace('DATA_HERE',data)+'\n<!--'+license+'-->')

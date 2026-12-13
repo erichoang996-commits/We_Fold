@@ -5,6 +5,8 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node build.mjs && node tools/serve.mjs",
+    "rates": "node tools/rates.mjs",
+    "demo": "node build.mjs --demo && PORT=3001 node tools/serve.mjs demo-dist",
     "test": "node --test tests/*.test.mjs"
   }
 }

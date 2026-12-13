@@ -80,7 +80,7 @@ export function languageMenu(lang, root, link, englishPage) {
   const flag = (region, lazy = false) =>
     `<img class="flag" width="24" height="18" alt="" ${lazy ? 'loading="lazy"' : ''} src="${root}assets/flags/${region}.svg">`
   return `<details class="langs" data-page="${englishPage}">
-    <summary aria-label="${title} · ${locales[lang]}">${flag(current)}<b>${code}</b><i></i></summary>
+    <summary aria-label="${code} · ${title} · ${locales[lang]}">${flag(current)}<b>${code}</b><i></i></summary>
     <div class="language-panel">
       <label><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input type="search" placeholder="${search}" aria-label="${search}" autocomplete="off" spellcheck="false"><output aria-live="polite"></output></label>

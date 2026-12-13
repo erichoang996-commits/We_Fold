@@ -15,6 +15,6 @@ export function cover(key, t, root) {
   if (key === 'poster')
     return `<div class="cover prints"><figure>${poster('Forma', '#c6beab')}</figure><figure>${poster()}</figure></div>`
   if (key === 'planner')
-    return `<div class="cover sprint"><div><b>↱ Sprint</b><h3>${t.planner}</h3><div class="meter"></div>${['web', 'brand', 'app'].map((k, i) => `<p>▣   ${t[k]} <small>${[t.done, t.doing, t.todo][i]}</small></p>`).join('')}</div></div>`
+    return `<div class="cover sprint"><div><b>↱ Sprint</b><h3>${t.planner}</h3><div class="meter"></div>${['web', 'pages', 'seo'].map((k, i) => `<p>▣   ${t[k]} <small>${[t.done, t.doing, t.todo][i]}</small></p>`).join('')}</div></div>`
   return `<div class="cover booking"><div><b>◒   Orbit</b><h3>${t.date}</h3><div>${Array.from({ length: 28 }, (_, i) => `<span>${i + 1}</span>`).join('')}</div><small>10:00    12:00    14:00</small></div></div>`
 }

@@ -31,7 +31,7 @@ function installWheel(preference) {
       e.shiftKey ||
       e.altKey ||
       $('dialog').open ||
-      e.target.closest('input,textarea,select,aside,.langs,[contenteditable]')
+      e.target.closest('input,textarea,select,aside,.langs,.currency,[contenteditable]')
     )
       return stop()
 
@@ -87,7 +87,7 @@ function installPointer(preference) {
     const target = document.elementFromPoint(toX, toY)
     if (
       !target ||
-      target.closest('dialog,input,select,textarea,.language-panel,[contenteditable]') ||
+      target.closest('dialog,input,select,textarea,.language-panel,.currency-panel,[contenteditable]') ||
       $('dialog').open
     ) {
       return hide()

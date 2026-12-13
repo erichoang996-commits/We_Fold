@@ -3,8 +3,20 @@ import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, works } from './src/gallery.mjs'
 import { load } from './tools/finance.mjs'
-import { services, monthly } from './pricing.mjs'
-const { output: config } = load()
+import { billingText } from './src/billing-text.mjs'
+import {
+  services,
+  coreServices,
+  monthly,
+  packages,
+  inactiveServices,
+  formatMoney,
+  unitQuote,
+} from './pricing.mjs'
+const demo = process.argv.includes('--demo')
+if (demo && process.env.CI) throw Error('Test rates are disabled for deployments')
+const config = demo ? (await import('./tests/example.mjs')).example() : load().output
+const dataDir = demo ? 'demo-dist' : 'dist'
 const template = readFileSync('index.html', 'utf8')
 const pages = ['home', 'work', 'services', 'lab', 'pricing', 'studio', 'quote']
 const langs = Object.keys(locales)
@@ -15,10 +27,10 @@ const canonical = (lang, page) => domain + path(lang, page)
 const arrow = (dir = 'up') =>
   `<svg class="arrow ${dir}" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>`
 const indexes = (i) => String(i + 1).padStart(2, '0')
-const save = (file, html) => writeFileSync('dist/' + file, html)
-mkdirSync('dist/assets', { recursive: true })
-cpSync('assets/flags', 'dist/assets/flags', { recursive: true })
-for (const file of ['style.css', 'sculpture.js']) copyFileSync(file, 'dist/' + file)
+const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
+mkdirSync(dataDir + '/assets', { recursive: true })
+cpSync('assets/flags', dataDir + '/assets/flags', { recursive: true })
+for (const file of ['style.css', 'sculpture.js']) copyFileSync(file, dataDir + '/' + file)
 for (const file of [
   'LICENSE',
   'thai.woff2',
@@ -40,7 +52,7 @@ for (const file of [
   'studio.webp',
   ...[0, 1, 2].map((i) => 'fold-' + i + '.webp'),
 ])
-  copyFileSync('assets/' + file, 'dist/assets/' + file)
+  copyFileSync('assets/' + file, dataDir + '/assets/' + file)
 save(
   'site.js',
   [
@@ -49,6 +61,9 @@ save(
     'src/motion.js',
     'src/translate-options.js',
     'src/language-menu.js',
+    'src/currency.js',
+    'src/quotation.js',
+    'src/pdf.js',
     'site.js',
   ]
     .map((f) => readFileSync(f, 'utf8').replaceAll('export ', ''))
@@ -58,15 +73,19 @@ for (const lang of langs)
   for (const page of pages) {
     const dir = path(lang, page),
       root = '../'.repeat(dir.split('/').length - 1) || './'
-    const t = copy[lang]
+    const t = { ...copy[lang], ...billingText(lang) }
+    for (const key of inactiveServices) {
+      delete t[key]
+      delete t[key + 'D']
+    }
     const url = canonical(lang, page)
     const link = (p, locale = lang) => root + path(locale, p) + 'index.html'
     const btn = (p, label = t[p], type = 'ink', dir = 'up') =>
-      `<a class="pill ${type}" href="${link(p)}">${label} ${arrow(dir)}</a>`
+      `<a class="pill ${type}" aria-label="${label}" href="${link(p)}">${label} ${arrow(dir)}</a>`
     const title = t[page + 'Title'] + (page === 'studio' ? '' : ' — KitaFold')
     const desc = t[page === 'home' ? 'intro' : page + 'Intro']
     urls.push(url)
-    mkdirSync('dist/' + dir, { recursive: true })
+    mkdirSync(dataDir + '/' + dir, { recursive: true })
     const logo = `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
     const header = `<header class="wrap">${logo}
     <nav id="nav">${pages
@@ -74,6 +93,11 @@ for (const lang of langs)
       .map((p) => `<a href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${t[p]}</a>`)
       .join('')}</nav>
     <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
+    <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
+      <div class="currency-panel"><div class="spread"><strong>${t.currency}</strong><button data-info aria-label="${t.info}">ⓘ</button></div>
+      <input type="search" aria-label="${t.searchFx}" placeholder="${t.searchFx}" autocomplete="off" spellcheck="false">
+      <div id="fx-list"></div><small class="market-status"></small></div>
+    </details>
     ${btn('quote', t.talk)}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
  </header>`
     const hero = `<section class="wrap hero">
@@ -106,39 +130,59 @@ for (const lang of langs)
       .join('')}</div>
     ${page === 'home' ? `<div class="all-work">${btn('work', t.allWork, 'outline')}</div>` : ''}
  </div></section>`
-    const items = services
+    const marketNote = `<div class="market-note"><button data-info>USD · ${t.info} ⓘ</button><small class="market-status"></small></div>`
+    const price = (k) => {
+      const unit = unitQuote(k, config)
+      return `<div class="cost" data-price="${k}">${
+        unit.usd == null
+          ? t.onRequest
+          : `<strong>${unit.from ? t.from + ' ' : ''}${formatMoney(unit.usd, 'USD', lang)}</strong>
+      <span class="reference"></span>`
+      }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
+    }
+    const items = coreServices
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary><small>/ ${indexes(i)}</small>${t[k]}<i></i></summary><div><p>${t[k + 'D']}</p><a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary><small>/ ${indexes(i)}</small>${t[k]}<i></i></summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
       )
       .join('')
-    const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread"><h2>${t.servicesTitle}</h2>${btn('pricing', t.pricing, 'lime')}</div>${items}</div></section>`
-    const rows = services
-      .map((k) => {
-        const kind = monthly.includes(k) ? 'monthly' : 'once'
-        const price = config.prices[k]
-        return `<div class="row" data-kind="${kind}"><div><h3>${t[k]}</h3><small>${t[k + 'D']}</small></div><div>${price ? 'USD ' + (price / 100).toFixed(2) : t.onRequest}<small>${t[kind]}</small></div>
-   ${page === 'pricing' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`}</div>`
-      })
-      .join('')
-    const pricing = `<section class="wrap block">${filters(['once', 'monthly'])}${rows}</section>`
-    const quote = `<div class="wrap block calculator"><section>${filters(['once', 'monthly'])}${rows}</section>
-   <button class="jump pill lime" hidden></button><aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
-     <div id="result" aria-live="polite"></div><label>${t.note}<textarea rows="3" maxlength="600"></textarea></label>
-     <a id="send" target="_blank" rel="noopener noreferrer" class="pill lime">${t.send}${arrow()}</a>
-     ${config.whatsapp ? '' : `<small>${t.chooser}</small>`}
-     <div class="spread"><button id="copy">${t.copy}</button><button id="print">${t.print}</button></div>
-     <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
-   </aside></div>`
+    const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread">${page === 'home' ? `<h2>${t.servicesTitle}</h2>` : `<a class="under" href="#types">${t.compare} ${arrow('down')}</a>`}${btn(page === 'home' ? 'services' : 'pricing', page === 'home' ? t.services : t.pricing, 'lime')}</div>${items}</div></section>`
+    const rows = (keys) =>
+      keys
+        .map((k) => {
+          const kind = monthly.includes(k) ? 'monthly' : 'once'
+          const category = packages.includes(k)
+            ? 'compare'
+            : ['pages', 'languages', 'features', 'maintenance'].includes(k)
+              ? 'addons'
+              : ''
+          const desc = t[k + 'D'] || t[category || kind]
+          return `<div class="row" data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small></div>${price(k)}
+      ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`}</div>`
+        })
+        .join('')
+    const types = `<section class="wrap block site-types" id="types"><h2>${t.compare}</h2>
+      ${rows(packages)}</section>`
+    const listing = marketNote + filters(['once', 'monthly', 'compare', 'addons']) + rows(services)
+    const pricing = `<section class="wrap block">${listing}</section>`
+    const quote = `<div class="wrap block calculator"><section>${listing}</section>
+    <button class="jump pill lime" hidden></button>
+    <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
+      <div id="result" aria-live="polite"></div><label>${t.note}<textarea rows="3" maxlength="600"></textarea></label>
+      <a id="send" target="_blank" rel="noopener noreferrer" class="pill lime">${t.send}${arrow()}</a>
+      ${config.whatsapp ? '' : `<small>${t.chooser}</small>`}
+      <div class="quote-actions"><button id="copy">${t.copy}</button><button id="print">${t.print}</button><button id="pdf">${t.pdf}</button><button id="final">${t.final}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
+      <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
+    </aside><pre id="print-quote"></pre></div>`
     const lab = `<section class="wrap block demos">${['poster', 'planner', 'book', 'kinetic'].map((key, i) => `<div><div aria-hidden="true">${cover(key, t, root)}</div><div><small>/ ${indexes(i)}</small><h2>${t[key]}</h2><p>${t[key + 'D']}</p><button class="pill ink" data-demo="${key}">${t.tryIt}${arrow()}</button></div></div>`).join('')}</section>`
     const notes = `<div class="wrap block" id="blog"><h2>${t.journal}</h2>${['loop', 'neon'].map((k) => `<button class="journal" data-demo="${k}">${t[k]}${arrow()}</button>`).join('')}</div>`
-    const studio = `<section id="about" class="wrap block"><div class="feature"> <video muted playsinline loop preload="none" poster="${root}assets/poster.webp" src="${root}assets/fold.mp4"></video><div><h2>${t.film}</h2><p>${t.filmD}</p><button class="pill lime" data-demo="film">${t.tryIt}${arrow()}</button></div><button id="play" class="pause stopped" aria-label="${t.play}"></button></div></section>`
+    const studio = `<section id="about" class="wrap block"><div class="feature"> <video muted playsinline loop preload="none" poster="${root}assets/poster.webp" src="${root}assets/fold.mp4"></video><div><h2>${t.kinetic}</h2><p>${t.kineticD}</p><button class="pill lime" data-demo="kinetic">${t.tryIt}${arrow()}</button></div><button id="play" class="pause stopped" aria-label="${t.play}"></button></div></section>`
     const refs = `<section class="wrap block"><h3>${t.refs}</h3><div class="refs">${['architecture', 'calendar', 'drawing', 'people', 'studio'].map((k, i) => `<button data-demo="${k}" aria-label="${t.refs} ${i + 1}"><img src="${root}assets/${k}.webp" loading="lazy" alt=""></button>`).join('')}</div></section>`
     const intro = `<div class="wrap intro"><h1>${t[page + 'Title']}</h1><p>${desc}</p></div>`
     const content = {
       home: hero + gallery + serviceList + studio + notes,
       work: gallery,
-      services: serviceList,
+      services: serviceList + types,
       pricing,
       quote,
       lab,
@@ -148,7 +192,23 @@ for (const lang of langs)
     <div class="spread"><h2>${t.contact}</h2>${btn(page === 'quote' ? 'work' : 'quote', page === 'quote' ? t.view : t.project, 'lime')}</div>
     <div class="spread base">${logo}<a href="${link('studio')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
  </div></footer>`
-    const meta = `<title>${title.replaceAll('&', '&amp;')}</title>
+    const offers = (
+      page === 'pricing' || page === 'quote'
+        ? services
+        : page === 'services'
+          ? [...coreServices, ...packages]
+          : page === 'home'
+            ? coreServices
+            : []
+    )
+      .filter((k) => config.prices[k] != null && !demo)
+      .map((k) => ({
+        '@type': 'Offer',
+        name: t[k],
+        priceCurrency: 'USD',
+        price: (unitQuote(k, config).usd / 100).toFixed(2),
+      }))
+    const meta = `${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
  <meta name="description" content="${desc}">
  <link rel="canonical" href="${url}">
  ${langs
@@ -160,13 +220,13 @@ for (const lang of langs)
    .join('\n')}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
  <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}assets/fold-0.webp">
- <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, isPartOf: { '@type': 'WebSite', name: 'KitaFold', url: domain } })}</script>`
+ <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), isPartOf: { '@type': 'WebSite', name: 'KitaFold', url: domain } })}</script>`
     const data = {
       lang,
       meta,
       root,
       page,
-      header,
+      header: header + (demo ? `<div class="test-strip">${t.demo}</div>` : ''),
       content,
       footer,
       close: t.close,
@@ -179,6 +239,7 @@ for (const lang of langs)
       template.replace(/{{(\w+)}}/g, (_, key) => data[key]),
     )
   }
+save('market.json', JSON.stringify(config.market))
 save(
   'sitemap.xml',
   `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`,

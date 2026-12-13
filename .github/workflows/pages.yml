@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Asia/Kuala_Lumpur = UTC+8. Recheck delayed data on weekdays.
+    - cron: '10 5 * * *'
+    - cron: '40 5 * * 1-5'
+    - cron: '10 7 * * 1-5'
 
 permissions:
   contents: read
@@ -21,26 +26,47 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Test and build static files
+      - run: npm test
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/bnm.json
+          key: bnm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bnm-v1-
+      - name: Refresh official market snapshot
+        id: rates
+        run: npm run rates
+      - uses: actions/cache/save@v4
+        if: steps.rates.outputs.cache == 'true'
+        with:
+          path: .cache/bnm.json
+          key: bnm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Build USD catalogue
+        if: steps.rates.outputs.skip != 'true'
+        env:
+          KITAFOLD_CONFIG_JSON: ${{ secrets.KITAFOLD_CONFIG_JSON }}
+        run: npm run build
+      - name: Record checksums
+        if: steps.rates.outputs.skip != 'true'
         id: prepare
         run: |
-          npm test
-          npm run build
           cd dist
           {
             echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT"
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
+              zh-Hans/{services,pricing,quote}/index.html market.json \
               site.js style.css sculpture.js assets/anim0.mp4 assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
             echo END
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
+        if: steps.rates.outputs.skip != 'true'
         with:
           name: ${{ steps.prepare.outputs.artifact }}
           path: dist
 
   publish:
     needs: build
+    if: needs.build.outputs.artifact != ''
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -61,7 +87,7 @@ jobs:
           test -n "$CHECKSUMS"
           while read -r hash file; do
             path="${file%index.html}"
-            url="https://kitafold.com/${path}?v=${GITHUB_SHA}"
+            url="https://kitafold.com/${path}?v=${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
             for attempt in {1..10}; do
               if curl -fsS --max-time 15 -o live "$url" && echo "$hash  live" | sha256sum -c --status; then
                 echo "Verified https://kitafold.com/$path against $file"

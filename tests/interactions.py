@@ -52,25 +52,25 @@ with sync_playwright() as pw:
         with p.expect_download() as dl:p.click('.editor a')
         assert 'Kita &amp; Fold' in Path(dl.value.path()).read_text()
         p.click('.follow')
-        assert p.input_value('[data-key=brand] input')=='1'
-        p.click('[data-key=brand] button:last-child')
-        p.click('[data-key=care] button:last-child')
+        assert p.input_value('[data-key=web] input')=='1'
+        p.click('[data-key=web] button:last-child')
+        p.click('[data-key=seo] button:last-child')
         p.fill('aside label textarea','Review & confirm 设计')
         msg=unquote(p.get_attribute('#send','href'))
         assert '× 2' in msg and 'Monthly' in msg and 'Review & confirm 设计' in msg and 'USD' in msg
         p.click('.langs summary')
         p.click('.langs a[lang="zh-Hans"]')
         assert p.locator('html').get_attribute('lang')=='zh-Hans'
-        assert p.input_value('[data-key=brand] input')=='2'
+        assert p.input_value('[data-key=web] input')=='2'
         p.click('#reset')
         assert not p.get_attribute('#send','href')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="services/"]')
         p.locator('#services summary').first.click()
         assert p.locator('#services details[open]').count()==1
-        p.click('#services .spread a')
+        p.click('#services .spread a.pill')
         p.click('[data-filter=monthly]')
-        assert p.locator('.row:visible').count()==3
+        assert p.locator('.row:visible').count()==2
         p.click('header .logo')
         p.click('.cta .under')
         p.click('[data-demo=kinetic]')

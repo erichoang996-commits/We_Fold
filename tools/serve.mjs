@@ -13,7 +13,7 @@ const mime = {
   '.xml': 'application/xml',
   '.txt': 'text/plain',
 }
-const root = resolve('dist')
+const root = resolve(process.argv[2] || 'dist')
 createServer((req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
@@ -53,4 +53,6 @@ createServer((req, res) => {
     res.writeHead(404)
     res.end('Not found')
   }
-}).listen(3000, '0.0.0.0', () => console.log('KitaFold preview on port 3000'))
+}).listen(Number(process.env.PORT || 3000), '0.0.0.0', () =>
+  console.log('KitaFold preview on port ' + (process.env.PORT || 3000)),
+)

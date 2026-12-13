@@ -20,31 +20,49 @@
 
 其余 235 个选项由 `src/translate-options.js` 提供，点击后在新标签页打开 Google Translate。只传送对应英文页面的公开网址，不传送查询参数、报价或表单资料。此部分依赖第三方网络服务及其支持的语种，没有独立的站内 SEO 页面。旗帜代表常用地区，不限定一种语言的使用范围。SVG 图标来自 flag-icons，字体和语言列表的授权说明见 `assets/LICENSE`。
 
-## 补充报价资料
+## 网站设计与 SEO
 
-私有资料请保存在仓库、预览目录和下载目录之外。只给 `KITAFOLD_CONFIG` 传本地 JSON 文件路径。文件可以从空对象 `{}` 开始，未配置的服务显示询价。
+当前主要提供网站设计与制作、SEO。服务页可比较八种网站，附加项包括页面、语言、功能和网站维护。四个可操作示例用于说明网页交互，未列为客户案例。旧业务的配置键以 inactiveServices 保留，不再接收报价或进入公开的服务目录。语言切换与货币切换独立，旧业务选择不会继续计费。
 
-| 字段 | 值 |
+## 报价与汇率设置
+
+正式业务资料保存在仓库和预览目录以外。将本地 JSON 路径赋给环境变量 KITAFOLD_CONFIG。发布时可在 GitHub 仓库 Settings → Secrets and variables → Actions 添加名为 KITAFOLD_CONFIG_JSON 的 Secret，内容为同一份 JSON。只在构建步骤读取，勿直接修改 dist、提交私有配置或把内部成本写入前端。空对象 {} 允许访客询价。
+
+| 私有配置 | 说明 |
 | --- | --- |
-| whatsapp | 包含国家码的纯数字字符串，不带加号和空格。未配置时，由用户在 WhatsApp 中自行选收件人。 |
-| fx.myrPerUsd | 从 Touch ’n Go 核实的每 1 USD 对应 MYR 数量。若拿到的是每 1 MYR 对应 USD，先取倒数。 |
-| fx.checkedAt | 实际核实时间，UTC ISO 格式，以 Z 结尾。 |
-| fx.validHours | 1 至 168 小时内自行确定的有效期。 |
-| margin | 最低毛利率，小数，0 至 0.99。 |
-| offers | 以服务 ID 为键的对象。每个值需要 usd（销售单价，美元）、costUsd（美元成本），可加 costMyr（另计的马币成本）。 |
+| whatsapp | 带国家码的数字字符串，无加号、空格。未填时由用户在 WhatsApp 选择联系人。 |
+| taxPercent | 默认 8，按百分数填写，最多两位小数。税务适用性由经营者核实。 |
+| margin | 有正式价格时填写最低毛利率，0 至 0.99 之间的小数。 |
+| offers | 用服务 ID 作为键，每个值为独立服务配置。仅填已确认的价格。 |
+| offers.ID.myr | 内部 MYR 基价，最多两位小数。兼容已有固定美元单价 usd。两者只填一项。 |
+| offers.ID.costMyr / costUsd | 对应成本，至少填一项，若都有则相加。 |
+| offers.ID.taxable | 布尔值，只有 true 的项目计税。 |
+| offers.ID.taxIncluded | 已含税项目同时设置 taxable 和 taxIncluded 为 true，保留原含税总价。 |
+| offers.ID.from | true 表示起价。 |
 
-一次性服务 ID 为 web、brand、app、creative、film、shop，月费服务为 seo、retainer、care。只填写已有正式报价的项目。每个已配置的 offer 都需要 margin。运行以下本地命令，替换路径后使用。
+支持的 ID 列在 pricing.mjs。web 为定制网站，八种网站为 landing、personal、portfolio、business、corporate、catalog、shop、industry。pages、languages、features 为附加项。seo 和 maintenance 为月费。
+
+本地命令如下。第一条中的路径需替换为私有文件所在位置。财务报告只在本地运行，不要把报告传到公开日志。
 
 ```sh
 export KITAFOLD_CONFIG=/path/to/kitafold.private.json
+npm run rates
 node tools/finance.mjs
-npm run build
+npm start
 ```
 
-核算采用成本除以（1 减最低毛利率），向上舍入到美分。低于下限会阻止新构建，不会擅自加价。存在马币成本时，过期汇率会阻止重建。页面在汇率过期后停止显示马币换算，仍展示最后一次构建通过的美元价格。更新时重新核实 Touch ’n Go，修改汇率和时间，执行上述命令。没有连接任何自动抓取汇率的服务。前端报价仅作估算，正式接单需重新核价。
+构建时读取 [BNM 午间市场中间价](https://data.gov.my/data-catalogue/exchangerates_daily_1200) 的本地快照。更新器先请求官方 API，再读取官方 CSV。只取最新交易日的 middle 行。普通货币列以 1 个外币单位对应的 MYR 为单位，只有明确表示 100 单位的字段才除以 100。数据格式见[官方元数据](https://github.com/data-gov-my/datagovmy-meta/blob/main/data-catalogue/exchangerates_daily_1200.json)。总共尝试三轮，校验日期、币种、数值和数量级后原子写入 .cache/bnm.json。校验失败保留最近可信数据并显示未更新提示。周末和休市日沿用最近交易日。无可用基础数据或未配单价时显示询价。没有独立汇率的币种不会出现在货币列表中。
+
+客户选择优先级为手动保存、服务器提供的可信国家、浏览器明确地区、USD。GitHub Pages 本身没有访客国家字段。如以后接入可控的边缘服务，可按请求注入 Server-Timing 响应头 kf-country;desc="MY" 或 visitor-country meta 标签，注意按国家区分缓存。没有调用定位服务、保存 IP 或从页面语言推断国家。货币偏好和已保存或已打开 WhatsApp 分享的报价保存在浏览器本地。清除站点数据会清除历史，正式交付请另存 PDF。网页不能确认 WhatsApp 是否实际发送，亦不提供跨设备的签发记录。
+
+计价在服务端构建阶段将内部 MYR 换为 USD 美分，成本除以 1 减最低毛利率得到下限，向上取整到分。低于下限会阻止新构建，不会自动调整价格。浏览器用整数分汇总应税、免税和已含税项目。月费独立，订金为一次性含税总额的一半，尾款取差额。当地金额按同一交易日交叉汇率换算，各行独立四舍五入，订金和尾款的当地显示可能与当地合计相差一个最小单位。最终以 USD 为准。
+
+## 预览与测试
+
+- npm start 启动 3000 端口的正常预览。npm run demo 在 3001 端口使用独立的 demo-dist 目录，带有醒目的测试标识，价格和汇率仅为算术测试样本。CI 拒绝演示构建，不得发布 demo-dist。
+- npm test 包括金额、税费、币种、API/CSV、缓存、成本保密及结构化数据。启动上述两个预览后，用 python tests/currency.py 检查浏览器行为。最后一项询价检查使用无商业配置、无市场缓存的正常构建。
+- 单文件预览可用 python tools/preview.py KitaFold.html dist zh-Hans/services/index.html 导出。测试版可用 python tools/preview.py KitaFold-Test.html demo-dist 'zh-Hans/quote/index.html?add=business' 导出。单文件中的汇率快照不联网刷新。
 
 ## 发布
 
-推送到 main 后，GitHub Actions 会运行测试并构建 dist，再把静态网站发布到 https://kitafold.com/。发布后会核对首页、中文页面、作品页和动效资源是否与构建结果一致。预览服务器的 noindex 响应头仅在本地使用。
-
-当前工作流没有注入商业配置。未配置的服务会显示询价，汇率留空，WhatsApp 由用户选择收件人。以后如需在 CI 中使用业务配置，请通过私密文件传入，避免在仓库、日志和构建产物中公开成本。
+仅当决定正式发布后才将改动合入 main。现有 GitHub Pages 工作流会在推送 main 或手动触发时执行测试、更新汇率、构建及发布 dist，并核对线上文件。新的定时设置在合入默认分支且 GitHub Actions 可用后生效。每天 UTC 05:10 即马来西亚时间 13:10 尝试更新，工作日 13:40 和 15:10 补查，当天交易日数据已命中缓存时跳过重复请求和定时发布。GitHub 定时任务有可能排队延迟。GitHub Actions 缓存只包含公开市场数据。刷新或重新打开网页后可见最近发布的价格，已保存的报价使用原始快照。

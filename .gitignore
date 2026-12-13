@@ -2,3 +2,5 @@ dist/
 *.private.json
 node_modules/
 __pycache__/
+.cache/
+demo-dist/

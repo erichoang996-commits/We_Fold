@@ -26,18 +26,18 @@ pricing|Pricing|价格|Harga|料金|가격|Harga
 lab|Playground|实验室|Interaktif|体験ラボ|실험실|Eksperimen
 studio|Studio|工作室|Studio|スタジオ|스튜디오|Studio
 quote|Get a quote|获取报价|Minta sebut harga|見積もり|견적 받기|Minta penawaran
-talk|Let’s talk|联系我|Hubungi saya|お問い合わせ|문의하기|Hubungi saya
-view|View work|查看作品|Lihat karya|作品を見る|작업 보기|Lihat karya
-design|Design that|创意设计|Reka bentuk|デザインで|디자인으로|Desain yang
-unfold|unfolds.|层层展开。|berlapis.|ひらく。|펼치다.|berkembang.
-intro|An independent digital studio crafting distinct brands, websites and digital products.|独立数字设计工作室，专注品牌形象、网站设计与数字产品开发。|Studio digital bebas yang mencipta identiti jenama, laman web dan produk digital.|ブランド、ウェブサイト、デジタルプロダクトを手がける独立系デザインスタジオ。|브랜드, 웹사이트와 디지털 제품을 만드는 독립 디자인 스튜디오입니다.|Studio digital independen untuk identitas merek, situs web, dan produk digital.
-homeTitle|Independent web design and development studio|独立网站设计与开发工作室|Studio reka bentuk dan pembangunan web|ウェブデザインと開発スタジオ|독립 웹 디자인 및 개발 스튜디오|Studio desain dan pengembangan web
-workTitle|Selected work|精选作品|Karya terpilih|制作実績|주요 작업|Karya pilihan
-workIntro|Personal explorations in motion, visual identity and product design. Open a study to try it yourself.|个人动态设计、视觉识别及产品设计实验。打开作品，亲自体验交互。|Eksperimen peribadi dalam gerakan, identiti visual dan produk. Buka untuk mencuba.|モーション、ビジュアル、プロダクトの自主制作。各作品を開いて体験できます。|모션과 아이덴티티, 제품 디자인 개인 프로젝트입니다. 열어서 직접 체험하세요.|Eksplorasi pribadi dalam gerak, identitas visual, dan produk. Buka untuk mencoba.
+talk|Let’s talk|获取报价|Hubungi saya|お問い合わせ|문의하기|Hubungi saya
+view|View work|查看示例|Lihat karya|作品を見る|작업 보기|Lihat karya
+design|Web design|网站设计|Reka bentuk|デザインで|디자인으로|Desain yang
+unfold|& SEO.|与 SEO|berlapis.|ひらく。|펼치다.|berkembang.
+intro|I design and build websites, then improve how customers find them through search.|我为个人和企业设计、制作网站，也通过 SEO 帮助顾客在搜索时找到你的服务。|Saya mereka bentuk dan membina laman web serta membantu pelanggan menemui perniagaan anda melalui SEO.|ウェブサイトのデザインと制作から、検索で見つけてもらうための SEO まで対応します。|웹사이트 디자인과 제작부터 검색을 통한 고객 유입을 돕는 SEO까지 함께합니다.|Saya mendesain dan membangun situs web serta membantu pelanggan menemukan bisnis Anda melalui SEO.
+homeTitle|Independent web design and development studio|网站设计、制作与 SEO 优化|Studio reka bentuk dan pembangunan web|ウェブデザインと開発スタジオ|독립 웹 디자인 및 개발 스튜디오|Studio desain dan pengembangan web
+workTitle|Web experiments|网页设计练习|Eksperimen web|ウェブデザインの試作|웹 디자인 실험|Latihan desain web
+workIntro|Explore four interactive design exercises, from a moving sculpture to a booking form. Each runs in your browser.|这里有四个网页交互练习。点开看看动画如何响应鼠标，或试试修改一笔模拟预约。|Cuba empat latihan interaktif dalam pelayar, daripada arca bergerak hingga borang tempahan.|動く彫刻から予約フォームまで、ブラウザで試せる4つのウェブ制作練習です。|움직이는 조형물부터 예약 양식까지, 네 가지 웹 디자인 연습을 브라우저에서 체험하세요.|Coba empat latihan desain interaktif di peramban, dari patung bergerak hingga formulir pemesanan.
 all|All|全部|Semua|すべて|전체|Semua
-allWork|All work|所有作品|Semua karya|作品一覧|모든 작업|Semua karya
+allWork|All demos|全部练习|Semua karya|作品一覧|모든 작업|Semua karya
 motion|Motion|动态设计|Gerakan|モーション|모션|Gerak
-identity|Branding|品牌识别|Penjenamaan|ブランディング|브랜딩|Identitas
+identity|Branding|视觉排版|Penjenamaan|ブランディング|브랜딩|Identitas
 product|Digital product|数字产品|Produk digital|プロダクト|디지털 제품|Produk digital
 pause|Pause|暂停|Jeda|一時停止|일시 정지|Jeda
 play|Play|播放|Main|再生|재생|Putar
@@ -49,16 +49,16 @@ scroll|Scroll to explore|向下探索|Skrol ke bawah|スクロール|아래로 �
 top|Back to top|回到顶部|Kembali ke atas|トップへ|맨 위로|Ke atas
 project|Start a project|开启项目|Mulakan projek|相談する|프로젝트 시작|Mulai proyek
 contact|Let’s work together.|一起做点新东西。|Mari bekerjasama.|一緒につくろう。|함께 만들어요.|Mari bekerja sama.
-servicesTitle|What I do|服务项目|Servis saya|提供サービス|서비스 안내|Layanan saya
-servicesIntro|Choose a single deliverable or combine design, development and ongoing support in one brief.|选择单项服务，或将设计、开发和持续支持组合成一份项目需求。|Pilih satu servis atau gabungkan reka bentuk, pembangunan dan sokongan berterusan.|単体の制作からデザイン、開発、継続サポートまで自由に組み合わせられます。|디자인, 개발과 지속적인 지원을 단독 또는 통합해서 의뢰하세요.|Pilih satu layanan atau gabungkan desain, pengembangan, dan dukungan berkelanjutan.
+servicesTitle|Web design & SEO|网站设计与 SEO|Servis saya|提供サービス|서비스 안내|Layanan saya
+servicesIntro|Start with a landing page, portfolio, business site or online store. I design and build the site and offer ongoing SEO after launch.|推广活动可以从一个落地页开始，展示业务可以做企业官网，在线销售则适合电商网站。我负责设计和开发，也提供上线后的 SEO 优化。|Pilih halaman kempen, portfolio, laman perniagaan atau kedai dalam talian. Saya menyediakan reka bentuk, pembangunan dan SEO selepas pelancaran.|ランディングページやポートフォリオ、企業サイト、ECサイトの制作と公開後のSEOに対応します。|랜딩 페이지, 포트폴리오, 기업 사이트, 쇼핑몰을 디자인하고 제작합니다. 출시 후 SEO도 지원합니다.|Pilih halaman promosi, portofolio, situs bisnis atau toko online. Saya menangani desain, pengembangan dan SEO setelah peluncuran.
 pricingTitle|Services & pricing|服务与价格|Servis dan harga|サービスと料金|서비스 및 가격|Layanan dan harga
-pricingIntro|Compare one-time projects and monthly support. Prices are in USD. Request a custom estimate for unlisted rates.|对比单次项目和月度支持。统一以美元计价，未标价项目请询价。|Bandingkan projek sekali bayar dan sokongan bulanan dalam USD. Minta anggaran jika harga tidak tertera.|単発制作と月額サポートを比較。通貨は米ドルです。未掲載の料金はご相談ください。|일회성 프로젝트와 월간 지원을 비교하세요. 모든 가격은 미국 달러이며 미정 항목은 문의해 주세요.|Bandingkan proyek sekali bayar dan dukungan bulanan dalam USD. Minta estimasi untuk harga yang belum tercantum.
+pricingIntro|Compare one-time projects and monthly support. Prices are in USD. Request a custom estimate for unlisted rates.|先选网站类型，再按需增加页面、语言或功能。建站费和每月 SEO 费用分开计算，美元报价以外的金额仅供参考。|Bandingkan projek sekali bayar dan sokongan bulanan dalam USD. Minta anggaran jika harga tidak tertera.|単発制作と月額サポートを比較。通貨は米ドルです。未掲載の料金はご相談ください。|일회성 프로젝트와 월간 지원을 비교하세요. 모든 가격은 미국 달러이며 미정 항목은 문의해 주세요.|Bandingkan proyek sekali bayar dan dukungan bulanan dalam USD. Minta estimasi untuk harga yang belum tercantum.
 labTitle|Playground|互动实验室|Ruang interaktif|体験ラボ|인터랙티브 랩|Ruang eksperimen
-labIntro|Make a poster, plan a sprint or test a booking flow. These demos run in your browser without sending data.|设计海报、规划任务或体验预约流程。演示都在浏览器里运行，不会发送数据。|Cipta poster, susun tugas atau uji tempahan dalam pelayar tanpa menghantar data.|ポスター制作、タスク管理、予約フローをブラウザで体験。データは送信されません。|포스터 제작, 작업 관리, 예약을 브라우저에서 직접 체험하세요. 데이터는 전송되지 않습니다.|Buat poster, atur tugas, atau coba reservasi di browser tanpa mengirim data.
+labIntro|Make a poster, plan a sprint or test a booking flow. These demos run in your browser without sending data.|给海报换个配色，移动看板上的任务，或走一遍预约流程。这里的操作只在你的浏览器里生效。|Cipta poster, susun tugas atau uji tempahan dalam pelayar tanpa menghantar data.|ポスター制作、タスク管理、予約フローをブラウザで体験。データは送信されません。|포스터 제작, 작업 관리, 예약을 브라우저에서 직접 체험하세요. 데이터는 전송되지 않습니다.|Buat poster, atur tugas, atau coba reservasi di browser tanpa mengirim data.
 studioTitle|Inside KitaFold|关于 KitaFold|Tentang KitaFold|KitaFold について|KitaFold 소개|Mengenal KitaFold
-studioIntro|I bring typography, interaction and code together. My process starts with the action a visitor needs to take, then works back to the simplest interface that gets them there.|我将排版、交互和编程结合起来。从访客要完成的动作出发，反推最简洁的操作路径。|Saya menggabungkan tipografi, interaksi dan kod. Saya bermula dengan tujuan pelawat untuk membina antara muka yang ringkas.|文字、動き、コードを組み合わせ、訪問者の目的から逆算してシンプルな画面を設計します。|타이포그래피와 인터랙션, 코드를 결합합니다. 방문자의 목적에서 출발해 가장 단순한 화면을 설계합니다.|Saya memadukan tipografi, interaksi, dan kode. Dari tujuan pengunjung, saya merancang antarmuka sesederhana mungkin.
+studioIntro|I bring typography, interaction and code together. My process starts with the action a visitor needs to take, then works back to the simplest interface that gets them there.|我负责网站设计、开发和 SEO。开始画页面之前，我会先和你一起弄清楚，访客怎样找到你，又该如何联系你。|Saya menggabungkan tipografi, interaksi dan kod. Saya bermula dengan tujuan pelawat untuk membina antara muka yang ringkas.|文字、動き、コードを組み合わせ、訪問者の目的から逆算してシンプルな画面を設計します。|타이포그래피와 인터랙션, 코드를 결합합니다. 방문자의 목적에서 출발해 가장 단순한 화면을 설계합니다.|Saya memadukan tipografi, interaksi, dan kode. Dari tujuan pengunjung, saya merancang antarmuka sesederhana mungkin.
 quoteTitle|Project estimate|项目报价|Anggaran projek|見積もり|프로젝트 견적|Estimasi proyek
-quoteIntro|Choose services and quantities. Review your USD estimate and prepare a WhatsApp inquiry.|选择服务与数量，查看美元估算，生成 WhatsApp 询价消息。|Pilih servis dan kuantiti, semak anggaran USD dan sediakan mesej WhatsApp.|内容と数量を選び、米ドルでの概算を確認して WhatsApp で相談できます。|서비스와 수량을 선택해 USD 견적을 확인하고 WhatsApp 문의를 준비하세요.|Pilih layanan dan jumlah, periksa estimasi USD, dan siapkan pesan WhatsApp.
+quoteIntro|Choose services and quantities. Review your USD estimate and prepare a WhatsApp inquiry.|选择服务和数量，查看税费、订金及每月费用。你可以下载报价单，或通过 WhatsApp 确认最终价格。|Pilih servis dan kuantiti, semak anggaran USD dan sediakan mesej WhatsApp.|内容と数量を選び、米ドルでの概算を確認して WhatsApp で相談できます。|서비스와 수량을 선택해 USD 견적을 확인하고 WhatsApp 문의를 준비하세요.|Pilih layanan dan jumlah, periksa estimasi USD, dan siapkan pesan WhatsApp.
 onRequest|On request|询价|Atas permintaan|要相談|별도 문의|Hubungi kami
 once|One-time|单次|Sekali bayar|単発|일회성|Sekali bayar
 monthly|Monthly|每月|Bulanan|月額|월간|Bulanan
@@ -67,43 +67,42 @@ remove|Remove|移除|Buang|削除|삭제|Hapus
 estimate|Estimate|预估费用|Anggaran|概算|예상 금액|Estimasi
 send|Open WhatsApp|打开 WhatsApp|Buka WhatsApp|WhatsApp を開く|WhatsApp 열기|Buka WhatsApp
 chooser|No studio number set. Choose the recipient yourself in WhatsApp.|尚未设置工作室号码，请在 WhatsApp 自行选择收件人。|Nombor studio belum ditetapkan. Pilih penerima sendiri.|スタジオの番号は未設定です。送信先を選択してください。|번호 미설정. WhatsApp에서 수신자를 선택하세요.|Nomor studio belum diatur. Pilih penerima di WhatsApp.
-copy|Copy brief|复制询价单|Salin butiran|内容をコピー|내용 복사|Salin ringkasan
+copy|Copy brief|复制报价单|Salin butiran|内容をコピー|내용 복사|Salin ringkasan
 copied|Copied|已复制|Disalin|コピー済み|복사됨|Disalin
 reset|Reset|重置|Tetapkan semula|リセット|초기화|Atur ulang
 note|Project details and timing|项目需求与时间|Butiran dan tempoh projek|ご要望と納期|프로젝트 내용과 일정|Detail dan waktu proyek
 empty|Select a service to start.|请选择服务开始估算。|Pilih servis untuk mula.|サービスを選択してください。|서비스를 선택하세요.|Pilih layanan untuk memulai.
 missing|Pending confirmation|待确认|Menunggu pengesahan|確認待ち|확인 대기|Menunggu konfirmasi
-rate|MYR conversion|马币换算|Penukaran MYR|MYR 換算|MYR 환산|Konversi MYR
 quantity|Quantity|数量|Kuantiti|数量|수량|Jumlah
 unit|Unit|单位|Unit|単位|단위|Satuan
-print|Print / PDF|打印 / PDF|Cetak / PDF|印刷 / PDF|인쇄 / PDF|Cetak / PDF
+print|Print / PDF|打印报价单|Cetak / PDF|印刷 / PDF|인쇄 / PDF|Cetak / PDF
 `)
 add(`
-web|Website design & development|网站设计与开发|Reka bentuk dan pembangunan web|ウェブサイト制作|웹 디자인 및 개발|Desain dan pengembangan web
-webD|Responsive layouts, content structure, accessible components and launch support.|响应式排版、内容架构、无障碍组件与上线支持。|Susun atur responsif, struktur kandungan, kebolehcapaian dan pelancaran.|レスポンシブ設計、情報構成、アクセシビリティと公開支援。|반응형 레이아웃, 콘텐츠 설계, 접근성 및 출시 지원.|Tata letak responsif, struktur konten, aksesibilitas, dan peluncuran.
+web|Website design & development|网站设计与制作|Reka bentuk dan pembangunan web|ウェブサイト制作|웹 디자인 및 개발|Desain dan pengembangan web
+webD|Responsive layouts, content structure, accessible components and launch support.|从网站结构、页面排版到开发上线，为手机和电脑分别调整浏览体验，让访客更容易看懂你的服务并发起询价。|Susun atur responsif, struktur kandungan, kebolehcapaian dan pelancaran.|レスポンシブ設計、情報構成、アクセシビリティと公開支援。|반응형 레이아웃, 콘텐츠 설계, 접근성 및 출시 지원.|Tata letak responsif, struktur konten, aksesibilitas, dan peluncuran.
 brand|Brand identity|品牌视觉识别|Identiti jenama|ブランドデザイン|브랜드 아이덴티티|Identitas merek
-brandD|Logo exploration, typography, color systems and brand guidelines.|标志探索、字体搭配、色彩系统与使用规范。|Logo, tipografi, sistem warna dan panduan jenama.|ロゴ、書体、配色とブランドガイド。|로고, 서체, 색상 및 브랜드 가이드.|Eksplorasi logo, tipografi, warna, dan panduan merek.
+brandD|Logo exploration, typography, color systems and brand guidelines.|从标志草图出发，确定字体、配色和使用规范，让网站和宣传物料保持一致。|Logo, tipografi, sistem warna dan panduan jenama.|ロゴ、書体、配色とブランドガイド。|로고, 서체, 색상 및 브랜드 가이드.|Eksplorasi logo, tipografi, warna, dan panduan merek.
 app|Product & SaaS design|产品与 SaaS 设计|Reka bentuk produk dan SaaS|プロダクト・SaaS 設計|제품 및 SaaS 디자인|Desain produk dan SaaS
-appD|User flows, interactive prototypes, dashboards and reusable interface libraries.|用户流程、交互原型、管理面板与组件库。|Aliran pengguna, prototaip, papan pemuka dan pustaka komponen.|ユーザーフロー、試作品、ダッシュボードと UI ライブラリ。|사용자 흐름, 프로토타입, 대시보드, 컴포넌트.|Alur pengguna, prototipe, dasbor, dan pustaka komponen.
+appD|User flows, interactive prototypes, dashboards and reusable interface libraries.|梳理用户从注册到完成任务的每一步，用交互原型验证流程，再整理后台界面和可复用组件。|Aliran pengguna, prototaip, papan pemuka dan pustaka komponen.|ユーザーフロー、試作品、ダッシュボードと UI ライブラリ。|사용자 흐름, 프로토타입, 대시보드, 컴포넌트.|Alur pengguna, prototipe, dasbor, dan pustaka komponen.
 creative|Creative development|创意开发|Pembangunan kreatif|クリエイティブ開発|크리에이티브 개발|Pengembangan kreatif
-creativeD|Real-time 3D, scroll choreography and interactions for touch and pointer.|实时 3D、滚动编排、触摸及指针交互。|3D masa nyata, gerakan skrol dan interaksi sentuhan.|リアルタイム 3D、スクロール演出とタッチ操作。|실시간 3D, 스크롤 및 터치 인터랙션.|3D waktu nyata, animasi gulir, dan interaksi sentuh.
+creativeD|Real-time 3D, scroll choreography and interactions for touch and pointer.|将实时 3D 和滚动动画融入页面，让画面回应鼠标移动和手指滑动。|3D masa nyata, gerakan skrol dan interaksi sentuhan.|リアルタイム 3D、スクロール演出とタッチ操作。|실시간 3D, 스크롤 및 터치 인터랙션.|3D waktu nyata, animasi gulir, dan interaksi sentuh.
 film|AI video production|AI 影片制作|Produksi video AI|AI 動画制作|AI 영상 제작|Produksi video AI
-filmD|Storyboards, art direction, motion design and edits for different formats.|分镜脚本、美术指导、动态设计与多格式剪辑。|Papan cerita, arahan seni, grafik gerak dan suntingan.|絵コンテ、アートディレクション、モーションと編集。|스토리보드, 아트 디렉션, 모션과 편집.|Papan cerita, arahan seni, animasi, dan penyuntingan.
+filmD|Storyboards, art direction, motion design and edits for different formats.|从分镜和画面风格开始，用 AI 辅助制作动态影像，再按投放平台剪辑不同版本。|Papan cerita, arahan seni, grafik gerak dan suntingan.|絵コンテ、アートディレクション、モーションと編集。|스토리보드, 아트 디렉션, 모션과 편집.|Papan cerita, arahan seni, animasi, dan penyuntingan.
 shop|E-commerce|电商网站|E-dagang|EC サイト|온라인 쇼핑몰|Toko daring
-shopD|Product discovery, catalog filters, shopping cart and checkout flows.|商品发现、目录筛选、购物车及结账流程。|Carian produk, penapis, troli dan pembayaran.|商品検索、絞り込み、カートと購入手続き。|상품 검색, 필터, 장바구니 및 결제 흐름.|Pencarian, filter, keranjang, dan alur pembayaran.
-seo|Ongoing SEO|持续 SEO 优化|SEO berterusan|継続 SEO 対策|지속적인 SEO 관리|SEO berkelanjutan
-seoD|Technical audits, multilingual search intent, content recommendations and reporting.|技术审查、多语种搜索意图分析、内容建议及报告。|Audit teknikal, carian pelbagai bahasa, cadangan kandungan dan laporan.|技術監査、多言語の検索意図分析、記事提案とレポート。|기술 진단, 다국어 검색 의도 분석, 콘텐츠 제안 및 보고.|Audit teknis, pencarian multibahasa, rekomendasi konten, dan laporan.
+shopD|Product discovery, catalog filters, shopping cart and checkout flows.|让顾客从分类筛选、查看商品到加入购物车和结账，顺畅地完成一次购买。|Carian produk, penapis, troli dan pembayaran.|商品検索、絞り込み、カートと購入手続き。|상품 검색, 필터, 장바구니 및 결제 흐름.|Pencarian, filter, keranjang, dan alur pembayaran.
+seo|Ongoing SEO|SEO 搜索优化|SEO berterusan|継続 SEO 対策|지속적인 SEO 관리|SEO berkelanjutan
+seoD|Technical audits, multilingual search intent, content recommendations and reporting.|了解顾客会用哪些词搜索你的服务，检查页面能否被收录，再优化标题、内容和站内链接，跟踪搜索表现。|Audit teknikal, carian pelbagai bahasa, cadangan kandungan dan laporan.|技術監査、多言語の検索意図分析、記事提案とレポート。|기술 진단, 다국어 검색 의도 분석, 콘텐츠 제안 및 보고.|Audit teknis, pencarian multibahasa, rekomendasi konten, dan laporan.
 retainer|Design subscription|长期设计订阅|Langganan reka bentuk|月額デザイン|디자인 구독|Langganan desain
-retainerD|A shared queue for new screens, campaign assets and design system updates.|通过共享任务清单管理新界面、营销素材和设计系统更新。|Senarai tugas bersama untuk skrin, kempen dan sistem reka bentuk.|画面や広告素材、デザインシステムの更新をタスク一覧で管理。|화면, 캠페인 소재, 디자인 시스템 업데이트 요청을 함께 관리합니다.|Antrean bersama untuk layar baru, materi kampanye, dan pembaruan desain.
+retainerD|A shared queue for new screens, campaign assets and design system updates.|把新页面、活动素材和组件更新放进同一份任务清单，按优先级持续交付。|Senarai tugas bersama untuk skrin, kempen dan sistem reka bentuk.|画面や広告素材、デザインシステムの更新をタスク一覧で管理。|화면, 캠페인 소재, 디자인 시스템 업데이트 요청을 함께 관리합니다.|Antrean bersama untuk layar baru, materi kampanye, dan pembaruan desain.
 care|SaaS maintenance|SaaS 维护|Penyelenggaraan SaaS|SaaS 保守|SaaS 유지보수|Pemeliharaan SaaS
-careD|Bug fixes, performance checks, small improvements and release support.|缺陷修复、性能检查、小型迭代与发布支持。|Pembaikan pepijat, semakan prestasi, penambahbaikan dan sokongan keluaran.|不具合修正、速度確認、機能改善とリリース支援。|버그 수정, 성능 점검, 개선 및 배포 지원.|Perbaikan bug, pemeriksaan performa, peningkatan, dan dukungan rilis.
+careD|Bug fixes, performance checks, small improvements and release support.|处理产品上线后的问题，跟踪性能变化，完成小功能更新并协助发布。|Pembaikan pepijat, semakan prestasi, penambahbaikan dan sokongan keluaran.|不具合修正、速度確認、機能改善とリリース支援。|버그 수정, 성능 점검, 개선 및 배포 지원.|Perbaikan bug, pemeriksaan performa, peningkatan, dan dukungan rilis.
 tryIt|Try it|动手体验|Cuba|体験する|체험하기|Coba
 kinetic|Kinetic studies|动态形态研究|Kajian kinetik|動きの研究|움직임 연구|Studi kinetik
 kineticD|A moving sculpture built from 144 plates. Watch the edges form a continuous surface as each plate turns.|由 144 块薄片组成的动态雕塑。观察每片转动时，边缘如何连成连续曲面。|Arca bergerak dengan 144 kepingan. Perhatikan tepinya membentuk permukaan ketika berputar.|144 枚の板でつくる立体。回転に合わせて縁がひとつの面を描きます。|144개의 판이 회전하며 연속적인 표면을 만듭니다.|Patung bergerak dari 144 keping. Lihat tepinya menyatu saat berputar.
 poster|Poster maker|海报设计器|Pembuat poster|ポスター制作|포스터 만들기|Pembuat poster
 posterD|A flexible typographic identity. Change the headline and palette, then download your own vector poster.|灵活的文字视觉系统。调整标题与色彩，下载自己的矢量海报。|Tukar tajuk dan warna, kemudian muat turun poster vektor anda.|見出しと配色を変えて、ベクターポスターをダウンロード。|제목과 색상을 바꾸고 벡터 포스터를 다운로드하세요.|Ubah judul dan warna, lalu unduh poster vektor Anda.
 planner|Sprint planner|任务看板|Papan tugas|タスク管理|작업 보드|Papan tugas
-plannerD|A compact SaaS workspace. Add a task and move it through three stages to update progress.|轻量 SaaS 工作台。创建任务，在三个阶段之间移动并查看实时进度。|Tambah tugas dan gerakkan melalui tiga peringkat untuk mengemas kini kemajuan.|タスクを追加し、3 段階のステータスで進捗を確認します。|작업을 추가하고 세 단계를 옮기며 진행 상황을 확인하세요.|Buat tugas dan pindahkan di antara tiga tahap untuk memperbarui progres.
+plannerD|A compact SaaS workspace. Add a task and move it through three stages to update progress.|网页看板练习。创建任务，在三个阶段之间移动并查看实时进度。|Tambah tugas dan gerakkan melalui tiga peringkat untuk mengemas kini kemajuan.|タスクを追加し、3 段階のステータスで進捗を確認します。|작업을 추가하고 세 단계를 옮기며 진행 상황을 확인하세요.|Buat tugas dan pindahkan di antara tiga tahap untuk memperbarui progres.
 book|Booking flow|在线预约|Tempahan|予約体験|예약 체험|Reservasi
 bookD|Pick a local date and time, then try changing or cancelling your demo appointment.|选择本地日期和时间，体验改期和取消模拟预约。|Pilih tarikh dan masa tempatan. Cuba tukar atau batalkan tempahan demo.|現地日時を選び、デモ予約の変更やキャンセルを体験。|현지 날짜와 시간을 선택하고 데모 예약을 변경하거나 취소하세요.|Pilih tanggal dan waktu setempat, lalu ubah atau batalkan reservasi demo.
 headline|Headline|标题|Tajuk|見出し|제목|Judul
