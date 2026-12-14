@@ -1008,7 +1008,7 @@ sup {
   opacity: 1;
   transform: scale(1);
 }
-.arca {
+.arch-studio {
   display: flex;
   align-items: center;
   gap: 0.25em;
@@ -1016,7 +1016,7 @@ sup {
   letter-spacing: -0.07em;
   font-weight: 560;
 }
-.arca svg {
+.arch-studio svg {
   width: 1em;
 }
 .menu-lines {

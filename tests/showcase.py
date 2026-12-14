@@ -13,7 +13,9 @@ def verify_demo(tab, key, touch):
     assert modal.locator('h2').inner_text() == tab.locator(f'.project[data-demo={key}] strong').inner_text().strip()
     assert modal.evaluate('m => m.scrollWidth <= m.clientWidth + 1')
     assert modal.locator('.follow').get_attribute('href').endswith('/quote/index.html?add=' + key)
+    assert tab.locator(f'.project[data-demo={key}] .sample').get_attribute('lang') == 'en'
     if key == 'corporate':
+        assert modal.locator('.residence').inner_text().split() == ['Forest', 'House']
         tab.click('.frames button:last-child')
         assert modal.locator('.interior').count() == 1
         tab.click('.frames button:first-child')

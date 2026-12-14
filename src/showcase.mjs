@@ -19,8 +19,8 @@ export function sampleArt(key) {
   let content
   if (key === 'corporate') {
     content = `<div class="photo"></div><div class="photo inside"></div>
-      <div class="sample-top"><b class="arca"><svg viewBox="0 0 40 32" fill="currentColor"><path d="M0 32 16 0h8L8 32zm13 0L26.5 5 40 32h-9l-5-11-5 11z"/></svg>Arca</b><i class="menu-lines"></i></div>
-      <div class="residence">Rumah<br><em>Rimba</em></div>
+      <div class="sample-top"><b class="arch-studio"><svg viewBox="0 0 40 32" fill="currentColor"><path d="M0 32 16 0h8L8 32zm13 0L26.5 5 40 32h-9l-5-11-5 11z"/></svg>Arch Studio</b><i class="menu-lines"></i></div>
+      <div class="residence">Forest<br><em>House</em></div>
       <div class="sample-base"><i class="frame-number"></i><i class="frame-track"></i>02</div>`
   } else if (key === 'shop') {
     content = `<div class="photo"></div>
@@ -33,5 +33,5 @@ export function sampleArt(key) {
       <div class="tempo">TEMPO<br>RUN CLUB</div>
       <div class="sample-base"><b>5K</b><b>10K</b><b>21K</b></div>`
   } else content = searchArtwork()
-  return `<div class="cover sample sample-${key}" aria-hidden="true">${content}</div>`
+  return `<div class="cover sample sample-${key}" lang="en" aria-hidden="true">${content}</div>`
 }
