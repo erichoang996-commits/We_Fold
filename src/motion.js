@@ -152,17 +152,17 @@ function installPointer(preference) {
   $('dialog').addEventListener('beforetoggle', hide)
 }
 
-// Unfold each service on the way down and fold it back below the viewport
-// on the way up. A visitor's explicit choice always takes precedence.
+// Preview the first service on desktop. Leave the remaining rows under
+// the visitor's control so they can scan the four services without jumps.
 function installServices(preference) {
   const items = $$('.page-home #services details')
   if (!items.length) return
   const manual = new WeakSet()
-  const desktop = matchMedia('(min-width: 741px)')
+
   let observer
   function watch() {
     observer?.disconnect()
-    if (preference.matches) return
+    if (preference.matches || innerWidth <= 740) return
     observer = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -173,24 +173,18 @@ function installServices(preference) {
       },
       { rootMargin: '0px 0px -' + Math.round(innerHeight * 0.25) + 'px 0px' },
     )
-    items.forEach((item) => observer.observe(item))
+    observer.observe(items[0])
   }
-  items.forEach((item, i) => {
+  for (const item of items) {
     const row = item.querySelector('summary')
     row.addEventListener('click', () => manual.add(item))
-    item.addEventListener('toggle', () => {
-      if (!item.open || !desktop.matches || row.querySelector('svg')) return
-      const lines = Array.from({ length: 23 }, (_, j) => {
-        const turn = (j - 11) * (i % 2 ? -3 : 3) + i * 15
-        const scale = 1 - j * 0.021
-        return `<rect x="-130" y="-89" width="260" height="178" rx="${[14, 86, 44][i % 3]}" transform="rotate(${turn}) scale(${scale})"/>`
-      })
-      row.insertAdjacentHTML(
-        'beforeend',
-        `<svg class="fold-lines" aria-hidden="true" viewBox="-160 -160 320 320" fill="none" stroke="currentColor">${lines.join('')}</svg>`,
-      )
+    row.addEventListener('pointermove', (e) => {
+      if (preference.matches || e.pointerType !== 'mouse') return
+      const bounds = row.getBoundingClientRect()
+      row.style.setProperty('--spot', ((e.clientX - bounds.left) / bounds.width) * 64 + 18 + '%')
+      row.style.setProperty('--tilt', ((e.clientY - bounds.top) / bounds.height) * 34 - 17 + 'deg')
     })
-  })
+  }
   watch()
   preference.addEventListener('change', watch)
   window.addEventListener('resize', watch, { passive: true })
@@ -244,7 +238,7 @@ function installMotion() {
       }
     }
   })
-  for (const title of $$('.intro h1, #projects h2, .spread h2, #blog h2')) {
+  for (const title of $$('.intro h1, .identity h2, .spread h2, #blog h2')) {
     const text = title.firstChild
     if (text.nodeType !== Node.TEXT_NODE || title.closest('aside')) continue
     // Keep Thai vowels, tone marks and Khmer consonant clusters attached.
@@ -268,7 +262,7 @@ function installMotion() {
     entrances.observe(title)
   }
   for (const node of $$(
-    '.works .project,.demos>div,#services details,.journal,.feature,.row,.all-work,.intro p,.refs button',
+    '.portraits,.works .project,.demos>div,#services details,.journal,.feature,.row,.all-work,.intro p,.refs button',
   )) {
     entrances.observe(node)
   }

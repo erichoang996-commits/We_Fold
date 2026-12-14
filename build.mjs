@@ -3,6 +3,7 @@ import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, experiments } from './src/gallery.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
+import { homeSections, ribbon } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
@@ -47,6 +48,11 @@ const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
 cpSync('assets/flags', dataDir + '/assets/flags', { recursive: true })
+copyFileSync('src/home.css', dataDir + '/home.css')
+save(
+  'home.js',
+  ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
+)
 for (const file of ['style.css', 'sculpture.js']) copyFileSync(file, dataDir + '/' + file)
 for (const file of [
   'LICENSE',
@@ -56,6 +62,8 @@ for (const file of [
   'k.svg',
   'eric.webp',
   'playfair-display.woff2',
+  'editorial.webp',
+  ...[0, 1, 2].map((i) => 'chrome-' + i + '.webp'),
   'poster.webp',
   'showcase.webp',
   'inter-latin-wght-normal.woff2',
@@ -112,32 +120,17 @@ for (const lang of langs)
         (p) =>
           `<a ${primary.includes(p) ? '' : 'class="secondary-nav"'} href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${clientRoutes.includes(p) ? c[p + 'Title'] : t[p]}</a>`,
       )
-      .join('')}</nav>
+      .join(
+        '',
+      )}${page === 'home' ? `<a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}</nav>
     <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
     <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
       <div class="currency-panel"><div class="spread"><strong>${t.currency}</strong><button data-info aria-label="${t.info}">ⓘ</button></div>
       <input type="search" aria-label="${t.searchFx}" placeholder="${t.searchFx}" autocomplete="off" spellcheck="false">
       <div id="fx-list"></div><small class="market-status"></small></div>
     </details>
-    ${page === 'home' ? '' : btn('quote', t.talk)}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
+    ${btn('quote', t.talk, 'lime')}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
  </header>`
-    const hero = `<section class="hero" aria-labelledby="welcome">
-      <div class="hero-scene"><img src="${root}assets/eric.webp" width="1672" height="941" fetchpriority="high" alt=""></div>
-      <div class="hero-copy wrap">
-        <h1 id="welcome" lang="en"><span>Hi, I’m</span> <span>Eric.</span></h1>
-        <p>${t.role}</p>
-        <a class="pill lime about-link" href="${link('studio')}">${t.moreAbout}</a>
-      </div>
-      <div class="hero-foot wrap">
-        <div class="hero-contact">
-          <b>${t.contact}</b>
-          <a href="mailto:${businessContact.email}">${businessContact.email}</a>
-          <a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +${businessContact.whatsapp}">+${businessContact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')}</a>
-        </div>
-        <a class="scroll" href="#projects" aria-label="${t.view}" title="${t.scroll}">${arrow('down')}</a>
-        <a class="under hero-quote" href="${link('quote')}">${t.quote} ${arrow()}</a>
-      </div>
-    </section>`
     const profile = `<section class="wrap intro profile">
       <div>
         <h1>${t.studioTitle}</h1>
@@ -160,41 +153,31 @@ for (const lang of langs)
     const filters = (keys) =>
       `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
     const home = page === 'home'
-    const gallery =
-      home || page === 'work'
-        ? `<section id="projects" class="${home ? 'dark' : 'tryout'}"><div class="wrap block">
-    ${home ? `<h2>${t.workTitle}<sup>(${twoDigits(Object.keys(examples).length)})</sup></h2>` : ''}
-    <div class="${home ? 'works' : 'sample-selector'}">
-      ${Object.entries(examples)
-        .map(
-          ([key, category], i) =>
-            `<button class="project" ${home ? 'aria-haspopup="dialog"' : `aria-controls="live-example" aria-pressed="${i === 0}"`} data-kind="${category}" data-demo="${key}">
+    const front =
+      home && homeSections({ t, root, link, arrow, btn, contact: businessContact, packages, examples })
+    function gallery() {
+      if (!home && page !== 'work') return ''
+      const buttons = Object.entries(examples).map(
+        ([key, category], i) =>
+          `<button class="project" ${home ? 'aria-haspopup="dialog"' : `aria-controls="live-example" aria-pressed="${i === 0}"`} data-kind="${category}" data-demo="${key}">
           <div aria-hidden="true">${sampleArt(key)}</div>
           <strong>${t[key]}</strong>${home ? `<span>${t[key + 'Action']} ${arrow()}</span>` : ''}
         </button>`,
+      )
+      if (home) return front.gallery(buttons)
+      return `<section id="projects" class="tryout"><div class="wrap block">
+      <div class="sample-selector">${buttons.join('')}
+      <label class="demo-filter" title="${t.demoFilter}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        <select aria-label="${t.demoFilter}">${['all', ...new Set(Object.values(examples))].map((key) => `<option value="${key}">${key === 'seo' ? 'SEO' : t[key]}</option>`).join('')}</select></label>
+      </div>
+      <div id="live-example" role="region" aria-label="${t.workTitle}"><noscript>${Object.keys(examples)
+        .map(
+          (key) =>
+            `<p>${t[key + 'Sample']} <a class="under" href="${link('quote')}?add=${key}">${t[key]} · ${t.quote} ${arrow()}</a></p>`,
         )
-        .join('')}
-      ${
-        home
-          ? ''
-          : `<label class="demo-filter" title="${t.demoFilter}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
-        <select aria-label="${t.demoFilter}">${['all', ...new Set(Object.values(examples))].map((key) => `<option value="${key}">${key === 'seo' ? 'SEO' : t[key]}</option>`).join('')}</select></label>`
-      }
-    </div>
-    ${
-      home
-        ? `<div class="all-work">${btn('work', t.tryDemos, 'outline')}</div>`
-        : `<div id="live-example" role="region" aria-label="${t.workTitle}"><noscript>${Object.keys(
-            examples,
-          )
-            .map(
-              (key) =>
-                `<p>${t[key + 'Sample']} <a class="under" href="${link('quote')}?add=${key}">${t[key]} · ${t.quote} ${arrow()}</a></p>`,
-            )
-            .join('')}</noscript></div>`
+        .join('')}</noscript></div>
+      </div></section>`
     }
- </div></section>`
-        : ''
     const marketNote = `<div class="market-note"><button data-info>USD · ${t.info} ⓘ</button><small class="market-status"></small></div>`
     const price = (k) => {
       const unit = unitQuote(k, config)
@@ -213,15 +196,18 @@ for (const lang of langs)
       arrow,
       root,
       contact: businessContact,
+      home,
       provider: inquiryProvider(config.inquiry) || 'FormSubmit',
     })
-    const items = coreServices
+    const items = (home ? ['web', 'shop', 'landing', 'seo'] : coreServices)
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary><small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i></summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${twoDigits(i + 1)} ${arrow()}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
       )
       .join('')
-    const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread">${page === 'home' ? `<h2>${t.servicesTitle}</h2>` : `<a class="under" href="#types">${t.compare} ${arrow('down')}</a>`}${btn(page === 'home' ? 'services' : 'pricing', page === 'home' ? t.services : t.pricing, 'lime')}</div>${items}</div></section>`
+    const serviceList = home
+      ? `<section id="services" class="ruled dark"><div class="wrap block">${front.serviceIntro}<div class="offerings">${items}</div></div></section>`
+      : `<section class="dark" id="services"><div class="wrap block"><div class="spread"><a class="under" href="#types">${t.compare} ${arrow('down')}</a>${btn('pricing', t.pricing, 'lime')}</div>${items}</div></section>`
     const quantity = (k) =>
       `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`
     const coverage = `<label class="language-coverage">${t.languageScope}
@@ -342,8 +328,18 @@ for (const lang of langs)
         ? profile
         : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + client.links + '</div>' : ''}`
     const content = {
-      home: hero + gallery + serviceList + client.finder + redesign + guide,
-      work: gallery,
+      home: home
+        ? front.hero +
+          front.intro +
+          gallery() +
+          serviceList +
+          ribbon(t.pricingTitle, arrow) +
+          client.finder +
+          redesign +
+          guide +
+          ribbon('KitaFold', arrow, 'div')
+        : '',
+      work: page === 'work' ? gallery() : '',
       services: client.finder + serviceList + types,
       process: client.process,
       faq: client.faq,
@@ -356,6 +352,7 @@ for (const lang of langs)
     }[page]
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
+    ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">WhatsApp ${arrow()}</a></div>` : ''}
     <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
  </div></footer>`
@@ -377,7 +374,7 @@ for (const lang of langs)
         priceCurrency: 'USD',
         price: (unitQuote(k, config).usd / 100).toFixed(2),
       }))
-    const meta = `${page === 'home' ? `<link rel="preload" href="${root}assets/playfair-display.woff2" as="font" type="font/woff2" crossorigin>` : ''}${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
+    const meta = `${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
  <meta name="description" content="${desc}">
  <link rel="canonical" href="${url}">
  ${langs
@@ -400,7 +397,12 @@ for (const lang of langs)
       footer,
       close: t.close,
       intro: page === 'home' ? '' : intro,
-      sculpture: page === 'studio' ? `<script defer src="${root}sculpture.js"></script>` : '',
+      sculpture:
+        page === 'home'
+          ? `<link rel="stylesheet" href="${root}home.css"><script defer src="${root}home.js"></script>`
+          : page === 'studio'
+            ? `<script defer src="${root}sculpture.js"></script>`
+            : '',
       state: JSON.stringify({ t, root, config, quote: link('quote'), lang }),
     }
     save(

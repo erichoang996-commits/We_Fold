@@ -56,7 +56,7 @@ jobs:
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
               zh-Hans/{work,services,pricing,quote,studio,process,faq,contact,privacy}/index.html assets/{showcase.webp,eric.webp,playfair-display.woff2} market.json \
-              site.js style.css sculpture.js assets/anim0.mp4 assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
+              site.js style.css home.css sculpture.js home.js assets/{editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
             echo END
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5

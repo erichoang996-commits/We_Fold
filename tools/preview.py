@@ -21,13 +21,16 @@ function blob(data,mime){
  return URL.createObjectURL(new Blob([data],{type:mime}))
 }
 for(const [key,[type,data]] of Object.entries(assets)){
- if(key==='style.css')continue
+ if(key.endsWith('.css'))continue
  files[key]=blob(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),type)
 }
 function resolveMedia(html){
  return html.replace(/(?:\.\.?\/)*assets\/((?:flags\/)?[a-zA-Z0-9.-]+)/g,(match,name)=>files[name]||match)
 }
-files['style.css']=blob(resolveMedia(atob(assets['style.css'][1])),'text/css')
+for(const key of ['style.css','home.css']){
+ const data=Uint8Array.from(atob(assets[key][1]),c=>c.charCodeAt(0))
+ files[key]=blob(resolveMedia(new TextDecoder().decode(data)),'text/css')
+}
 // Give the offline frame the same page transition as the multi-page build.
 const style=document.createElement('link')
 style.rel='stylesheet'
@@ -41,7 +44,7 @@ function draw(){
 function render(ready){
  let route=new URL(location.hash.slice(1)||START_ROUTE,'https://offline.invalid/')
  let page=pages[route.pathname.slice(1)]||pages['index.html']
- page=resolveMedia(page.replace(/(?:\.\.?\/)+(site\.js|style\.css|sculpture\.js)/g,(_,name)=>files[name]))
+ page=resolveMedia(page.replace(/(?:\.\.?\/)+(site\.js|style\.css|home\.css|sculpture\.js|home\.js)/g,(_,name)=>files[name]))
  const state=JSON.stringify({files,search:route.search,enter:!!ready}).replace(/</g,'\\u003c')
  frame.srcdoc=page.replace('<head>','<head><script>window.kfOffline='+state+'<\/script>')
  frame.onload=()=>{

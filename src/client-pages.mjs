@@ -1,5 +1,5 @@
 // Render these blocks at build time. All quotes and currency controls use the main catalogue.
-export function clientPages({ t, c, price, link, arrow, root, contact, provider }) {
+export function clientPages({ t, c, price, link, arrow, root, contact, provider, home }) {
   const quick = (page, label, extra = '') =>
     `<a class="under" href="${link(page)}${extra}">${label}${arrow()}</a>`
   const select = (k) => quick('quote', t.quote, '?add=' + k)
@@ -11,6 +11,7 @@ export function clientPages({ t, c, price, link, arrow, root, contact, provider 
         <div class="goal-choices" role="group" aria-labelledby="goal-heading">
         ${goals.map((k, i) => `<button data-goal="${k}" aria-pressed="${i === 0}" aria-controls="goal-${k}">${c.targets[i]}</button>`).join('')}</div>
       </div>
+      ${home ? `<div class="goal-visual art-business" aria-hidden="true"></div>` : ''}
       <div class="goal-result dark" aria-live="polite">
         ${goals
           .map(
@@ -22,6 +23,7 @@ export function clientPages({ t, c, price, link, arrow, root, contact, provider 
           )
           .join('')}
       </div>
+      ${home ? `<div class="goal-controls"><button aria-label="${t.back}">${arrow('left')}</button><button aria-label="${t.next}">${arrow('right')}</button></div>` : ''}
       <div class="existing-actions"><span>${t.existingSite}</span>${quick('quote', t.audit, '?add=audit')}${quick('pricing', c.careLink, '#monthly')}</div>
       </section>`
   const process = `<section class="wrap client-body steps-guide">
