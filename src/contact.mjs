@@ -1,7 +1,9 @@
 // Public routes. Keep credentials and private financial details out of this file.
+const email = 'Sales@kitafold.com'
 export const businessContact = {
+  email,
   whatsapp: '601137952214',
-  inquiry: 'https://formsubmit.co/ajax/Sales@kitafold.com',
+  inquiry: 'https://formsubmit.co/ajax/' + email,
 }
 
 // Owner-approved retail prices in USD, inclusive of 8% tax. No FX or cost inputs.

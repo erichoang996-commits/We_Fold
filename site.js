@@ -10,13 +10,22 @@ function toggleMenu(open) {
   menu.setAttribute('aria-label', open ? t.close : t.menu)
   $('#nav').classList.toggle('open', open)
 }
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true')
+menu.onclick = (event) => {
+  const opening = menu.getAttribute('aria-expanded') !== 'true'
+  toggleMenu(opening)
+  if (opening && !event.detail) $('#nav a').focus({ preventScroll: true })
+}
+$('#nav').addEventListener('focusout', (e) => {
+  if (e.relatedTarget && e.relatedTarget !== menu && !e.currentTarget.contains(e.relatedTarget))
+    toggleMenu(false)
+})
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#menu')) toggleMenu(false)
   if (!e.target.closest('.langs')) $('.langs').open = false
 })
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if ($('#nav').classList.contains('open')) menu.focus({ preventScroll: true })
     toggleMenu(false)
     $('.langs').open = false
   }
@@ -132,24 +141,24 @@ if ($('.stage')) {
   }
   requestAnimationFrame(() => requestAnimationFrame(init))
 }
-if ($('#play')) {
-  const film = $('.feature video'),
-    btn = $('#play')
-  let autoplay = !reduced,
-    inside = false
-  function resume() {
-    if (autoplay && inside && !$('dialog').open) film.play().catch(() => state(btn, true))
+const comparison = $('.comparison')
+if (comparison) {
+  const slider = comparison.querySelector('input')
+  function updateComparison() {
+    const value = slider.valueAsNumber
+    comparison.style.setProperty('--split', value + '%')
+    slider.setAttribute('aria-valuetext', `${t.before} ${value}% · ${t.after} ${100 - value}%`)
+    for (const button of comparison.querySelectorAll('[data-split]'))
+      button.setAttribute('aria-pressed', button.dataset.split === slider.value)
   }
-  film.onplay = film.onpause = () => state(btn, film.paused)
-  btn.onclick = () => {
-    autoplay = film.paused
-    autoplay ? resume() : film.pause()
+  slider.oninput = updateComparison
+  for (const button of comparison.querySelectorAll('[data-split]')) {
+    button.onclick = () => {
+      slider.value = button.dataset.split
+      updateComparison()
+    }
   }
-  new IntersectionObserver(([entry]) => {
-    inside = entry.isIntersecting
-    inside ? resume() : film.pause()
-  }).observe(film)
-  $('dialog').addEventListener('close', resume)
+  updateComparison()
 }
 installMotion()
 $$('[data-filter]').forEach(
@@ -175,13 +184,15 @@ $('#close').onclick = () => modal.close()
 modal.onclick = (e) => {
   if (e.target === modal) modal.close()
 }
-modal.addEventListener('close', () => detail.replaceChildren())
+modal.addEventListener('close', () => {
+  // A second sample can open before the previous close event is delivered.
+  if (!modal.open) detail.replaceChildren()
+})
 function openDemo(button) {
   const key = button.dataset.demo
   const artwork = button.querySelector('.sample')
   if (artwork) openExample(key, artwork)
   else openExperiment(key)
-  $('.feature video')?.pause()
   modal.showModal()
   modal.scrollTop = 0
 }

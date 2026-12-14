@@ -22,6 +22,14 @@ with sync_playwright() as p:
             t.evaluate('document.fonts.ready')
             assert t.locator('html').get_attribute('lang')==lang
             assert t.locator('h1').count()==1
+            if route in ['', 'studio/']:
+                assert 'Eric' in t.inner_text('h1')
+                assert t.locator('#blog details').count()==5
+                assert t.locator('#blog details .guide-body p').count()==10
+                assert t.locator('.comparison input[type=range]').count()==1
+                assert not t.locator('.feature video').count()
+                assert t.locator('.stage').count()==int(route=='studio/')
+                assert t.locator('main').evaluate('main=>!main.textContent.includes("undefined")')
             canonical=t.locator('[rel=canonical]').get_attribute('href')
             assert canonical in urls and canonical=='https://kitafold.com/'+path
             assert json.loads(t.locator('script[type="application/ld+json"]').inner_text())['url']==canonical
@@ -33,6 +41,9 @@ with sync_playwright() as p:
             titles.add(t.title())
             descriptions.add(t.locator('meta[name=description]').get_attribute('content'))
             for href in t.locator('a[href]').evaluate_all('els=>els.map(el=>el.href.split(/[?#]/)[0])'):
+                if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
+                    assert not route
+                    continue
                 assert href.startswith(site) and (root/href[len(site):]).exists(),href
             for width in [320,390,768,1024,1440]:
                 t.set_viewport_size(dict(width=width,height=880))

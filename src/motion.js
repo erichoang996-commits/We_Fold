@@ -31,7 +31,7 @@ function installWheel(preference) {
       e.shiftKey ||
       e.altKey ||
       $('dialog').open ||
-      e.target.closest('input,textarea,select,aside,.langs,.currency,[contenteditable]')
+      e.target.closest('input,textarea,select,aside,.langs,.currency,nav.open,[contenteditable]')
     )
       return stop()
 
@@ -215,6 +215,12 @@ function installMotion() {
   installServices(preference)
 
   const header = $('header')
+  const hero = $('.hero')
+  if (hero) {
+    const updateHeader = () => header.classList.toggle('solid', scrollY > header.offsetHeight)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+  }
   let previous = scrollY
   window.addEventListener(
     'scroll',

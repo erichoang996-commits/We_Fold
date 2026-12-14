@@ -22,9 +22,16 @@ with sync_playwright() as pw:
     dot = page.locator('.pointer')
     mouse.move(40, 300)
     assert dot.get_attribute('data-mode') == 'dot'
-    page.locator('nav a').first.hover()
+    page.click('#menu')
+    page.wait_for_timeout(400)
+    link = page.locator('nav a').first.bounding_box()
+    mouse.move(link['x']+35,link['y']+22)
     assert dot.get_attribute('data-mode') == 'link'
+    page.keyboard.press('Escape')
+    assert page.evaluate("document.activeElement.id") == 'menu'
+    mouse.click(950, 320)
     mouse.move(950, 320)
+    assert page.evaluate('scrollY') == 0
     page.wait_for_function("Math.abs(document.querySelector('.pointer').getBoundingClientRect().x-950)<1")
     assert page.locator('nav a').first.evaluate('el=>!el.style.translate')
     assert not page.locator('.kinetic video').count()
@@ -33,12 +40,12 @@ with sync_playwright() as pw:
         window.samples = []
         addEventListener('scroll', () => samples.push(scrollY), {passive:true})
     }""")
-    mouse.wheel(0, 980)
+    mouse.wheel(0, 650)
     page.wait_for_function('scrollY > 135')
     mouse.wheel(0, -130)
     page.wait_for_timeout(900)
     samples = page.evaluate('samples')
-    assert len(samples) > 5 and max(samples) < 980 and samples[-1] < max(samples), samples
+    assert len(samples) > 5 and max(samples) < 650 and samples[-1] < max(samples), samples
     assert page.locator('header').bounding_box()['y'] >= -1
     # Horizontal and zoom gestures must stay native.
     for flags in ['deltaX:200', 'ctrlKey:true', 'metaKey:true', 'shiftKey:true']:
@@ -100,6 +107,8 @@ with sync_playwright() as pw:
     client.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
     touch.wait_for_function('scrollY>300')
     assert not touch.locator('.pointer').get_attribute('data-mode')
+    assert touch.locator('.hero-scene img').evaluate('img=>img.naturalWidth>0')
+    touch.goto(site+'studio/')
     assert touch.locator('.fig').inner_text() == 'Fold 01'
     assert touch.evaluate('document.body.scrollWidth<=innerWidth')
     touch.close()

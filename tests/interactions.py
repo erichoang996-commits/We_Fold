@@ -12,6 +12,16 @@ with sync_playwright() as pw:
         p.on('pageerror', lambda e:errors.append(str(e)))
         p.set_default_timeout(5500)
         p.goto(url)
+        assert p.locator('#welcome').inner_text() == 'Hi, I’m Eric.'
+        assert p.locator('.hero-scene img').evaluate('img=>img.naturalWidth>0')
+        assert not p.locator('.stage').count()
+        p.click('#menu')
+        assert p.locator('nav').is_visible()
+        p.keyboard.press('Escape')
+        assert not p.locator('nav').is_visible()
+        p.click('.about-link')
+        p.wait_for_url('**/studio/index.html')
+        assert 'Eric' in p.inner_text('.profile h1') and 'KitaFold' in p.inner_text('.profile p')
         p.wait_for_function("document.querySelector('.stage video')?.currentTime>0||document.querySelector('.stage img').hidden")
         p.click('#pause')
         assert p.locator('#pause.stopped').count()
@@ -36,7 +46,12 @@ with sync_playwright() as pw:
         p.click('#close')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="lab/"]')
+        p.click('[data-demo=kinetic]')
+        p.wait_for_function("document.querySelector('dialog video').currentTime>0")
+        p.click('#close')
         p.click('[data-demo=planner]')
+        p.locator('dialog').evaluate('el=>Promise.all(el.getAnimations().map(a=>a.finished))')
+        assert p.locator('.task').count()==3
         p.fill('.new-task input','New layout')
         p.click('.new-task button')
         assert p.locator('.task').count()==4
@@ -84,13 +99,18 @@ with sync_playwright() as pw:
         p.click('[data-filter=monthly]')
         assert p.locator('.row:visible').count()==2
         p.click('header .logo')
-        p.click('.cta .under')
-        p.click('[data-demo=kinetic]')
-        p.wait_for_function("document.querySelector('dialog video').currentTime>0")
-        p.click('#close')
-        p.click('[data-demo=loop]')
-        assert '144' not in p.inner_text('#title')
-        p.click('#close')
+        p.click('.hero-foot .scroll')
+        p.wait_for_url('**/*#projects')
+        for n in ['100','0','50']:
+            p.click(f'[data-split="{n}"]')
+            assert p.input_value('.comparison input')==n
+        p.locator('.comparison input').press('ArrowRight')
+        assert p.input_value('.comparison input')=='51'
+        assert p.locator('#blog summary').count()==5
+        p.locator('#blog summary').nth(1).click()
+        assert 'Google' in p.inner_text('#blog details[open]')
+        p.locator('#blog details[open] a').click()
+        assert p.input_value('[data-key=seo] input')=='1'
         print(width,errors,'flows complete',flush=True)
         assert not errors
         p.close()

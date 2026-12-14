@@ -24,14 +24,14 @@ work|Demos|示例|Demo|制作例|예시|Demo
 services|Services|服务|Servis|サービス|서비스|Layanan
 pricing|Pricing|价格|Harga|料金|가격|Harga
 lab|Playground|实验室|Interaktif|体験ラボ|실험실|Eksperimen
-studio|Studio|工作室|Studio|スタジオ|스튜디오|Studio
+studio|About|关于我|Tentang saya|自己紹介|소개|Tentang saya
 quote|Get a quote|获取报价|Minta sebut harga|見積もり|견적 받기|Minta penawaran
 talk|Let’s talk|获取报价|Hubungi saya|お問い合わせ|문의하기|Hubungi saya
 view|Explore demos|查看示例|Lihat demo|制作例を見る|예시 보기|Lihat demo
-design|Web design|网站设计|Reka bentuk|デザインで|디자인으로|Desain yang
-unfold|& SEO.|与 SEO|berlapis.|ひらく。|펼치다.|berkembang.
+role|Freelance web designer, developer & SEO specialist.|我是自由职业者，专注于网站设计、开发与 SEO 优化。|Pereka dan pembangun web bebas dengan kepakaran SEO.|Web デザイン、開発、SEO を手がけるフリーランスです。|웹 디자인과 개발, SEO를 전문으로 하는 프리랜서입니다.|Desainer dan pengembang web lepas dengan keahlian SEO.
+moreAbout|More about me|了解我|Kenali saya|詳しく見る|자세히 보기|Kenali saya
 intro|I design and build websites, then improve how customers find them through search.|我为个人和企业设计、制作网站，也通过 SEO 帮助顾客在搜索时找到你的服务。|Saya mereka bentuk dan membina laman web serta membantu pelanggan menemui perniagaan anda melalui SEO.|ウェブサイトのデザインと制作から、検索で見つけてもらうための SEO まで対応します。|웹사이트 디자인과 제작부터 검색을 통한 고객 유입을 돕는 SEO까지 함께합니다.|Saya mendesain dan membangun situs web serta membantu pelanggan menemukan bisnis Anda melalui SEO.
-homeTitle|Independent web design and development studio|网站设计、制作与 SEO 优化|Studio reka bentuk dan pembangunan web|ウェブデザインと開発スタジオ|독립 웹 디자인 및 개발 스튜디오|Studio desain dan pengembangan web
+homeTitle|Eric · Freelance web design, development & SEO|Eric 的个人网站设计、开发与 SEO 服务|Eric · Reka bentuk, pembangunan web dan SEO|Eric の Web デザイン・開発・SEO|Eric의 프리랜서 웹 디자인, 개발 및 SEO|Eric · Jasa desain web, pengembangan dan SEO
 workTitle|Web & SEO demos|建站与 SEO 示例|Demo laman dan SEO|サイト制作とSEOの例|웹사이트와 SEO 예시|Contoh situs dan SEO
 workIntro|Try an online store, a campaign page or a company site. Preview a search result, then get a quote for the services you need.|体验顾客怎样浏览官网、选购商品或报名活动，再看看你的网站在搜索结果中如何显示。选好服务，就能获取报价。|Terokai laman seni bina, cuba membeli-belah atau daftar untuk larian. Lihat juga contoh paparan laman anda dalam hasil carian.|建築事務所のサイトで写真を切り替えたり、商品を選んだり、ランニングの参加登録を試せます。検索結果の表示もプレビューできます。|건축 사무소의 사진을 넘기고 상품을 고르거나 러닝 참가 신청을 체험해 보세요. 검색 결과에 내 사이트가 어떻게 표시될지도 살펴볼 수 있어요.|Jelajahi rumah, coba keranjang belanja, atau daftar lari. Lihat juga contoh tampilan situs Anda di hasil pencarian.
 all|All|全部|Semua|すべて|전체|Semua
@@ -55,15 +55,15 @@ menu|Menu|菜单|Menu|メニュー|메뉴|Menu
 scroll|Scroll to explore|向下探索|Skrol ke bawah|スクロール|아래로 스크롤|Gulir ke bawah
 top|Back to top|回到顶部|Kembali ke atas|トップへ|맨 위로|Ke atas
 project|Start a project|开启项目|Mulakan projek|相談する|프로젝트 시작|Mulai proyek
-contact|Let’s work together.|一起做点新东西。|Mari bekerjasama.|一緒につくろう。|함께 만들어요.|Mari bekerja sama.
+contact|Let’s work together.|聊聊你的网站。|Mari bekerjasama.|一緒につくろう。|함께 만들어요.|Mari bekerja sama.
 servicesTitle|Web design & SEO|网站设计与 SEO|Servis saya|提供サービス|서비스 안내|Layanan saya
 servicesIntro|Start with a landing page, portfolio, business site or online store. I design and build the site and offer ongoing SEO after launch.|推广活动可以从一个落地页开始，展示业务可以做企业官网，在线销售则适合电商网站。我负责设计和开发，也提供上线后的 SEO 优化。|Pilih halaman kempen, portfolio, laman perniagaan atau kedai dalam talian. Saya menyediakan reka bentuk, pembangunan dan SEO selepas pelancaran.|ランディングページやポートフォリオ、企業サイト、ECサイトの制作と公開後のSEOに対応します。|랜딩 페이지, 포트폴리오, 기업 사이트, 쇼핑몰을 디자인하고 제작합니다. 출시 후 SEO도 지원합니다.|Pilih halaman promosi, portofolio, situs bisnis atau toko online. Saya menangani desain, pengembangan dan SEO setelah peluncuran.
 pricingTitle|Services & pricing|服务与价格|Servis dan harga|サービスと料金|서비스 및 가격|Layanan dan harga
 pricingIntro|Compare one-time projects and monthly support. Prices are in USD. Request a custom estimate for unlisted rates.|先选网站类型，再按需增加页面、语言或功能。建站费和每月 SEO 费用分开计算，美元报价以外的金额仅供参考。|Bandingkan projek sekali bayar dan sokongan bulanan dalam USD. Minta anggaran jika harga tidak tertera.|単発制作と月額サポートを比較。通貨は米ドルです。未掲載の料金はご相談ください。|일회성 프로젝트와 월간 지원을 비교하세요. 모든 가격은 미국 달러이며 미정 항목은 문의해 주세요.|Bandingkan proyek sekali bayar dan dukungan bulanan dalam USD. Minta estimasi untuk harga yang belum tercantum.
 labTitle|Playground|互动实验室|Ruang interaktif|体験ラボ|인터랙티브 랩|Ruang eksperimen
 labIntro|Make a poster, plan a sprint or test a booking flow. These demos run in your browser without sending data.|给海报换个配色，移动看板上的任务，或走一遍预约流程。这里的操作只在你的浏览器里生效。|Cipta poster, susun tugas atau uji tempahan dalam pelayar tanpa menghantar data.|ポスター制作、タスク管理、予約フローをブラウザで体験。データは送信されません。|포스터 제작, 작업 관리, 예약을 브라우저에서 직접 체험하세요. 데이터는 전송되지 않습니다.|Buat poster, atur tugas, atau coba reservasi di browser tanpa mengirim data.
-studioTitle|Inside KitaFold|关于 KitaFold|Tentang KitaFold|KitaFold について|KitaFold 소개|Mengenal KitaFold
-studioIntro|I bring typography, interaction and code together. My process starts with the action a visitor needs to take, then works back to the simplest interface that gets them there.|我负责网站设计、开发和 SEO。开始画页面之前，我会先和你一起弄清楚，访客怎样找到你，又该如何联系你。|Saya menggabungkan tipografi, interaksi dan kod. Saya bermula dengan tujuan pelawat untuk membina antara muka yang ringkas.|文字、動き、コードを組み合わせ、訪問者の目的から逆算してシンプルな画面を設計します。|타이포그래피와 인터랙션, 코드를 결합합니다. 방문자의 목적에서 출발해 가장 단순한 화면을 설계합니다.|Saya memadukan tipografi, interaksi, dan kode. Dari tujuan pengunjung, saya merancang antarmuka sesederhana mungkin.
+studioTitle|About Eric|关于 Eric|Tentang Eric|Eric について|Eric 소개|Tentang saya, Eric
+studioIntro|KitaFold is my freelance web design practice. You work directly with me, from deciding what belongs on your homepage to building the site and helping customers find it through search.|我是 Eric，KitaFold 是我的个人品牌。从梳理首页内容、设计页面到开发上线和后续的 SEO 优化，你都可以直接和我沟通。|Saya Eric. KitaFold ialah jenama peribadi saya. Anda berurusan terus dengan saya dari perancangan kandungan dan reka bentuk laman hingga pembangunan dan SEO.|Eric です。KitaFold は私の個人ブランドです。トップページの構成からデザイン、開発、公開後の SEO まで、私が直接ご相談を承ります。|안녕하세요, Eric입니다. KitaFold는 제 개인 브랜드입니다. 첫 화면의 기획부터 디자인, 개발, 출시 후 SEO까지 제가 직접 함께합니다.|Saya Eric. KitaFold adalah merek pribadi saya. Anda bekerja langsung dengan saya, mulai dari merancang halaman utama hingga pengembangan dan SEO setelah peluncuran.
 quoteTitle|Project estimate|项目报价|Anggaran projek|見積もり|프로젝트 견적|Estimasi proyek
 quoteIntro|Choose a website type, add services and review your one-time and monthly costs before sending your enquiry.|先选网站类型，再按需添加页面、语言、功能或 SEO。一次性费用和月费会随选择更新。|Pilih servis dan kuantiti, semak anggaran USD dan sediakan mesej WhatsApp.|内容と数量を選び、米ドルでの概算を確認して WhatsApp で相談できます。|서비스와 수량을 선택해 USD 견적을 확인하고 WhatsApp 문의를 준비하세요.|Pilih layanan dan jumlah, periksa estimasi USD, dan siapkan pesan WhatsApp.
 onRequest|On request|询价|Atas permintaan|要相談|별도 문의|Hubungi kami
@@ -125,11 +125,12 @@ confirm|Confirm demo|确认演示预约|Sahkan demo|デモ予約確定|데모 �
 cancel|Cancel|取消|Batal|キャンセル|취소|Batal
 change|Reschedule|改期|Tukar masa|日時変更|일정 변경|Ubah jadwal
 booked|Demo booked|模拟预约成功|Demo ditempah|デモ予約完了|데모 예약 완료|Demo dipesan
-journal|Studio notes|工作室笔记|Nota studio|制作ノート|작업 노트|Catatan studio
-loop|Designing a seamless loop|无缝循环的秘密|Gerakan tanpa putus|ループの設計|자연스러운 루프|Gerakan tanpa jeda
-loopD|In Kinetic Studies, each plate turns 180° in 7.5 seconds. The trick is symmetry. Frame 180 already matches frame zero, so the film ends on 179 to keep the motion smooth.|动态形态研究中，每片在 7.5 秒内转动 180°。对称结构让第 180 帧与首帧相同，故视频停在第 179 帧，循环更流畅。|Setiap kepingan berpusing 180° dalam 7.5 saat. Bingkai 180 sama dengan awal, jadi animasi berakhir pada 179.|各板は 7.5 秒で半回転。対称なので 180 コマ目は最初と同じです。179 で終えると滑らかに繋がります。|각 판은 7.5초에 180도 회전합니다. 180번째 프레임이 처음과 같아 179에서 끊으면 매끄럽게 이어집니다.|Setiap keping berputar 180° dalam 7,5 detik. Bingkai 180 sama dengan awal, jadi animasi berakhir pada 179.
-neon|Using neon on screen|如何使用荧光绿|Neon pada skrin|蛍光色の使い方|네온 컬러 활용|Neon di layar
-neonD|Neon green is hard to read on white. Put black text on a green surface and check the result in grayscale. The action should stay easy to find.|荧光绿文字在白底上难以阅读。将黑字放在绿底上，用灰阶检查操作入口是否依然清晰。|Teks hijau neon sukar dibaca pada putih. Gunakan teks hitam di atas hijau dan semak dalam skala kelabu.|白地に蛍光色の文字は読みにくいため、緑地に黒文字を置き、グレー表示で視認性を確認します。|흰 바탕에 네온 글자는 읽기 어렵습니다. 녹색 위에 검은 글씨를 놓고 흑백으로 확인하세요.|Hijau neon sulit dibaca di atas putih. Gunakan teks hitam di atas hijau dan periksa dalam skala abu-abu.
+redesign|See what a redesign can do|改版前后，差别在哪？|Lihat kesan reka bentuk baharu|リニューアルでどう変わる？|웹사이트가 어떻게 달라질까요?|Lihat dampak desain baru
+redesignD|Drag the divider across this sample homepage. See how a clear service, a project photo and a booking button give customers a next step.|拖动分隔线，看看同一家室内设计公司的两版首页。把笼统的欢迎语换成具体服务、空间实景和预约入口，让顾客一眼就知道下一步怎么做。|Seret pembahagi pada contoh ini. Lihat bagaimana penerangan servis, gambar projek dan butang tempahan membantu pelanggan mengambil langkah seterusnya.|仕切りを動かしてインテリア会社のトップページ例を比較。サービス内容と施工写真、予約ボタンで次の行動を分かりやすくします。|예시 화면의 경계선을 움직여 보세요. 구체적인 서비스, 시공 사진, 예약 버튼으로 고객의 다음 행동을 안내합니다.|Geser pembatas contoh ini. Lihat bagaimana layanan yang jelas, foto proyek, dan tombol pemesanan memandu pelanggan.
+before|Before|改版前|Sebelum|変更前|개편 전|Sebelum
+after|After|改版后|Selepas|変更後|개편 후|Sesudah
+concept|Design concept|网站设计示例|Konsep reka bentuk|デザイン例|디자인 예시|Contoh desain
+journal|Website growth guide|网站增长指南|Panduan pertumbuhan web|集客ガイド|웹사이트 성장 가이드|Panduan pertumbuhan situs
 refs|Visual references · Cuberto|视觉参考 · Cuberto|Rujukan visual · Cuberto|参考作品 · Cuberto|디자인 참고 · Cuberto|Referensi visual · Cuberto
 `)
 

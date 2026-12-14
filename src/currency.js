@@ -89,7 +89,6 @@ function installCurrency() {
       ${!market || (!config.demo && pending()) ? `<p>${status()}</p>` : ''}<p>${t.disclaimer}</p>
       <a class="under follow" target="_blank" rel="noopener noreferrer" href="https://data.gov.my/data-catalogue/exchangerates_daily_1200">Bank Negara Malaysia ↗</a>`
     picker.open = false
-    $('.feature video')?.pause()
     modal.showModal()
     modal.scrollTop = 0
   }

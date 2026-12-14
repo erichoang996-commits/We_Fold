@@ -5,14 +5,14 @@ work|示範|範例
 services|服務|服務
 pricing|收費|價格
 lab|實驗室|實驗室
-studio|工作室|工作室
+studio|關於我|關於我
 quote|索取報價|取得報價
 talk|聯絡我|聯絡我
 view|瀏覽示範|查看範例
-design|創意設計|設計靈感
-unfold|逐層展開。|層層展開。
+role|我是自由工作者，專注於網頁設計、網站開發及 SEO。|我是自由接案者，專注於網站設計、開發與 SEO 優化。
+moreAbout|認識我|認識我
 intro|我為個人及企業設計和製作網站，透過 SEO 讓顧客搜尋服務時更容易找到你。|我為個人和企業設計、製作網站，並透過 SEO 讓顧客搜尋服務時更容易找到你。
-homeTitle|香港繁體中文｜獨立網頁設計及開發工作室|台灣繁體中文｜獨立網站設計與開發工作室
+homeTitle|Eric · 香港繁體中文網頁設計、開發及 SEO 服務|Eric · 台灣繁體中文網站設計、開發與 SEO 服務
 workTitle|網站與 SEO 示範|網站與 SEO 範例
 workIntro|瀏覽建築事務所網站、試用購物袋或體驗跑步活動報名流程，也可以預覽網站在搜尋結果中的顯示方式。|從建築事務所的官網到路跑報名頁，試試顧客如何瀏覽、選購和報名。你也可以預覽網站出現在搜尋結果的樣子。
 all|全部|全部
@@ -36,15 +36,15 @@ menu|選單|選單
 scroll|向下捲動|向下捲動
 top|返回頁首|回到頁首
 project|展開合作|開始專案
-contact|一齊創作新意念。|一起做點新東西。
+contact|傾吓你嘅網站。|聊聊你的網站。
 servicesTitle|服務範疇|服務項目
 servicesIntro|由推廣專頁、作品集到企業網站及網店，我負責設計及開發，並提供上線後的 SEO 優化。|從行銷頁、作品集到企業官網與購物網站，我負責設計及開發，也提供上線後的 SEO 優化。
 pricingTitle|服務及收費|服務與價格
 pricingIntro|比較一次性項目及每月支援服務。收費以美元計算，未列明收費的服務請另行查詢。|比較單次專案與每月支援方案。所有價格以美元計算，未標價的服務請另行詢價。
 labTitle|互動體驗室|互動實驗室
 labIntro|設計海報、規劃工作或試用預約流程。示範只在瀏覽器內運作，不會傳送資料。|製作海報、規劃衝刺任務或體驗預約流程。示範在瀏覽器內執行，不會送出資料。
-studioTitle|認識 KitaFold|關於 KitaFold
-studioIntro|我將排版、互動設計及程式編寫結合，先了解訪客想完成甚麼，再設計最直接的操作流程。|我結合排版、互動設計與程式開發，先了解訪客想完成的任務，再設計最直覺的操作流程。
+studioTitle|認識 Eric|關於 Eric
+studioIntro|我是 Eric，KitaFold 是我的個人品牌。由構思首頁內容、設計及開發網站，到上線後的 SEO 優化，你都可以直接同我商量。|我是 Eric，KitaFold 是我的個人品牌。從規劃首頁、設計版面到網站開發和後續的 SEO 優化，你都能直接與我討論。
 quoteTitle|項目報價|專案報價
 quoteIntro|選擇服務及數量，查看美元估算，並準備 WhatsApp 查詢訊息。|選擇服務與數量，查看美元估價，並產生 WhatsApp 詢價訊息。
 onRequest|查詢報價|詢價
@@ -104,11 +104,12 @@ confirm|確認模擬預約|確認模擬預約
 cancel|取消|取消
 change|更改時間|改期
 booked|模擬預約成功|模擬預約成功
-journal|工作室札記|工作室筆記
-loop|設計無縫循環動畫|無縫循環的祕訣
-loopD|在動態形態研究中，每塊薄片在 7.5 秒內旋轉 180°。利用對稱原理，第 180 格畫面與首格相同，所以影片在第 179 格結束，令循環更流暢。|動態形態研究中，每片薄板在 7.5 秒內旋轉 180°。對稱結構讓第 180 幀與第 0 幀相同，因此影片在第 179 幀結束，讓循環更流暢。
-neon|螢光綠的螢幕應用|如何在螢幕上使用螢光綠
-neonD|白底上的螢光綠文字很難閱讀。不妨在綠底上用黑字，再以灰階檢查操作按鈕是否仍然清晰。|白底上的螢光綠文字不易閱讀。試著在綠底放上黑字，再用灰階檢查是否仍能輕鬆找到操作按鈕。
+redesign|網站翻新有何不同？|改版前後，差別在哪？
+redesignD|拖動分隔線，比較同一間室內設計公司的兩款首頁。用具體服務、空間相片和預約入口，讓客人知道下一步可以怎樣做。|拖曳分隔線，比較同一家室內設計公司的兩版首頁。以服務說明、空間照片和預約按鈕，讓顧客清楚下一步該怎麼做。
+before|翻新前|改版前
+after|翻新後|改版後
+concept|網頁設計示範|網站設計範例
+journal|網站增長指南|網站成長指南
 refs|視覺參考 · Cuberto|視覺參考 · Cuberto
 `
 
@@ -119,14 +120,14 @@ work|Mẫu|ตัวอย่าง|គំរូ
 services|Dịch vụ|บริการ|សេវាកម្ម
 pricing|Bảng giá|ราคา|តម្លៃ
 lab|Thử nghiệm|ทดลองใช้|សាកល្បង
-studio|Studio|สตูดิโอ|ស្ទូឌីយោ
+studio|Giới thiệu|เกี่ยวกับผม|អំពីខ្ញុំ
 quote|Nhận báo giá|ขอใบเสนอราคา|សុំតម្លៃ
 talk|Liên hệ|ติดต่อเรา|ទាក់ទង
 view|Xem mẫu|ดูตัวอย่าง|មើលគំរូ
-design|Thiết kế|งานออกแบบ|ការរចនា
-unfold|mở lối.|เปิดมิติใหม่|លេចធ្លោ
+role|Tôi là freelancer chuyên thiết kế, phát triển website và SEO.|ผมเป็นฟรีแลนซ์ด้านการออกแบบ พัฒนาเว็บไซต์ และ SEO|ខ្ញុំជាអ្នកឯករាជ្យឯកទេសខាងរចនា អភិវឌ្ឍគេហទំព័រ និង SEO។
+moreAbout|Tìm hiểu về tôi|รู้จักผมเพิ่มเติม|ស្វែងយល់អំពីខ្ញុំ
 intro|Tôi thiết kế, xây dựng website và tối ưu SEO để khách hàng dễ tìm thấy dịch vụ của bạn.|ออกแบบและพัฒนาเว็บไซต์ พร้อมทำ SEO เพื่อให้ลูกค้าค้นหาธุรกิจของคุณเจอง่ายขึ้น|ខ្ញុំរចនា និងបង្កើតគេហទំព័រ ព្រមទាំងធ្វើ SEO ដើម្បីឱ្យអតិថិជនងាយស្វែងរកអាជីវកម្មរបស់អ្នក។
-homeTitle|Studio thiết kế và phát triển website độc lập|สตูดิโอออกแบบและพัฒนาเว็บไซต์อิสระ|ស្ទូឌីយោរចនា និងអភិវឌ្ឍគេហទំព័រឯករាជ្យ
+homeTitle|Eric · Thiết kế, phát triển website và SEO|Eric · รับออกแบบ พัฒนาเว็บไซต์ และทำ SEO|Eric · រចនា អភិវឌ្ឍគេហទំព័រ និង SEO
 workTitle|Mẫu web và SEO|ตัวอย่างเว็บและ SEO|គំរូគេហទំព័រ និង SEO
 workIntro|Xem nhà, dùng thử giỏ hàng hoặc đăng ký chạy bộ trên các trang mẫu. Bạn cũng có thể xem trước trang của mình trong kết quả tìm kiếm.|ลองชมบ้าน เลือกสินค้า หรือสมัครวิ่งในเว็บตัวอย่าง แล้วดูว่าเว็บไซต์ของคุณอาจปรากฏในผลการค้นหาอย่างไร|សាកមើលផ្ទះ ជ្រើសទំនិញ ឬចុះឈ្មោះរត់នៅលើគេហទំព័រគំរូ។ មើលរបៀបដែលគេហទំព័ររបស់អ្នកអាចបង្ហាញក្នុងលទ្ធផលស្វែងរក។
 all|Tất cả|ทั้งหมด|ទាំងអស់
@@ -157,8 +158,8 @@ pricingTitle|Dịch vụ và bảng giá|บริการและราคา
 pricingIntro|So sánh chi phí một lần và gói hỗ trợ hằng tháng bằng USD. Liên hệ để nhận báo giá cho dịch vụ chưa niêm yết.|เปรียบเทียบงานแบบครั้งเดียวกับบริการรายเดือน ราคาทั้งหมดเป็นดอลลาร์สหรัฐ สอบถามราคางานที่ยังไม่ระบุได้|ប្រៀបធៀបការងារម្ដង និងសេវាប្រចាំខែ។ តម្លៃគិតជា USD។ សូមសុំតម្លៃសម្រាប់សេវាដែលមិនទាន់មានតម្លៃ។
 labTitle|Góc thử nghiệm|พื้นที่ทดลอง|កន្លែងសាកល្បង
 labIntro|Tạo áp phích, lên kế hoạch hoặc thử đặt lịch. Bản thử chạy ngay trên trình duyệt và không gửi dữ liệu đi.|ออกแบบโปสเตอร์ วางแผนงาน หรือลองจองเวลา ตัวอย่างทำงานในเบราว์เซอร์โดยไม่ส่งข้อมูลออกไป|បង្កើតផ្ទាំងផ្សាយ រៀបចំការងារ ឬសាកល្បងកក់ពេល។ គំរូទាំងនេះដំណើរការក្នុងកម្មវិធីរុករក ដោយមិនផ្ញើទិន្នន័យចេញ។
-studioTitle|Về KitaFold|รู้จัก KitaFold|អំពី KitaFold
-studioIntro|Tôi kết hợp nghệ thuật chữ, tương tác và lập trình. Tôi bắt đầu từ điều người dùng cần làm, rồi tìm cách đơn giản nhất để họ thực hiện.|ผสานงานตัวอักษร การโต้ตอบ และการเขียนโค้ด โดยเริ่มจากสิ่งที่ผู้ใช้ต้องการทำ แล้วออกแบบวิธีที่ง่ายที่สุดให้ไปถึงเป้าหมาย|ខ្ញុំរួមបញ្ចូលការរៀបអក្សរ អន្តរកម្ម និងការសរសេរកូដ។ ខ្ញុំចាប់ផ្ដើមពីអ្វីដែលអ្នកទស្សនាចង់ធ្វើ រួចស្វែងរកវិធីងាយបំផុតសម្រាប់ពួកគេ។
+studioTitle|Về Eric|รู้จัก Eric|អំពី Eric
+studioIntro|Tôi là Eric, người đứng sau thương hiệu cá nhân KitaFold. Bạn làm việc trực tiếp với tôi từ lúc lên nội dung trang chủ, thiết kế và lập trình đến khi tối ưu SEO.|ผมชื่อ Eric และ KitaFold คือแบรนด์ส่วนตัวของผม คุณคุยกับผมได้โดยตรงตั้งแต่การวางเนื้อหาหน้าแรก ออกแบบและพัฒนาเว็บ ตลอดจนทำ SEO หลังเปิดเว็บไซต์|ខ្ញុំឈ្មោះ Eric។ KitaFold ជាម៉ាកផ្ទាល់ខ្លួនរបស់ខ្ញុំ។ អ្នកធ្វើការផ្ទាល់ជាមួយខ្ញុំ ចាប់ពីការរៀបចំទំព័រដើម ការរចនា និងអភិវឌ្ឍគេហទំព័រ រហូតដល់ការធ្វើ SEO។
 quoteTitle|Dự toán chi phí|ประมาณราคาโครงการ|ការប៉ាន់តម្លៃគម្រោង
 quoteIntro|Chọn dịch vụ và số lượng, xem ước tính bằng USD rồi soạn yêu cầu báo giá qua WhatsApp.|เลือกบริการและจำนวน ตรวจสอบราคาประเมินเป็น USD แล้วเตรียมข้อความสอบถามทาง WhatsApp|ជ្រើសរើសសេវា និងចំនួន ពិនិត្យតម្លៃប៉ាន់ស្មានជា USD រួចរៀបចំសារសួរតម្លៃតាម WhatsApp។
 onRequest|Liên hệ|สอบถามราคา|សួរតម្លៃ
@@ -218,11 +219,12 @@ confirm|Xác nhận đặt thử|ยืนยันการจองทดล�
 cancel|Hủy|ยกเลิก|បោះបង់
 change|Đổi lịch|เลื่อนนัด|ប្ដូរពេល
 booked|Đã đặt lịch thử|จองทดลองสำเร็จ|បានកក់សាកល្បង
-journal|Ghi chép studio|บันทึกสตูดิโอ|កំណត់ហេតុស្ទូឌីយោ
-loop|Thiết kế vòng lặp liền mạch|ออกแบบภาพวนลูปไร้รอยต่อ|ការរចនាចលនាវិលជុំរលូន
-loopD|Mỗi tấm xoay 180° trong 7,5 giây. Nhờ tính đối xứng, khung 180 trùng với khung 0 nên phim kết thúc ở khung 179 để lặp mượt mà.|แต่ละแผ่นหมุน 180° ใน 7.5 วินาที ความสมมาตรทำให้เฟรม 180 ตรงกับเฟรม 0 จึงจบที่เฟรม 179 เพื่อให้วนซ้ำได้ลื่นไหล|បន្ទះនីមួយៗបង្វិល 180° ក្នុង 7.5 វិនាទី។ ដោយសារភាពឆ្លុះគ្នា ស៊ុម 180 ដូចស៊ុម 0 ដូច្នេះវីដេអូបញ្ចប់នៅស៊ុម 179 ដើម្បីវិលជុំដោយរលូន។
-neon|Dùng màu neon trên màn hình|การใช้สีนีออนบนจอ|ការប្រើពណ៌ភ្លឺលើអេក្រង់
-neonD|Chữ xanh neon khó đọc trên nền trắng. Hãy dùng chữ đen trên nền xanh và kiểm tra ở thang xám để đảm bảo nút thao tác vẫn dễ tìm.|ตัวอักษรเขียวนีออนอ่านยากบนพื้นขาว ลองใช้ตัวอักษรดำบนพื้นเขียว แล้วตรวจในโหมดขาวดำว่าปุ่มยังหาเจอง่าย|អក្សរបៃតងភ្លឺពិបាកអានលើផ្ទៃស។ ប្រើអក្សរខ្មៅលើផ្ទៃបៃតង ហើយពិនិត្យជាពណ៌ប្រផេះ ដើម្បីឱ្យប៊ូតុងនៅតែងាយរក។
+redesign|Website thay đổi thế nào?|ปรับโฉมเว็บแล้วต่างอย่างไร?|តើគេហទំព័រថ្មីខុសគ្នាយ៉ាងណា?
+redesignD|Kéo thanh chia để so sánh hai trang mẫu. Mô tả dịch vụ, ảnh dự án và nút đặt lịch giúp khách biết bước tiếp theo.|เลื่อนเส้นแบ่งเพื่อเปรียบเทียบหน้าแรกตัวอย่าง ดูว่าคำอธิบายบริการ ภาพผลงาน และปุ่มจองช่วยให้ลูกค้าตัดสินใจอย่างไร|អូសបន្ទាត់ដើម្បីប្រៀបធៀបទំព័រគំរូ។ សេចក្ដីពណ៌នាសេវា រូបភាពគម្រោង និងប៊ូតុងកក់ជួយអតិថិជនដឹងពីជំហានបន្ទាប់។
+before|Trước|ก่อนปรับ|មុន
+after|Sau|หลังปรับ|ក្រោយ
+concept|Thiết kế mẫu|ตัวอย่างการออกแบบ|គំរូរចនា
+journal|Cẩm nang phát triển web|คู่มือพัฒนาเว็บไซต์|មគ្គុទ្ទេសក៍អភិវឌ្ឍគេហទំព័រ
 refs|Tham khảo hình ảnh · Cuberto|ภาพอ้างอิง · Cuberto|រូបភាពយោង · Cuberto
 `
 
@@ -233,14 +235,14 @@ work|Demos|Démos|Demos|Demos
 services|Servicios|Services|Leistungen|Serviços
 pricing|Precios|Tarifs|Preise|Preços
 lab|Laboratorio|Labo|Labor|Laboratório
-studio|Estudio|Studio|Studio|Estúdio
+studio|Sobre mí|À propos|Über mich|Sobre mim
 quote|Pedir presupuesto|Demander un devis|Angebot anfragen|Pedir orçamento
 talk|Hablemos|Contact|Kontakt|Contato
 view|Ver demos|Voir les démos|Demos ansehen|Ver demos
-design|Diseño en|Le design|Design in|Design em
-unfold|movimiento.|se déploie.|Bewegung.|movimento.
+role|Diseñador y desarrollador web freelance especializado en SEO.|Designer et développeur web indépendant, spécialiste du SEO.|Freiberuflicher Webdesigner und Entwickler mit Fokus auf SEO.|Designer e desenvolvedor web freelancer especializado em SEO.
+moreAbout|Más sobre mí|Qui suis-je ?|Mehr über mich|Saiba mais
 intro|Diseño y desarrollo sitios web y trabajo el SEO para que tus clientes encuentren tus servicios.|Je conçois et développe des sites web et travaille leur référencement pour aider vos clients à vous trouver.|Ich gestalte und entwickle Websites und optimiere sie für Suchmaschinen, damit Kunden Ihr Angebot finden.|Crio e desenvolvo sites e trabalho o SEO para que os clientes encontrem seus serviços.
-homeTitle|Estudio independiente de diseño y desarrollo web|Studio indépendant de design et développement web|Unabhängiges Studio für Webdesign und Entwicklung|Estúdio independente de design e desenvolvimento web
+homeTitle|Eric · Diseño y desarrollo web freelance y SEO|Eric · Design, développement web et SEO en freelance|Eric · Freiberufliches Webdesign, Entwicklung und SEO|Eric · Design, desenvolvimento web e SEO
 workTitle|Demos web y SEO|Démos web et SEO|Web- und SEO-Demos|Demos de sites e SEO
 workIntro|Visita una casa, prueba una tienda o inscríbete en una carrera de ejemplo. Descubre cómo podría aparecer tu web en las búsquedas.|Visitez une maison, testez un panier ou simulez une inscription à une course. Découvrez aussi comment votre site pourrait apparaître dans les résultats de recherche.|Erkunde ein Haus, teste den Warenkorb oder simuliere eine Laufanmeldung. Sieh dir auch an, wie deine Seite in der Suche aussehen könnte.|Conheça uma casa, teste o carrinho ou simule uma inscrição em uma corrida. Veja como seu site pode aparecer nas buscas.
 all|Todo|Tout|Alle|Todos
@@ -271,8 +273,8 @@ pricingTitle|Servicios y precios|Services et tarifs|Leistungen und Preise|Servi�
 pricingIntro|Compara proyectos puntuales y soporte mensual. Precios en USD. Solicita un presupuesto si no se indica el precio.|Comparez les prestations ponctuelles et le suivi mensuel. Les tarifs sont en USD. Demandez un devis pour les prix non indiqués.|Vergleiche einmalige Projekte und monatliche Betreuung. Alle Preise in USD. Nicht aufgeführte Preise auf Anfrage.|Compare projetos avulsos e suporte mensal. Valores em USD. Peça um orçamento para serviços sem preço indicado.
 labTitle|Laboratorio interactivo|Labo interactif|Interaktives Labor|Laboratório interativo
 labIntro|Crea un cartel, organiza tareas o prueba una reserva. Las demos se ejecutan en tu navegador sin enviar datos.|Créez une affiche, planifiez un sprint ou testez une réservation. Ces démos restent dans le navigateur sans envoyer de données.|Gestalte ein Plakat, plane einen Sprint oder teste die Terminbuchung. Alle Demos laufen im Browser, ohne Daten zu senden.|Crie um cartaz, planeje uma sprint ou teste um agendamento. As demonstrações rodam no navegador sem enviar dados.
-studioTitle|Sobre KitaFold|À propos de KitaFold|Über KitaFold|Sobre o KitaFold
-studioIntro|Combino tipografía, interacción y código. Parto de la tarea que quiere realizar cada visitante y busco la forma más sencilla de completarla.|J’associe typographie, interaction et code. Je pars de ce que la personne souhaite accomplir pour concevoir le chemin le plus simple.|Ich verbinde Typografie, Interaktion und Code. Ausgangspunkt ist das Ziel der Besucher. Daraus entwickle ich den einfachsten Weg dorthin.|Combino tipografia, interação e código. Começo pelo que o visitante quer fazer e desenho o caminho mais simples até lá.
+studioTitle|Sobre Eric|À propos d’Eric|Über Eric|Sobre mim, Eric
+studioIntro|Soy Eric y KitaFold es mi marca personal. Trabajarás directamente conmigo en cada paso, desde planificar la portada y desarrollar el sitio hasta optimizarlo para los buscadores.|Je m’appelle Eric et KitaFold est ma marque personnelle. Vous travaillez directement avec moi, de la conception de la page d’accueil au développement du site et à son référencement.|Ich bin Eric und KitaFold ist meine Marke. Du arbeitest direkt mit mir, von der Planung der Startseite über Gestaltung und Entwicklung bis zur Suchmaschinenoptimierung.|Sou Eric e KitaFold é minha marca pessoal. Você trabalha diretamente comigo, desde o planejamento da página inicial até o desenvolvimento do site e a otimização para buscas.
 quoteTitle|Presupuesto del proyecto|Estimation du projet|Kostenschätzung|Orçamento do projeto
 quoteIntro|Selecciona servicios y cantidades. Consulta la estimación en USD y prepara tu solicitud por WhatsApp.|Choisissez les services et les quantités, consultez l’estimation en USD puis préparez une demande sur WhatsApp.|Wähle Leistungen und Mengen. Prüfe die Schätzung in USD und bereite eine Anfrage per WhatsApp vor.|Selecione serviços e quantidades, confira a estimativa em USD e prepare o pedido pelo WhatsApp.
 onRequest|A consultar|Sur devis|Auf Anfrage|Sob consulta
@@ -332,10 +334,11 @@ confirm|Confirmar prueba|Confirmer le test|Test bestätigen|Confirmar teste
 cancel|Cancelar|Annuler|Absagen|Cancelar
 change|Cambiar cita|Reporter|Verschieben|Remarcar
 booked|Cita de prueba reservada|Rendez-vous test confirmé|Testtermin gebucht|Agendamento de teste confirmado
-journal|Notas del estudio|Carnet du studio|Studionotizen|Notas do estúdio
-loop|Diseñar un bucle perfecto|Créer une boucle fluide|Eine nahtlose Schleife gestalten|Como criar um ciclo contínuo
-loopD|Cada placa gira 180° en 7,5 segundos. Por simetría, el fotograma 180 coincide con el 0. El vídeo termina en el 179 para que el bucle sea fluido.|Chaque plaque tourne de 180° en 7,5 secondes. Par symétrie, les images 180 et 0 sont identiques. La vidéo se termine donc à la 179 pour une boucle fluide.|Jede Platte dreht sich in 7,5 Sekunden um 180°. Dank der Symmetrie entspricht Bild 180 dem ersten Bild 0. Der Film endet bei Bild 179 für einen fließenden Übergang.|Cada placa gira 180° em 7,5 segundos. Pela simetria, o quadro 180 é igual ao 0. O vídeo termina no 179 para o ciclo ficar suave.
-neon|El neón en pantalla|Le néon à l’écran|Neonfarben am Bildschirm|Neon na tela
-neonD|El texto verde neón sobre blanco cuesta leerlo. Usa texto negro sobre verde y comprueba en escala de grises que el botón siga siendo visible.|Le texte vert fluo est peu lisible sur fond blanc. Préférez du noir sur fond vert et vérifiez en niveaux de gris que le bouton reste visible.|Neongrüne Schrift ist auf Weiß schwer lesbar. Setze schwarze Schrift auf Grün und prüfe in Graustufen, ob die Schaltfläche gut erkennbar bleibt.|É difícil ler texto verde-neon sobre branco. Use texto preto sobre verde e confira em tons de cinza se o botão continua visível.
+redesign|¿Qué cambia al rediseñar tu web?|Que change une refonte ?|Was bringt ein neues Design?|O que muda com o novo site?
+redesignD|Arrastra la línea en esta demo. Mira cómo una oferta clara, una foto del proyecto y un botón de reserva guían al cliente.|Faites glisser la séparation sur cette démo. Un service précis, une photo de réalisation et un bouton de réservation guident le visiteur.|Verschieben Sie die Trennlinie im Beispiel. Ein klares Angebot, ein Projektfoto und eine Terminbuchung zeigen Kunden den nächsten Schritt.|Arraste a divisória no exemplo. Veja como o serviço em destaque, a foto do projeto e o botão de reserva orientam o cliente.
+before|Antes|Avant|Vorher|Antes
+after|Después|Après|Nachher|Depois
+concept|Ejemplo de diseño|Exemple de design|Designbeispiel|Exemplo de design
+journal|Guía de crecimiento|Guide de croissance|Website-Ratgeber|Guia de crescimento
 refs|Referencias visuales · Cuberto|Références visuelles · Cuberto|Visuelle Referenzen · Cuberto|Referências visuais · Cuberto
 `
