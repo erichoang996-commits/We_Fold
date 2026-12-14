@@ -10,7 +10,6 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
   const wa = `https://wa.me/${contact.whatsapp}`
   const phone = '+' + contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')
   const diagonal = `<svg viewBox="0 0 100 100" aria-hidden="true" class="diagonal"><path d="M6 79 57 28H14V6H94V86H72V43L21 94Z"/></svg>`
-  const spark = `<svg class="spark" aria-hidden="true" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0Q52 48 100 50Q52 52 50 100Q48 52 0 50Q48 48 50 0"/></svg>`
   const hero = `<section class="hero ruled" aria-labelledby="welcome">
       <div class="hero-scene" aria-hidden="true"><img src="${root}assets/editorial.webp" width="1254" height="1254" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
@@ -33,7 +32,6 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
         <span></span>
       </button>
       <div class="hero-foot">
-        ${spark}
         <div class="hero-contact">
           <a href="mailto:${contact.email}">${contact.email}</a>
           <a href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +${contact.whatsapp}">${phone}</a>
@@ -86,6 +84,6 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
       </div>
     </section>`
   const serviceIntro = `<div class="spread"><small class="eyebrow">${t.services} ${arrow()}</small>
-      <h2>${t.servicesTitle}</h2><p>${t.servicesIntro}</p>${btn('services', t.services, 'outline')}${spark}</div>`
+      <h2>${t.servicesTitle}</h2><p>${t.servicesIntro}</p>${btn('services', t.services, 'outline')}</div>`
   return { hero, intro, gallery, serviceIntro }
 }

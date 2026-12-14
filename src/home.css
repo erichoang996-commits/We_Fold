@@ -338,7 +338,6 @@
   letter-spacing: 0.02em;
 }
 .hero-foot,
-.spark,
 .hero-contact,
 .hero-foot .scroll,
 .watch {
@@ -371,13 +370,6 @@
 }
 .hero-foot .scroll .arrow {
   color: var(--green);
-}
-.spark {
-  width: clamp(36px, 3.4vw, 72px);
-  left: 3.6%;
-  top: 24%;
-  color: #646464;
-  animation: orbit 18s linear infinite;
 }
 .watch {
   right: max(11%, (100% - 1550px)/2);
@@ -532,10 +524,6 @@
   .hero-foot .scroll {
     right: 3%;
   }
-  .spark {
-    left: 2%;
-    width: 30px;
-  }
   .watch {
     right: 7%;
   }
@@ -580,8 +568,7 @@
     margin: 0.09em 0 0;
     gap: 0.16em;
   }
-  .hero-contact,
-  .hero .spark {
+  .hero-contact {
     display: none;
   }
   .hero-links {
@@ -644,8 +631,7 @@
     margin-top: 2svh;
   }
   .hero-contact,
-  .hello,
-  .hero .spark {
+  .hello {
     display: none;
   }
 }
@@ -1091,10 +1077,6 @@
   margin: 0;
   padding-right: 10%;
 }
-.page-home #services .spark {
-  inset: auto 12% -6em auto;
-  color: var(--green);
-}
 .page-home #services details {
   border: none;
 }
@@ -1386,9 +1368,6 @@
   .page-home #services .spread {
     position: static;
     padding: 0;
-  }
-  .page-home #services .spark {
-    display: none;
   }
   .page-home #services summary {
     font-size: clamp(26px, 6.7vw, 39px);
