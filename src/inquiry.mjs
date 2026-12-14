@@ -34,7 +34,17 @@ export function inquiryFields(receipt) {
     Reference: id,
     Website: siteType,
     Language: language,
-    Services: items.map((item) => item.key + ' × ' + item.n).join(', '),
+    Services: items
+      .map(
+        (item) =>
+          item.key +
+          ' × ' +
+          item.n +
+          (item.languagePages
+            ? ' (' + item.languagePages + (item.languagePages > 10 ? '+' : '') + ' pages each)'
+            : ''),
+      )
+      .join(', '),
     'One-time estimate': total(once),
     'Monthly estimate': total(monthlyGroup),
     'Tax on taxable items': taxBps / 100 + '%',

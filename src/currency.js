@@ -44,10 +44,31 @@ function installCurrency() {
       time(market.checkedAt)
     )
   }
+  const coverage = $('#language-pages')
+  const coverageCost = $('[data-price=languages]')
+  const coverageLink = coverageCost?.parentElement.querySelector('a.round')
+  function currentUnit(key) {
+    return unitQuote(key, config, Number(coverage?.value || 1))
+  }
   const fx = {
     code: 'USD',
     money,
     rateLabel,
+    showCoverage(pages) {
+      if (!coverage) return
+      coverage.value = String(pages)
+      const unit = currentUnit('languages')
+      const strong = coverageCost.querySelector('strong')
+      if (strong) {
+        strong.textContent = unit.usd == null ? t.onRequest : money(unit.usd)
+        coverageCost.querySelector('.reference').textContent = fx.local(unit.usd)
+      }
+      if (coverageLink)
+        coverageLink.setAttribute(
+          'href',
+          coverageLink.getAttribute('href').split('&')[0] + '&langPages=' + pages,
+        )
+    },
     status,
     local(value) {
       if (value == null || fx.code === 'USD') return ''
@@ -66,7 +87,7 @@ function installCurrency() {
     },
   }
   function info(key) {
-    const unit = services.includes(key) ? unitQuote(key, config) : null
+    const unit = services.includes(key) ? currentUnit(key) : null
     const pairs = [
       [t.base, 'USD'],
       [t.chosen, fx.code],
@@ -167,7 +188,7 @@ function installCurrency() {
     $$('.market-status').forEach((el) => (el.textContent = status()))
     $$('[data-price]').forEach((el) => {
       const label = el.querySelector('.reference')
-      if (label) label.textContent = fx.local(unitQuote(el.dataset.price, config).usd)
+      if (label) label.textContent = fx.local(currentUnit(el.dataset.price).usd)
     })
     fx.onchange?.()
   }
@@ -212,6 +233,10 @@ function installCurrency() {
   document.addEventListener('click', (e) => {
     if (!picker.contains(e.target)) picker.open = false
   })
+  if (coverageLink) {
+    coverage.onchange = () => fx.showCoverage(Number(coverage.value))
+    coverage.onchange()
+  }
   update()
   return fx
 }

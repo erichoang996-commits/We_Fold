@@ -34,7 +34,16 @@ test('approved gross USD rates cover every quote item and already include tax', 
     shop: 18636,
     industry: 20707,
     pages: 12814,
-    languages: 24849,
+    simplePage: 4900,
+    languages: 2900,
+    scheduling: 9900,
+    audit: 6900,
+    localProfile: 6900,
+    tracking: 7900,
+    localeSeo: 8900,
+    productBatch: 5900,
+    standardCare: 5900,
+    shopCare: 12900,
     features: 26919,
     seo: 10800,
     maintenance: 2397,
@@ -51,7 +60,10 @@ test('approved gross USD rates cover every quote item and already include tax', 
     [47791, 3823, 51614, 25807, 25807],
   )
   assert.deepEqual([groups[1].usd, groups[1].deposit], [10800, null])
-  const all = calculate(Object.fromEntries(services.map((k) => [k, 3])), config)
+  const all = calculate(
+    { ...Object.fromEntries(services.map((k) => [k, 3])), standardCare: 0, shopCare: 0 },
+    config,
+  )
   for (const g of all.groups) {
     const lines = all.lines.filter((l) => l.monthly === g.recurring)
     assert.equal(g.subtotal, Math.round(g.usd / 1.08))
@@ -119,4 +131,42 @@ test('reject unsent, malformed, inactive and unconfirmed responses', async () =>
     )
     assert.equal(attempted, false)
   }
+})
+
+test('language editions, maintenance options, tax and on-request fallback', () => {
+  for (const [pages, price] of [
+    2900,
+    4150,
+    5400,
+    6650,
+    7900,
+    9100,
+    10300,
+    11500,
+    12700,
+    13900,
+    null,
+  ].entries()) {
+    assert.equal(unitQuote('languages', config, pages + 1).usd, price)
+  }
+  for (const n of [-1, 0, 1.5, 12, Infinity]) assert.throws(() => unitQuote('languages', config, n))
+  const {
+    groups: [once, monthly],
+    lines,
+  } = calculate({ business: 1, languages: 1, standardCare: 1, seo: 1 }, config, 5)
+  assert.deepEqual(
+    [once.usd, once.subtotal, once.tax, once.deposit, once.balance],
+    [46700, 43241, 3459, 23350, 23350],
+  )
+  assert.deepEqual([monthly.usd, monthly.deposit], [16700, null])
+  assert.equal(lines.find((l) => l.key === 'languages').languagePages, 5)
+  assert.equal(calculate({ business: 1, languages: 2 }, config, 5).groups[0].usd, 54600)
+  assert.equal(calculate({ landing: 1, languages: 1 }, config).groups[0].usd, 9112)
+  assert.equal(calculate({ business: 1, simplePage: 1 }, config).groups[0].usd, 43700)
+  assert.throws(() => calculate({ maintenance: 1, shopCare: 1 }, config))
+  const out = calculate({ languages: 1, shopCare: 1 }, config, 11).groups
+  assert.equal(out[0].deposit, null)
+  assert.equal(out[0].usd, null)
+  assert.equal(out[1].usd, 12900)
+  assert.equal(unitQuote('languages', storefront({}, null).output, 5).usd, null)
 })

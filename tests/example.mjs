@@ -1,6 +1,7 @@
 // Deliberately synthetic arithmetic fixtures. Never read by the default build or by CI deployments.
 import { publish } from '../tools/finance.mjs'
-import { services } from '../pricing.mjs'
+import { catalogue } from '../src/contact.mjs'
+import { services, oneTimeExtras, carePlans } from '../pricing.mjs'
 export const sampleMarket = {
   date: '2024-01-02',
   checkedAt: '2024-01-02T05:10:00.000Z',
@@ -36,6 +37,8 @@ export function example() {
   const offers = Object.fromEntries(
     services.map((key, i) => [key, { myr: (i + 1) * 80, taxable: true, costMyr: 10 }]),
   )
+  for (const key of [...oneTimeExtras, ...carePlans])
+    offers[key] = { usd: catalogue[key], taxable: true, taxIncluded: true, costMyr: 10 }
   offers.business = { myr: '1499.01', taxable: true, costMyr: 100 }
   offers.web = { ...offers.business, from: true }
   offers.pages = { usd: '118.65', taxable: true, costMyr: 10 }

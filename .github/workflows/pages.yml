@@ -114,10 +114,12 @@ jobs:
           assert.ok(config.inquiry && page.includes('id="brief-form"'))
           if(config.market){
             assert.equal(config.taxBps,800)
-            assert.equal(Object.keys(config.prices).length,14)
-            assert.equal(config.included.length,14)
+            assert.equal(Object.keys(config.prices).length,23)
+            assert.equal(config.included.length,23)
             assert.equal(config.prices.business+config.prices.pages,51614)
-            console.log('::notice::Verified 14 gross USD prices, 8% included. Market '+config.market.date+' via '+config.market.source+' for '+Object.keys(config.market.rates).length+' currencies.')
+            assert.deepEqual(['simplePage','languages','maintenance','standardCare','shopCare','seo'].map(k=>config.prices[k]),[4900,2900,2397,5900,12900,10800])
+            assert.ok(page.includes('id="language-pages"'))
+            console.log('::notice::Verified 23 gross USD prices, 8% included. Market '+config.market.date+' via '+config.market.source+' for '+Object.keys(config.market.rates).length+' currencies.')
           } else console.log('::warning::No market snapshot available. Published in inquiry-only mode.')
           JS
       # Only an explicitly marked initial push can initiate the standard form setup.

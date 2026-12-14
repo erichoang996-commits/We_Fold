@@ -23,9 +23,46 @@ export const packages = [
   'shop',
   'industry',
 ]
-export const extras = ['pages', 'languages', 'features', 'maintenance']
-export const services = [...new Set([...coreServices, ...packages, ...extras])]
-export const monthly = ['seo', 'maintenance']
+export const carePlans = ['maintenance', 'standardCare', 'shopCare']
+export const oneTimeExtras = [
+  'simplePage',
+  'pages',
+  'languages',
+  'scheduling',
+  'features',
+  'audit',
+  'localProfile',
+  'tracking',
+  'localeSeo',
+  'productBatch',
+]
+export const extras = [...oneTimeExtras, ...carePlans]
+export const monthly = ['seo', ...carePlans]
+export const services = ['web', ...packages, ...oneTimeExtras, ...monthly]
+export const startingPrices = [
+  'web',
+  'landing',
+  'scheduling',
+  'features',
+  'audit',
+  'localProfile',
+  'tracking',
+  'localeSeo',
+  'productBatch',
+]
+
+// USD cents per additional language, applied once per translated page.
+// 11 means that the project exceeds the published ten-page limit.
+export const languageLimit = 10
+export function languageUnit(firstPage, pageCount) {
+  if (!Number.isInteger(pageCount) || pageCount < 1 || pageCount > languageLimit + 1)
+    throw RangeError('Invalid page count')
+  if (firstPage == null || pageCount > languageLimit) return null
+  return firstPage + 1250 * Math.min(4, pageCount - 1) + 1200 * Math.max(0, pageCount - 5)
+}
+export function languagePageLabel(pageCount) {
+  return pageCount > languageLimit ? languageLimit + 1 + '+' : String(pageCount)
+}
 export const currencies = {
   USD: ['US', 'US$'],
   MYR: ['MY', 'RM'],
@@ -132,14 +169,17 @@ export function formatMoney(value, code, locale) {
   if (['VND', 'KHR'].includes(code)) return amount + ' ' + symbol
   return symbol + (['SAR', 'CHF', 'AED'].includes(code) ? ' ' : '') + amount
 }
-export function calculate(items, config) {
+export function calculate(items, config, languagePages = 1) {
+  if (carePlans.filter((key) => items[key] > 0).length > 1)
+    throw RangeError('Select one maintenance plan')
   const taxBps = BigInt(config.taxBps ?? 800)
   const lines = services
     .filter((k) => items[k] != null && items[k] !== 0)
     .map((key) => {
       const n = items[key]
       if (!Number.isInteger(n) || n < 1 || n > 99) throw RangeError(key)
-      const price = config.prices[key]
+      const price =
+        key === 'languages' ? languageUnit(config.prices[key], languagePages) : config.prices[key]
       const taxable = config.taxable.includes(key)
       const included = config.included.includes(key)
       const total = price == null ? null : price * n
@@ -149,6 +189,7 @@ export function calculate(items, config) {
       return {
         key,
         n,
+        ...(key === 'languages' ? { languagePages } : {}),
         monthly: monthly.includes(key),
         taxable,
         included,
@@ -188,6 +229,6 @@ export function calculate(items, config) {
   })
   return { lines, groups }
 }
-export function unitQuote(key, config) {
-  return calculate({ [key]: 1 }, config).groups[monthly.includes(key) ? 1 : 0]
+export function unitQuote(key, config, languagePages = 1) {
+  return calculate({ [key]: 1 }, config, languagePages).groups[monthly.includes(key) ? 1 : 0]
 }

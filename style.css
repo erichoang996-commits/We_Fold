@@ -4446,3 +4446,50 @@ aside h2 {
   position: relative;
   z-index: 1;
 }
+
+/* Page count is independent of the number of language editions. */
+.language-coverage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em 0.8em;
+  margin-top: 1em;
+  font-size: max(0.86em, 15px);
+  font-weight: 550;
+}
+.language-coverage select {
+  min-height: 44px;
+  min-width: 80px;
+  padding: 0.4em 0.75em;
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: 12px;
+}
+.plan-note {
+  font-size: 16px;
+  color: #535650;
+  line-height: 1.65;
+  margin: 0.4em 0 1.2em;
+}
+.calculator .extras-title {
+  padding: 1.5em 0 0.65em;
+  font-size: 1.1em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.more-services {
+  margin-top: 1.15em;
+}
+.row > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row[data-kind] .cost {
+  max-width: 44%;
+}
+@media (max-width: 1240px) {
+  .calculator .row[data-kind] .cost {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

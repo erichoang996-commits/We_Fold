@@ -81,7 +81,7 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         p.click('#close')
         choose(p,'JPY')
         assert p.locator('.site-choice').count()==10
-        assert p.locator('.extras-list .row').count()==5
+        assert p.locator('.extras-list .row').count()==14
         p.fill('#customer','Demo customer')
         p.fill('#reply','demo@example.com')
         check_width(p)

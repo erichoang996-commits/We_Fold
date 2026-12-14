@@ -14,19 +14,40 @@ function installQuotation(fx) {
   let submitted = null,
     pending = false,
     attempt = null
+  const coverage = $('#language-pages')
+  let manualCoverage = null
+  function validCoverage(raw) {
+    const count = Number(raw)
+    return Number.isInteger(count) && count >= 1 && count <= languageLimit + 1 ? count : null
+  }
+  function pageCount() {
+    if (manualCoverage) return manualCoverage
+    const base = siteType === 'business' ? 5 : 1
+    return Math.min(languageLimit + 1, base + (selection.pages || 0) + (selection.simplePage || 0))
+  }
+  coverage.onchange = () => {
+    manualCoverage = validCoverage(coverage.value)
+    refresh()
+  }
+  function setExtra(key, n) {
+    if (n && carePlans.includes(key)) for (const plan of carePlans) delete selection[plan]
+    if (n) selection[key] = n
+    else delete selection[key]
+  }
   function chooseSite(key, n = 1) {
     for (const k of siteKeys) delete selection[k]
     siteType = key
     if (siteKeys.includes(key)) selection[key] = n
   }
   try {
+    manualCoverage = validCoverage(sessionStorage.getItem(prefix + 'language-pages'))
     const items = JSON.parse(sessionStorage.getItem(prefix + 'items')) || {}
     if (sessionStorage.getItem(prefix + 'site') === 'existing') siteType = 'existing'
     // Older drafts may have included both a custom site and a package.
     for (const key of services) {
       if (!Number.isInteger(items[key]) || items[key] <= 0 || items[key] > 99) continue
       if (siteKeys.includes(key)) chooseSite(key, items[key])
-      else selection[key] = items[key]
+      else setExtra(key, items[key])
     }
     if (!siteType && Object.keys(selection).length) siteType = 'existing'
     note.value = sessionStorage.getItem(prefix + 'note') || ''
@@ -47,12 +68,15 @@ function installQuotation(fx) {
     showJump()
   }).observe($('aside'))
   jump.onclick = () => $('aside').scrollIntoView({ block: 'start' })
-  const addKey = new URLSearchParams(window.kfOffline?.search || location.search).get('add')
+  const params = new URLSearchParams(window.kfOffline?.search || location.search)
+  const addKey = params.get('add')
   if (services.includes(addKey)) {
     if (siteKeys.includes(addKey)) chooseSite(addKey, selection[addKey] || 1)
     else {
       if (!siteType) siteType = 'existing'
-      selection[addKey] = selection[addKey] || 1
+      setExtra(addKey, selection[addKey] || 1)
+      if (addKey === 'languages')
+        manualCoverage = validCoverage(params.get('langPages')) || manualCoverage
     }
     if (!window.kfOffline && location.protocol !== 'file:')
       history.replaceState(null, '', location.pathname + location.hash)
@@ -61,7 +85,7 @@ function installQuotation(fx) {
   const amount = (usd, from = false) =>
     usd == null ? t.onRequest : (from ? t.from + ' ' : '') + fx.money(usd)
   function snapshot() {
-    const { lines, groups } = calculate(selection, config)
+    const { lines, groups } = calculate(selection, config, pageCount())
     const issued = new Date()
     const id = 'KF-' + issued.toISOString().replace(/\D/g, '').slice(0, 17)
     const parts = [t.quoteTitle + ' · KitaFold (USD)', fx.date()]
@@ -85,7 +109,15 @@ function installQuotation(fx) {
         html += `<div class="bill-row ${style}"><span>${label}</span><b>${price}${secondary ? `<small>${secondary}</small>` : ''}</b></div>`
       }
       for (const line of lines.filter((l) => l.monthly === g.recurring)) {
-        row(t[line.key] + ' × ' + line.n, line.included ? line.total : line.net, 'line', line.from)
+        const count = line.languagePages
+          ? ' · ' + t.languageScope + ' ' + languagePageLabel(line.languagePages)
+          : ''
+        row(
+          t[line.key] + ' × ' + line.n + count,
+          line.included ? line.total : line.net,
+          'line',
+          line.from,
+        )
       }
       if (g.usd != null) {
         row(t.subtotal, g.subtotal, 'subtotal', g.from)
@@ -133,8 +165,10 @@ function installQuotation(fx) {
     }
   }
   function refresh() {
+    fx.showCoverage(pageCount())
     const current = snapshot()
     try {
+      sessionStorage.setItem(prefix + 'language-pages', manualCoverage || '')
       sessionStorage.setItem(prefix + 'items', JSON.stringify(selection))
       sessionStorage.setItem(prefix + 'note', note.value)
       sessionStorage.setItem(prefix + 'site', siteType)
@@ -190,10 +224,12 @@ function installQuotation(fx) {
     const k = div.dataset.key,
       input = div.querySelector('input')
     const set = (n) => {
-      selection[k] = Math.min(99, Math.max(0, Math.floor(n || 0)))
+      const next = Math.min(99, Math.max(0, Math.floor(n || 0)))
+      if (siteKeys.includes(k)) selection[k] = next
+      else setExtra(k, next)
       if (!selection[k] && siteKeys.includes(k))
         siteType = Object.keys(selection).some((x) => selection[x]) ? 'existing' : ''
-      if (input.value !== '') input.value = selection[k]
+      if (input.value !== '') input.value = next
       refresh()
     }
     div.firstElementChild.onclick = () => set((selection[k] || 0) - 1)
@@ -206,6 +242,7 @@ function installQuotation(fx) {
   })
   $('#reset').onclick = () => {
     selection = {}
+    manualCoverage = null
     siteType = ''
     customer.value = reply.value = note.value = ''
     reply.setCustomValidity('')
@@ -307,7 +344,7 @@ function installQuotation(fx) {
   const fingerprint = (receipt) =>
     JSON.stringify([
       receipt.siteType,
-      receipt.items.map((x) => [x.key, x.n, x.total]),
+      receipt.items.map((x) => [x.key, x.n, x.total, x.languagePages]),
       receipt.code,
       receipt.market?.date,
       receipt.groups,

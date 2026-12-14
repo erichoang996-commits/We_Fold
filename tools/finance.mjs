@@ -1,6 +1,15 @@
 // Only the public USD minor units and rate snapshot cross the build boundary.
 import { readFileSync } from 'node:fs'
-import { services, inactiveServices, cents, scaled, toUsd, rateScale, roundRatio } from '../pricing.mjs'
+import {
+  services,
+  startingPrices,
+  inactiveServices,
+  cents,
+  scaled,
+  toUsd,
+  rateScale,
+  roundRatio,
+} from '../pricing.mjs'
 import { catalogue } from '../src/contact.mjs'
 import { inquiryProvider } from '../src/inquiry.mjs'
 import { validateSnapshot, readCache } from './rates.mjs'
@@ -72,7 +81,7 @@ export function storefront(input = {}, market = null) {
   }
   output.included = [...services]
   output.taxable = [...services]
-  output.from = [...new Set(['web', 'landing', ...output.from])]
+  output.from = [...new Set([...startingPrices, ...output.from])]
   return result
 }
 export function load() {

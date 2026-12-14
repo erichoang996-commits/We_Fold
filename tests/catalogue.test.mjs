@@ -32,7 +32,7 @@ test('isolated configured build exposes only USD offers with no private cost dat
       const html = readFileSync(join(base, page, 'index.html'), 'utf8')
       const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
       const offers = graph.mainEntity.itemListElement
-      assert.equal(offers.length, page === '' ? 2 : page === 'services' ? 10 : 14)
+      assert.equal(offers.length, page === '' ? 2 : Object.keys(catalogue).length)
       if (page === 'quote')
         assert.deepEqual(offers.map((o) => o.price).sort(), Object.values(catalogue).sort())
       for (const offer of offers) assert.equal(offer.priceCurrency, 'USD')
@@ -42,7 +42,7 @@ test('isolated configured build exposes only USD offers with no private cost dat
         html,
         /710\.52|1499\.01|costMyr|costUsd|"margin"|undefined|data-key="(brand|film|app|saas|ai|graphic|care|retainer|creative)"/,
       )
-      if (page === 'services') assert.equal((html.match(/class="round" href=/g) || []).length, 8)
+      if (page === 'services') assert.equal((html.match(/class="round" href=/g) || []).length, 21)
     }
   }
   assert.throws(

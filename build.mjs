@@ -10,6 +10,11 @@ import { billingText } from './src/billing-text.mjs'
 import {
   services,
   coreServices,
+  extras,
+  oneTimeExtras,
+  carePlans,
+  languageLimit,
+  languagePageLabel,
   monthly,
   packages,
   inactiveServices,
@@ -206,25 +211,27 @@ for (const lang of langs)
     const serviceList = `<section class="${page === 'home' ? '' : 'dark'}" id="services"><div class="wrap block"><div class="spread">${page === 'home' ? `<h2>${t.servicesTitle}</h2>` : `<a class="under" href="#types">${t.compare} ${arrow('down')}</a>`}${btn(page === 'home' ? 'services' : 'pricing', page === 'home' ? t.services : t.pricing, 'lime')}</div>${items}</div></section>`
     const quantity = (k) =>
       `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`
+    const coverage = `<label class="language-coverage">${t.languageScope}
+      <select id="language-pages">${Array.from({ length: languageLimit + 1 }, (_, i) => `<option value="${i + 1}">${languagePageLabel(i + 1)}</option>`).join('')}</select></label>`
     const rows = (keys) =>
       keys
         .map((k) => {
           const kind = monthly.includes(k) ? 'monthly' : 'once'
-          const category = packages.includes(k)
-            ? 'compare'
-            : ['pages', 'languages', 'features', 'maintenance'].includes(k)
-              ? 'addons'
-              : ''
+          const category = packages.includes(k) ? 'compare' : extras.includes(k) ? 'addons' : ''
           const desc = t[k + 'D'] || t[category || kind]
-          return `<div class="row" data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small></div>${price(k)}
+          return `<div class="row" data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
     const types = `<section class="wrap block site-types" id="types"><h2>${t.compare}</h2>
-      ${rows(packages)}</section>`
+      ${rows(packages)}<h2 class="more-services">${t.addons}</h2>${rows(extras)}
+      <p class="plan-note">${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
-        ? marketNote + filters(['once', 'monthly', 'compare', 'addons']) + rows(services)
+        ? marketNote +
+          filters(['once', 'monthly', 'compare', 'addons']) +
+          rows(services) +
+          `<p class="plan-note" data-plan-note>${t.careTerms}</p>`
         : ''
     const pricing = `<section class="wrap block">${listing}</section>`
     const siteChoices = [...packages, 'web', 'existing']
@@ -250,7 +257,9 @@ for (const lang of langs)
         <button class="under proceed" data-step="extra-services" disabled>${t.nextStep} · ${t.chooseExtras} ${arrow('down')}</button>
       </div>
       <div id="extra-services">${step(2, t.chooseExtras)}
-        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}">${rows(['pages', 'languages', 'features', 'seo', 'maintenance'])}</fieldset>
+        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${t.once}</h3>${rows(oneTimeExtras)}
+        <h3 class="extras-title">${t.monthly}</h3>${rows(['seo'])}
+        <p class="plan-note">${t.careTerms}</p>${rows(carePlans)}</fieldset>
         <button class="under proceed" data-step="brief" disabled>${t.nextStep} · ${t.briefTitle} ${arrow('down')}</button>
       </div>
       <div id="brief">${step(3, t.briefTitle)}
@@ -324,7 +333,7 @@ for (const lang of langs)
       page === 'pricing' || page === 'quote'
         ? services
         : page === 'services'
-          ? [...coreServices, ...packages]
+          ? services
           : page === 'home'
             ? coreServices
             : []

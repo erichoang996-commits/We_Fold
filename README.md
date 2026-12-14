@@ -32,11 +32,11 @@
 
 客户核对需求并确认分享后，表单通过 FormSubmit 转发到 Sales@kitafold.com。首次启用可打开 [邮箱启用入口](https://kitafold.com/zh-Hans/quote/#activate-inbox) 并点击发送激活邮件，再到邮箱中点击激活链接，建议再用真实浏览器核实是否收到询价。服务返回成功只表示请求被接受。普通 WhatsApp 通过 +601137952214 的预填链接发送，需要客户确认。邮件失败可以重试或改用手动邮件和 WhatsApp。已提交记录保存在当前设备的本地历史中。客户填写的内容和浏览器估价在接单前需要人工复核。
 
-src/contact.mjs 只包含公开收件渠道与已确认的美元含税价。若使用 FormSubmit 的公开替代标识，可在仓库 Actions 变量 KITAFOLD_INQUIRY_URL 中填写完整的 https://formsubmit.co/ajax/ 路径，亦支持 Formspree 公开表单地址。不要放入访问令牌。正常发布、定时构建和重试均不触发邮箱激活。仅带有指定启用标记的首次 push 工作流会请求激活。python tests/inquiry.py 会在隔离构建中模拟邮件提交、失败和重试，并阻止真实外发。
+src/contact.mjs 只包含公开收件渠道与已确认的美元含税价。若使用 FormSubmit 的公开替代标识，可在仓库 Actions 变量 KITAFOLD_INQUIRY_URL 中填写完整的 https://formsubmit.co/ajax/ 路径，亦支持 Formspree 公开表单地址。不要放入访问令牌。正常发布、定时构建和重试均不触发邮箱激活。仅带有指定启用标记的首次 push 工作流会请求激活。python tests/editions.py 验证语言分段、维护互斥、货币切换和报价。python tests/inquiry.py 会在隔离构建中模拟邮件提交、失败和重试，并阻止真实外发。
 
 ## 报价与汇率设置
 
-正式 14 项价格均含 8% 税。每组先按含税总额倒算税前小计，再取税费差额。商业网站单价 US$388.00，增加一页后共 US$516.14。已批准的售价不由测试数据或用户输入生成。未提供成本的项目只采用确认售价，不假设零成本或已通过毛利审核。若录入私有价格与成本，构建会检验利润及售价一致性。
+正式 23 项价格均含 8% 税。每组先按含税总额倒算税前小计，再取税费差额。商业网站单价 US$388.00，复用版式加一页共 US$437.00，全新设计一页共 US$516.14。已批准的售价不由测试数据或用户输入生成。未提供成本的项目只采用确认售价，不假设零成本或已通过毛利审核。若录入私有价格与成本，构建会检验利润及售价一致性。
 
 内部成本与利润资料保存在仓库和预览目录以外。将本地 JSON 路径赋给环境变量 KITAFOLD_CONFIG。发布时可在 GitHub 仓库 Settings → Secrets and variables → Actions 添加名为 KITAFOLD_CONFIG_JSON 的 Secret，内容为同一份 JSON。只在构建步骤读取，勿直接修改 dist、提交私有配置或把内部成本写入前端。空对象 {} 使用公开的正式价目表和业务联系方式。
 
@@ -52,7 +52,7 @@ src/contact.mjs 只包含公开收件渠道与已确认的美元含税价。若�
 | offers.ID.taxIncluded | 已含税项目同时设置 taxable 和 taxIncluded 为 true，保留原含税总价。 |
 | offers.ID.from | true 表示起价。 |
 
-支持的 ID 列在 pricing.mjs。web 为定制网站，八种网站为 landing、personal、portfolio、business、corporate、catalog、shop、industry。pages、languages、features 为附加项。seo 和 maintenance 为月费。
+支持的 ID 列在 pricing.mjs。web 为定制网站，八种网站为 landing、personal、portfolio、business、corporate、catalog、shop、industry。simplePage 为普通加页，pages 保留全新页面设计。新增语言按每种语言的页数单独计算，客户提供译文。第 1 页 US$29，第 2–5 页每页加 US$12.50，第 6–10 页每页加 US$12，更多则询价。商业网站默认 5 页，单页网站默认 1 页，可在价目表和报价器调整。维护方案 maintenance、standardCare、shopCare 三选一，可单独加购 seo。其他一次性服务的标识在 oneTimeExtras。历史报价使用保存时的快照。
 
 本地命令如下。第一条中的路径需替换为私有文件所在位置。财务报告只在本地运行，不要把报告传到公开日志。
 

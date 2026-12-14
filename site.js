@@ -165,6 +165,8 @@ $$('[data-filter]').forEach(
   (filter) =>
     (filter.onclick = () => {
       $$('[data-filter]').forEach((el) => el.setAttribute('aria-pressed', el === filter))
+      const planNote = $('[data-plan-note]')
+      if (planNote) planNote.hidden = ['once', 'compare'].includes(filter.dataset.filter)
       $$('[data-kind]').forEach((el) => {
         el.hidden =
           filter.dataset.filter !== 'all' &&
