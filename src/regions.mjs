@@ -110,7 +110,6 @@ before|翻新前|改版前
 after|翻新後|改版後
 concept|網頁設計示範|網站設計範例
 journal|網站增長指南|網站成長指南
-refs|視覺參考 · Cuberto|視覺參考 · Cuberto
 `
 
 // Vietnamese, Thai and Khmer.
@@ -225,7 +224,6 @@ before|Trước|ก่อนปรับ|មុន
 after|Sau|หลังปรับ|ក្រោយ
 concept|Thiết kế mẫu|ตัวอย่างการออกแบบ|គំរូរចនា
 journal|Cẩm nang phát triển web|คู่มือพัฒนาเว็บไซต์|មគ្គុទ្ទេសក៍អភិវឌ្ឍគេហទំព័រ
-refs|Tham khảo hình ảnh · Cuberto|ภาพอ้างอิง · Cuberto|រូបភាពយោង · Cuberto
 `
 
 // Spanish, French, German and Brazilian Portuguese.
@@ -340,5 +338,4 @@ before|Antes|Avant|Vorher|Antes
 after|Después|Après|Nachher|Depois
 concept|Ejemplo de diseño|Exemple de design|Designbeispiel|Exemplo de design
 journal|Guía de crecimiento|Guide de croissance|Website-Ratgeber|Guia de crescimento
-refs|Referencias visuales · Cuberto|Références visuelles · Cuberto|Visuelle Referenzen · Cuberto|Referências visuais · Cuberto
 `

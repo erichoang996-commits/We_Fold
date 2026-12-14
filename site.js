@@ -161,6 +161,21 @@ if (comparison) {
   updateComparison()
 }
 installMotion()
+const goals = $$('[data-goal]')
+goals.forEach((choice) => {
+  choice.onclick = () => {
+    if (choice.getAttribute('aria-pressed') === 'true') return
+    goals.forEach((button) => button.setAttribute('aria-pressed', button === choice))
+    for (const result of $$('[data-suggestion]')) {
+      result.hidden = result.dataset.suggestion !== choice.dataset.goal
+      if (!result.hidden && !reduced)
+        result.animate([{ opacity: 0.35, transform: 'translateY(10px)' }, {}], {
+          duration: 300,
+          easing: 'ease-out',
+        })
+    }
+  }
+})
 $$('[data-filter]').forEach(
   (filter) =>
     (filter.onclick = () => {
@@ -198,16 +213,15 @@ function openDemo(button) {
   modal.scrollTop = 0
 }
 function openExperiment(key) {
-  const ref = !t[key],
-    name = ref ? t.refs : t[key]
-  const resource = ref
-    ? `<img src="${asset(key + '.webp')}" alt="${name}">`
-    : key === 'kinetic'
+  if (!experiments.includes(key)) return
+  const name = t[key]
+  const resource =
+    key === 'kinetic'
       ? `<video src="${asset('fold.mp4')}" poster="${asset('poster.webp')}" muted playsinline loop controls ${reduced ? '' : 'autoplay'}></video>`
       : ''
-  const service = experiments.includes(key) ? 'web' : ''
+  const service = key === 'book' ? 'scheduling' : 'web'
   detail.innerHTML = `<h2 id="title">${name}</h2><p>${t[key + 'D'] || ''}</p>${resource}<div id="demo"></div>
-    <a class="under follow" href="${quote}${service ? '?add=' + service : ''}">${t.project} ↗</a>`
+    <a class="under follow" href="${quote}?add=${service}">${t.project} ↗</a>`
   if (key === 'poster') editPoster()
   if (key === 'planner') planner()
   if (key === 'book') booking()

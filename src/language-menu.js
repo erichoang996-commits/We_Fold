@@ -107,10 +107,17 @@ function installLanguageMenu() {
   // can arrive after a fast keyboard user has already entered a query.
   summary.addEventListener('click', () => {
     if (picker.open) return
+    const anchor = location.hash
+    const demo =
+      $('.sample-selector') &&
+      (anchor === '#demo-business' ||
+        $$('.sample-selector [data-demo]').some((b) => anchor === '#demo-' + b.dataset.demo))
     for (const a of native) {
-      const anchor = location.hash
       const path = a.getAttribute('href').split('#')[0]
-      a.setAttribute('href', path + (anchor && document.getElementById(anchor.slice(1)) ? anchor : ''))
+      a.setAttribute(
+        'href',
+        path + (demo || (anchor && document.getElementById(anchor.slice(1))) ? anchor : ''),
+      )
     }
     input.value = ''
     filter()

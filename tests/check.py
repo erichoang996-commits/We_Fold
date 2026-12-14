@@ -5,7 +5,7 @@ import json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
 site='http://127.0.0.1:3000/'
 languages=['en','zh-Hans','ms','ja','ko','id','zh-HK','zh-TW','vi','th','km','es','fr','de','pt-BR']
-routes=['','work/','services/','lab/','pricing/','studio/','quote/']
+routes=['','work/','services/','lab/','pricing/','studio/','quote/','process/','faq/','contact/','privacy/']
 urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
 assert len(set(urls))==len(languages)*len(routes)
 titles,descriptions=set(),set()
@@ -22,6 +22,8 @@ with sync_playwright() as p:
             t.evaluate('document.fonts.ready')
             assert t.locator('html').get_attribute('lang')==lang
             assert t.locator('h1').count()==1
+            assert t.locator('main').evaluate('main=>!main.textContent.includes("undefined")'),path
+            assert t.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size===document.querySelectorAll('[id]').length"),path
             if route in ['', 'studio/']:
                 assert 'Eric' in t.inner_text('h1')
                 assert t.locator('#blog details').count()==5
@@ -29,7 +31,6 @@ with sync_playwright() as p:
                 assert t.locator('.comparison input[type=range]').count()==1
                 assert not t.locator('.feature video').count()
                 assert t.locator('.stage').count()==int(route=='studio/')
-                assert t.locator('main').evaluate('main=>!main.textContent.includes("undefined")')
             canonical=t.locator('[rel=canonical]').get_attribute('href')
             assert canonical in urls and canonical=='https://kitafold.com/'+path
             assert json.loads(t.locator('script[type="application/ld+json"]').inner_text())['url']==canonical
@@ -42,7 +43,7 @@ with sync_playwright() as p:
             descriptions.add(t.locator('meta[name=description]').get_attribute('content'))
             for href in t.locator('a[href]').evaluate_all('els=>els.map(el=>el.href.split(/[?#]/)[0])'):
                 if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
-                    assert not route
+                    assert route in ('','contact/','privacy/'), (path,href)
                     continue
                 assert href.startswith(site) and (root/href[len(site):]).exists(),href
             for width in [320,390,768,1024,1440]:
@@ -50,7 +51,7 @@ with sync_playwright() as p:
                 results=t.evaluate("""()=>{
                   const issues=[]
                   if(document.body.scrollWidth>innerWidth+1)issues.push(document.body.scrollWidth)
-                  for(const el of document.querySelectorAll('header,.hero h1 span,.cta,footer .spread,.row,.project,.feature')){
+                  for(const el of document.querySelectorAll('header,.hero h1 span,.cta,footer .spread,.row,.project,.feature,.goal-result,.client-body,.footer-links')){
                     if(el.getBoundingClientRect().right>innerWidth+1)issues.push(el.className)
                   }
                   const nav=document.querySelector('nav')

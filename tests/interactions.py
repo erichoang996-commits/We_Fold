@@ -67,6 +67,7 @@ with sync_playwright() as pw:
         p.click('.reserve button')
         assert '14:00' in p.inner_text('.success')
         p.click('#change')
+        assert p.get_attribute('dialog .follow','href').endswith('?add=scheduling')
         p.select_option('.reserve select','16:00')
         p.click('.reserve button')
         assert '16:00' in p.inner_text('.success')

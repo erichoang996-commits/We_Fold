@@ -4,6 +4,9 @@ import { languageMenu } from './src/languages.mjs'
 import { cover, experiments } from './src/gallery.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
 import { growthGuide } from './src/guides.mjs'
+import { clientPages } from './src/client-pages.mjs'
+import { customerCopy } from './src/customer-copy.mjs'
+import { inquiryProvider } from './src/inquiry.mjs'
 import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
 import { billingText } from './src/billing-text.mjs'
@@ -30,7 +33,9 @@ if (!demo) {
 }
 const dataDir = demo ? 'demo-dist' : 'dist'
 const template = readFileSync('index.html', 'utf8')
-const pages = ['home', 'work', 'services', 'lab', 'pricing', 'studio', 'quote']
+const primary = ['work', 'services', 'lab', 'pricing', 'studio']
+const clientRoutes = ['process', 'faq', 'contact', 'privacy']
+const pages = ['home', ...primary, 'quote', ...clientRoutes]
 const langs = Object.keys(locales)
 const domain = 'https://kitafold.com/'
 const urls = []
@@ -60,11 +65,6 @@ for (const file of [
   'anim0.mp4',
   'anim1.mp4',
   'anim2.mp4',
-  'architecture.webp',
-  'calendar.webp',
-  'drawing.webp',
-  'people.webp',
-  'studio.webp',
   ...[0, 1, 2].map((i) => 'fold-' + i + '.webp'),
 ])
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
@@ -100,15 +100,18 @@ for (const lang of langs)
     const link = (p, locale = lang) => root + path(locale, p) + 'index.html'
     const btn = (p, label = t[p], type = 'ink', dir = 'up') =>
       `<a class="pill ${type}" aria-label="${label}" href="${link(p)}">${label} ${arrow(dir)}</a>`
-    const title = t[page + 'Title'] + ' — KitaFold'
-    const desc = t[page === 'home' ? 'intro' : page + 'Intro']
+    const c = customerCopy[lang]
+    const title = (c[page + 'Title'] || t[page + 'Title']) + ' — KitaFold'
+    const desc = c[page + 'Intro'] || t[page === 'home' ? 'intro' : page + 'Intro']
     urls.push(url)
     mkdirSync(dataDir + '/' + dir, { recursive: true })
     const logo = `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
     const header = `<header class="wrap">${logo}
-    <nav id="nav">${pages
-      .slice(1, -1)
-      .map((p) => `<a href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${t[p]}</a>`)
+    <nav id="nav">${[...primary, 'process', 'faq', 'contact']
+      .map(
+        (p) =>
+          `<a ${primary.includes(p) ? '' : 'class="secondary-nav"'} href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${clientRoutes.includes(p) ? c[p + 'Title'] : t[p]}</a>`,
+      )
       .join('')}</nav>
     <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
     <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
@@ -202,6 +205,16 @@ for (const lang of langs)
       <span class="reference"></span>`
       }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
     }
+    const client = clientPages({
+      t,
+      c,
+      price,
+      link,
+      arrow,
+      root,
+      contact: businessContact,
+      provider: inquiryProvider(config.inquiry) || 'FormSubmit',
+    })
     const items = coreServices
       .map(
         (k, i) =>
@@ -219,7 +232,7 @@ for (const lang of langs)
           const kind = monthly.includes(k) ? 'monthly' : 'once'
           const category = packages.includes(k) ? 'compare' : extras.includes(k) ? 'addons' : ''
           const desc = t[k + 'D'] || t[category || kind]
-          return `<div class="row" data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
+          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
@@ -269,14 +282,15 @@ for (const lang of langs)
         <label class="brief-wide">${t.note}<textarea id="brief-note" rows="4" maxlength="600" placeholder="${t.briefHint}"></textarea></label>
         <input class="blank-field" tabindex="-1" aria-hidden="true" aria-label="Leave empty" autocomplete="off">
         <div class="brief-wide"><button type="submit" class="pill lime" id="review">${t.review} ${arrow()}</button>
-        <small id="brief-error" role="status"></small></div>
+        <small id="brief-error" role="status"></small>
+        <small class="brief-privacy"><a href="${link('privacy')}">${c.privacyTitle} ↗</a></small></div>
       </form></div></section>
       <button class="jump pill lime" hidden></button>
       <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
         <div id="result" aria-live="polite"></div>
         <button class="pill lime" id="final">${t.review} ${arrow()}</button>
         <a id="send" target="_blank" rel="noopener noreferrer" class="pill">${t.send}${arrow()}</a>
-        ${config.whatsapp || config.inquiry || demo ? '' : `<small>${t.chooser}</small>`}
+        <small>${config.whatsapp ? t.manualBrief : config.inquiry || demo ? '' : t.chooser}</small>
         <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
         <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
       </aside><pre id="print-quote"></pre></div>`
@@ -311,32 +325,50 @@ for (const lang of langs)
         </div>
       </div>
     </section>`
-    const refs = `<section class="wrap block"><h3>${t.refs}</h3><div class="refs">${['architecture', 'calendar', 'drawing', 'people', 'studio'].map((k, i) => `<button data-demo="${k}" aria-label="${t.refs} ${i + 1}"><img src="${root}assets/${k}.webp" loading="lazy" alt=""></button>`).join('')}</div></section>`
+    const studioExamples =
+      page === 'studio'
+        ? `<section class="wrap block studio-examples">
+      <h2>${t.workTitle}</h2>
+      <div class="refs">${Object.keys(examples)
+        .map(
+          (key) => `<button class="project" data-demo="${key}" aria-haspopup="dialog">
+        <div>${sampleArt(key)}</div><strong>${t[key]}</strong>${arrow()}</button>`,
+        )
+        .join('')}</div>
+    </section>`
+        : ''
     const intro =
       page === 'studio'
         ? profile
-        : `<div class="wrap intro"><h1>${t[page + 'Title']}</h1><p>${desc}</p></div>`
+        : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + client.links + '</div>' : ''}`
     const content = {
-      home: hero + gallery + serviceList + redesign + guide,
+      home: hero + gallery + serviceList + client.finder + redesign + guide,
       work: gallery,
-      services: serviceList + types,
+      services: client.finder + serviceList + types,
+      process: client.process,
+      faq: client.faq,
+      contact: client.contact,
+      privacy: client.privacy,
       pricing,
       quote,
       lab,
-      studio: redesign + guide + refs,
+      studio: '<div class="wrap">' + client.links + '</div>' + redesign + guide + studioExamples,
     }[page]
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
-    <div class="spread"><h2>${t.contact}</h2>${btn(page === 'quote' ? 'work' : 'quote', page === 'quote' ? t.view : t.project, 'lime')}</div>
+    <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
+    <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
  </div></footer>`
     const offers = (
-      page === 'pricing' || page === 'quote'
+      ['pricing', 'quote', 'services'].includes(page)
         ? services
-        : page === 'services'
-          ? services
-          : page === 'home'
-            ? coreServices
-            : []
+        : page === 'home'
+          ? [...coreServices, 'business', 'shop', 'landing']
+          : page === 'process'
+            ? ['business']
+            : page === 'faq'
+              ? ['business', 'simplePage', 'pages']
+              : []
     )
       .filter((k) => config.prices[k] != null && !demo)
       .map((k) => ({
@@ -356,8 +388,8 @@ for (const lang of langs)
    )
    .join('\n')}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
- <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}assets/${page === 'home' ? 'eric' : 'fold-0'}.webp">
- <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), isPartOf: { '@type': 'WebSite', name: 'KitaFold', url: domain } })}</script>`
+ <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}assets/${['home', 'contact'].includes(page) ? 'eric' : 'fold-0'}.webp">
+ <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), isPartOf: { '@type': 'WebSite', name: 'KitaFold', url: domain } })}</script>`
     const data = {
       lang,
       meta,

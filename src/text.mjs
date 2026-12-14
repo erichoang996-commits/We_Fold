@@ -131,7 +131,6 @@ before|Before|改版前|Sebelum|変更前|개편 전|Sebelum
 after|After|改版后|Selepas|変更後|개편 후|Sesudah
 concept|Design concept|网站设计示例|Konsep reka bentuk|デザイン例|디자인 예시|Contoh desain
 journal|Website growth guide|网站增长指南|Panduan pertumbuhan web|集客ガイド|웹사이트 성장 가이드|Panduan pertumbuhan situs
-refs|Visual references · Cuberto|视觉参考 · Cuberto|Rujukan visual · Cuberto|参考作品 · Cuberto|디자인 참고 · Cuberto|Referensi visual · Cuberto
 `)
 
 function include(names, rows) {

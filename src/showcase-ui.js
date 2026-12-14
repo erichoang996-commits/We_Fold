@@ -2,7 +2,7 @@
 // The quote links are built from the catalogue key, never from customer input.
 const sampleViews = new Map()
 
-function showExample(button, region) {
+function showExample(button, region, service = button.dataset.demo) {
   const key = button.dataset.demo
   const embedded = region.id === 'live-example'
   const choices = $$('.project[data-demo]')
@@ -35,12 +35,16 @@ function showExample(button, region) {
     )
     view.querySelector('.reset-demo').onclick = () => {
       sampleViews.delete(key)
-      showExample(button, region)
+      showExample(button, region, view.dataset.service)
       region.querySelector('.reset-demo').focus({ preventScroll: true })
     }
     sampleViews.set(key, view)
   }
   const view = sampleViews.get(key)
+  // The business and corporate packages share an architectural preview.
+  view.dataset.service = service
+  view.querySelector('h2').textContent = t[service]
+  view.querySelector('.follow').href = quote + '?add=' + service
   if (embedded) {
     choices.forEach((item) => item.setAttribute('aria-pressed', item === button))
     region.replaceChildren(view)
@@ -98,7 +102,13 @@ function installTryout() {
     filter.value = 'all'
     choices.forEach((button) => (button.hidden = false))
     const target = choices.find((button) => location.hash === '#demo-' + button.dataset.demo)
-    select(target || choices[0], false)
+    if (location.hash === '#demo-business') {
+      showExample(
+        choices.find((b) => b.dataset.demo === 'corporate'),
+        stage,
+        'business',
+      )
+    } else select(target || choices[0], false)
   }
   fromLink()
   window.addEventListener('hashchange', fromLink)
