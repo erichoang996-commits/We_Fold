@@ -31,19 +31,20 @@ with sync_playwright() as pw:
         p.click('#pause')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="work/"]')
-        p.click('[data-filter=sites]')
+        p.select_option('.demo-filter select','sites')
         assert p.locator('.project:visible').count()==2
-        p.click('[data-filter=shop]')
+        p.select_option('.demo-filter select','shop')
         assert p.locator('.project:visible').count()==1
-        p.click('[data-filter=seo]')
+        p.select_option('.demo-filter select','seo')
         assert p.locator('.project:visible').count()==1
-        p.click('[data-filter=all]')
+        p.select_option('.demo-filter select','all')
         assert p.locator('.project:visible').count()==4
         p.click('[data-demo=shop]')
         p.click('.variants button:nth-child(2)')
         p.click('.bag-controls button:last-child')
-        assert p.inner_text('dialog .bag-icon b')=='1'
-        p.click('#close')
+        assert p.inner_text('#live-example .bag-icon b')=='1'
+        p.click('.reset-demo')
+        assert p.inner_text('#live-example .bag-icon b')=='0'
         if width<=960:p.click('#menu')
         p.click('nav a[href*="lab/"]')
         p.click('[data-demo=kinetic]')

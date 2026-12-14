@@ -1,5 +1,7 @@
 """Check the interactive site examples in a local build. No requests leave localhost."""
 import os
+from pathlib import Path
+from xml.etree import ElementTree
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -9,13 +11,24 @@ errors = []
 
 def verify_demo(tab, key, touch):
     tab.locator(f'.project[data-demo={key}]').click()
-    modal = tab.locator('dialog[open]')
+    modal = tab.locator('dialog[open]' if key == 'corporate' else '#live-example')
+    assert tab.evaluate('document.body.scrollWidth<=innerWidth+1')
     assert modal.locator('h2').inner_text() == tab.locator(f'.project[data-demo={key}] strong').inner_text().strip()
     assert modal.evaluate('m => m.scrollWidth <= m.clientWidth + 1')
     assert modal.locator('.follow').get_attribute('href').endswith('/quote/index.html?add=' + key)
     assert tab.locator(f'.project[data-demo={key}] .sample').get_attribute('lang') == 'en'
     if key == 'corporate':
         assert modal.locator('.residence').inner_text().split() == ['Forest', 'House']
+        modal.locator('input').fill('Acme & Co')
+        assert modal.locator('.arch-studio').text_content()=='Acme & Co'
+        tab.click('.demo-nav button:last-child')
+        assert modal.locator('.variants').count()==1
+        tab.click('.demo-nav button:first-child')
+        assert modal.locator('input').input_value()=='Acme & Co'
+        tab.click('.views button:last-child')
+        assert modal.locator('.interior').count()==1
+        tab.click('.reset-demo')
+        assert modal.locator('.arch-studio').text_content()=='Arch Studio'
         tab.click('.frames button:last-child')
         assert modal.locator('.interior').count() == 1
         tab.click('.frames button:first-child')
@@ -39,18 +52,37 @@ def verify_demo(tab, key, touch):
         modal.locator('.bag-controls button').first.click()
         assert modal.locator('.bag-icon b').inner_text() == '2'
         assert modal.locator('output').inner_text().endswith('× 0')
+        tab.click('[data-demo=seo]')
+        tab.click('[data-demo=shop]')
+        assert modal.locator('.bag-icon b').inner_text() == '2'
+        assert modal.locator('.mini-cart div button:visible').count()==2
+        modal.locator('.checkout').click()
+        assert modal.locator('.receipt').is_visible()
+        assert modal.locator('.bag-icon b').inner_text()=='0'
+        assert not modal.locator('.mini-cart').is_visible()
     elif key == 'landing':
+        tab.fill('.sample-controls input','<b>A & B</b>')
         tab.click('.distances button:last-child')
         tab.click('.join')
         assert modal.locator('output').inner_text().startswith('✓ 21K')
+        with tab.expect_download() as download:
+            tab.click('.ticket-link')
+        ticket=ElementTree.parse(Path(download.value.path()))
+        assert [s for s in ticket.getroot().itertext() if s.strip()]==['TEMPO RUN CLUB','21K','<b>A & B</b>','DEMO PASS']
+        assert modal.locator('.race-pass').is_visible()
         tab.click('.join')
         assert not modal.locator('output').inner_text()
     else:
+        tab.click('.devices button:last-child')
+        assert modal.locator('.mobile-snippet').count()==1
+        tab.click('.devices button:first-child')
+        assert modal.locator('.mobile-snippet').count()==0
         for field, preview in [('input', '.snippet-title'), ('textarea', '.snippet-copy')]:
             example = '<em>Web & SEO</em> 中文 · ' + field
             modal.locator(field).fill(example)
             assert modal.locator(preview).text_content() == example
             assert not modal.locator(preview + ' em').count()
+    assert modal.evaluate('m=>m.scrollWidth<=m.clientWidth+1')
     modal.locator('.follow').click()
     tab.wait_for_url('**/quote/index.html*')
     assert tab.input_value(f'[data-key={key}] input') == '1'
@@ -77,6 +109,13 @@ with sync_playwright() as pw:
             tab.goto(site+language+('' if key == 'corporate' else 'work/'))
             assert tab.locator('.project').evaluate_all('nodes=>nodes.map(x=>x.dataset.demo)') == examples
             verify_demo(tab, key, touch)
+        tab.goto(site+language+'work/#demo-landing')
+        assert tab.locator('.project[aria-pressed=true]').get_attribute('data-demo')=='landing'
+        tab.select_option('.demo-filter select','shop')
+        assert tab.locator('.project:visible').count()==1
+        assert tab.url.endswith('#demo-shop')
+        tab.reload()
+        assert tab.locator('.project[aria-pressed=true]').get_attribute('data-demo')=='shop'
         print(width, 'all previews, quote selections and retained draft OK', flush=True)
         tab.close()
     assert not errors, errors

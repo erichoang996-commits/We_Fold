@@ -18,9 +18,9 @@ workIntro|瀏覽建築事務所網站、試用購物袋或體驗跑步活動報�
 all|全部|全部
 allWork|瀏覽所有示範|瀏覽全部範例
 sites|網站設計|網站設計
-corporateSample|切換室外和室內相片，看看建築事務所如何在網站展示住宅。|切換外觀與室內照片，看看建築事務所如何在官網展示一棟住宅。
-shopSample|選擇顏色，將耳機加入模擬購物袋。每種顏色可獨立調整數量。|挑個顏色，將耳機放入模擬購物車。每種顏色都能單獨調整數量。
-landingSample|選擇跑步距離，試用活動報名流程。示範不會提交報名資料。|選擇路跑距離，體驗活動報名。這是模擬流程，不會送出報名資料。
+corporateSample|輸入你的品牌名稱，預覽官網效果。點選縮圖或左右掃動，切換住宅內外景。|輸入品牌名稱，看看放在官網上的效果。點選縮圖或左右滑動，切換住宅內外景。
+shopSample|揀幾款顏色放入購物袋，調整數量再試試結帳。全程不會扣款。|挑兩種顏色放進購物車，調整數量再試試結帳。全程不會扣款。
+landingSample|選擇跑步距離，輸入暱稱，即可製作及下載專屬體驗票。|選擇路跑距離，填入暱稱，製作並下載一張專屬體驗票。
 seoSample|修改網頁標題和簡介，預覽搜尋結果。搜尋器實際顯示的內容可能不同。|修改網頁標題和描述，預覽搜尋結果。搜尋引擎實際顯示的內容可能不同。
 bag|加入購物袋|加入購物車
 tones|紅色,藍色,黑色|紅色,藍色,黑色
@@ -133,9 +133,9 @@ workIntro|Xem nhà, dùng thử giỏ hàng hoặc đăng ký chạy bộ trên 
 all|Tất cả|ทั้งหมด|ទាំងអស់
 allWork|Xem tất cả mẫu|ดูตัวอย่างทั้งหมด|មើលគំរូទាំងអស់
 sites|Trang web|เว็บไซต์|គេហទំព័រ
-corporateSample|Chuyển giữa ảnh ngoại thất và nội thất trên trang mẫu của một văn phòng kiến trúc.|สลับภาพภายนอกและภายในบ้านบนเว็บไซต์ตัวอย่างของสตูดิโอสถาปัตยกรรม|ប្ដូររវាងរូបខាងក្រៅ និងខាងក្នុងផ្ទះលើគេហទំព័រគំរូរបស់ស្ទូឌីយោស្ថាបត្យកម្ម។
-shopSample|Chọn màu và thêm tai nghe vào giỏ hàng mẫu. Điều chỉnh số lượng cho từng màu.|เลือกสีแล้วใส่หูฟังลงในตะกร้าทดลอง ปรับจำนวนแยกตามสีได้|ជ្រើសពណ៌ និងបន្ថែមកាសទៅកន្ត្រកសាកល្បង។ អាចកែចំនួនតាមពណ៌។
-landingSample|Chọn cự ly và thử đăng ký. Bản mẫu không gửi đăng ký thật.|เลือกระยะทางและลองสมัครวิ่ง ระบบจะไม่ส่งใบสมัครจริง|ជ្រើសចម្ងាយ ហើយសាកចុះឈ្មោះរត់។ នេះជាការសាកល្បងប៉ុណ្ណោះ។
+corporateSample|Nhập tên thương hiệu của bạn rồi chuyển giữa ảnh ngoại thất và nội thất.|ลองใส่ชื่อแบรนด์ของคุณ แล้วสลับดูภาพภายนอกและภายในบ้าน|បញ្ចូលឈ្មោះម៉ាករបស់អ្នក ហើយប្តូរមើលរូបភាពខាងក្រៅ និងខាងក្នុងផ្ទះ។
+shopSample|Chọn vài màu, chỉnh số lượng và thử thanh toán mà không bị trừ tiền.|เลือกหลายสี ปรับจำนวน แล้วลองชำระเงินโดยไม่เสียค่าใช้จ่าย|ជ្រើសរើសពណ៌ កែចំនួន និងសាកល្បងទូទាត់ដោយមិនបង់ប្រាក់។
+landingSample|Chọn cự ly và nhập biệt danh để tải vé chạy mẫu.|เลือกระยะทางและใส่ชื่อเล่นเพื่อดาวน์โหลดบัตรวิ่งตัวอย่าง|ជ្រើសចម្ងាយ និងបញ្ចូលឈ្មោះហៅក្រៅ ដើម្បីទាញយកសំបុត្ររត់គំរូ។
 seoSample|Sửa tiêu đề và mô tả để xem trước kết quả tìm kiếm. Nội dung thực tế có thể khác.|แก้ไขชื่อและคำอธิบายหน้าเว็บเพื่อดูตัวอย่างผลการค้นหา ข้อความจริงอาจแตกต่างออกไป|កែចំណងជើង និងសេចក្ដីពិពណ៌នា ដើម្បីមើលគំរូលទ្ធផលស្វែងរក។ លទ្ធផលពិតអាចខុសគ្នា។
 bag|Thêm vào giỏ|ใส่ตะกร้า|ដាក់ក្នុងកន្ត្រក
 tones|Đỏ,Xanh dương,Đen|แดง,น้ำเงิน,ดำ|ក្រហម,ខៀវ,ខ្មៅ
@@ -248,9 +248,9 @@ workIntro|Visita una casa, prueba una tienda o inscríbete en una carrera de eje
 all|Todo|Tout|Alle|Todos
 allWork|Ver todas las demos|Toutes les démos|Alle Demos|Ver todas as demos
 sites|Sitios web|Sites web|Websites|Sites
-corporateSample|Alterna entre el exterior y el interior de una casa en esta web de arquitectura de ejemplo.|Passez de la façade à l’intérieur d’une maison sur ce site de démonstration pour un atelier d’architecture.|Wechsle auf der Beispielseite eines Architekturbüros zwischen Außen- und Innenansicht.|Alterne entre o exterior e o interior de uma casa neste exemplo de site de arquitetura.
-shopSample|Elige un color y añade auriculares a la cesta de prueba. Ajusta la cantidad de cada color.|Choisissez une couleur et ajoutez un casque au panier de démonstration. Ajustez la quantité par couleur.|Wähle eine Farbe und lege den Kopfhörer in den Demo-Warenkorb. Die Menge lässt sich pro Farbe ändern.|Escolha a cor e adicione o fone ao carrinho de teste. Ajuste a quantidade por cor.
-landingSample|Elige una distancia y prueba la inscripción. Es una simulación sin registro real.|Choisissez une distance et testez le formulaire. Aucune inscription réelle ne sera envoyée.|Wähle eine Strecke und teste die Anmeldung. Es erfolgt keine echte Registrierung.|Escolha a distância e teste a inscrição. A simulação não envia dados reais.
+corporateSample|Pon tu marca en la web y explora la casa por dentro y por fuera.|Ajoutez votre marque au site et visitez la maison de l’extérieur à l’intérieur.|Gib deinen Markennamen ein und sieh dir das Haus von innen und außen an.|Insira o nome da sua marca e veja a casa por dentro e por fora.
+shopSample|Prueba varios colores, cambia las cantidades y simula la compra sin pagar.|Choisissez plusieurs couleurs, modifiez les quantités et simulez une commande sans payer.|Wähle mehrere Farben und Mengen und teste den Kauf ohne Zahlung.|Escolha cores e quantidades e simule uma compra sem pagar.
+landingSample|Elige una distancia y un apodo para descargar tu pase de prueba.|Choisissez une distance et un pseudo pour télécharger un pass de démonstration.|Wähle eine Strecke und einen Spitznamen und lade den Demo-Startpass herunter.|Escolha a distância e o apelido e baixe um passe de demonstração.
 seoSample|Edita el título y la descripción para previsualizar un resultado de búsqueda. El texto real puede variar.|Modifiez le titre et la description pour prévisualiser un résultat de recherche. Le texte affiché peut varier.|Ändere Titel und Beschreibung für eine Vorschau des Suchergebnisses. Die tatsächliche Anzeige kann abweichen.|Edite o título e a descrição para visualizar um resultado de busca. O texto real pode variar.
 bag|Añadir a la cesta|Ajouter au panier|In den Warenkorb|Adicionar ao carrinho
 tones|Rojo,Azul,Negro|Rouge,Bleu,Noir|Rot,Blau,Schwarz|Vermelho,Azul,Preto

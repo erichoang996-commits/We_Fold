@@ -35,3 +35,47 @@ export function sampleArt(key) {
   } else content = searchArtwork()
   return `<div class="cover sample sample-${key}" lang="en" aria-hidden="true">${content}</div>`
 }
+
+// Compact, task-specific action labels for the homepage and hands-on preview.
+const labels = {
+  en: 'Explore the house|Try the bag|Make a race pass|Edit a search result|Your brand name|Try checkout|Demo order complete|Race nickname|Mobile|Desktop|Open interactive demos|Only a demo. Nothing is sent.|Filter demos',
+  'zh-Hans':
+    '切换内外景|试试购物袋|生成体验票|编辑搜索结果|你的品牌名称|模拟结账|模拟订单已完成|参赛昵称|手机|电脑|进入互动体验区|仅供体验，不会提交任何资料。|筛选示例',
+  ms: 'Terokai rumah|Cuba beg beli-belah|Cipta pas larian|Edit hasil carian|Nama jenama anda|Cuba daftar keluar|Pesanan demo selesai|Nama panggilan pelari|Telefon|Komputer|Buka demo interaktif|Demo sahaja. Tiada data dihantar.|Tapis demo',
+  ja: '内観と外観を切り替える|カートを試す|参加証を作る|検索結果を編集|ブランド名|購入手続きを試す|デモ注文が完了しました|ランナー名|スマホ|パソコン|デモを体験する|デモです。入力内容は送信されません。|デモを絞り込む',
+  ko: '집 둘러보기|장바구니 체험|참가증 만들기|검색 결과 편집|브랜드 이름|모의 결제|모의 주문 완료|참가자 별명|모바일|데스크톱|데모 체험하기|체험용이며 입력 내용은 전송되지 않습니다.|데모 필터',
+  id: 'Jelajahi rumah|Coba keranjang|Buat tiket lari|Edit hasil pencarian|Nama merek Anda|Coba pembayaran|Pesanan simulasi selesai|Nama panggilan pelari|Ponsel|Komputer|Buka demo interaktif|Hanya simulasi. Data tidak dikirim.|Filter demo',
+  'zh-HK':
+    '切換室內外景|試用購物袋|製作體驗票|編輯搜尋結果|你的品牌名稱|模擬結帳|模擬訂單已完成|參賽暱稱|手機|電腦|進入互動體驗區|只供體驗，不會提交任何資料。|篩選示範',
+  'zh-TW':
+    '切換室內外景|試用購物車|製作體驗票|編輯搜尋結果|你的品牌名稱|模擬結帳|模擬訂單已完成|參賽暱稱|手機|電腦|進入互動體驗區|僅供體驗，不會送出任何資料。|篩選範例',
+  vi: 'Khám phá ngôi nhà|Thử giỏ hàng|Tạo vé chạy|Sửa kết quả tìm kiếm|Tên thương hiệu của bạn|Thử thanh toán|Đã hoàn tất đơn hàng mẫu|Biệt danh người chạy|Điện thoại|Máy tính|Trải nghiệm bản mẫu|Chỉ là bản dùng thử. Không gửi dữ liệu.|Lọc bản mẫu',
+  th: 'ชมบ้าน|ลองใช้ตะกร้า|สร้างบัตรวิ่ง|แก้ไขผลการค้นหา|ชื่อแบรนด์ของคุณ|จำลองการชำระเงิน|จำลองคำสั่งซื้อสำเร็จ|ชื่อเล่นนักวิ่ง|มือถือ|คอมพิวเตอร์|ลองใช้งานตัวอย่าง|ตัวอย่างเท่านั้น ไม่มีการส่งข้อมูล|กรองตัวอย่าง',
+  km: 'មើលផ្ទះ|សាកល្បងកន្ត្រក|បង្កើតសំបុត្ររត់|កែលទ្ធផលស្វែងរក|ឈ្មោះម៉ាករបស់អ្នក|សាកល្បងទូទាត់|ការបញ្ជាទិញសាកល្បងបានបញ្ចប់|ឈ្មោះហៅក្រៅអ្នករត់|ទូរសព្ទ|កុំព្យូទ័រ|បើកការសាកល្បង|នេះជាការសាកល្បង។ មិនមានការផ្ញើទិន្នន័យទេ។|ត្រងគំរូ',
+  es: 'Explora la casa|Prueba la cesta|Crea tu pase|Edita el resultado|Nombre de tu marca|Simular compra|Pedido de prueba completado|Apodo del corredor|Móvil|Ordenador|Probar las demos|Solo es una prueba. No se envían datos.|Filtrar demos',
+  fr: 'Visiter la maison|Tester le panier|Créer un pass|Modifier le résultat|Nom de votre marque|Simuler la commande|Commande fictive terminée|Pseudo du coureur|Mobile|Ordinateur|Ouvrir les démos|Démonstration sans envoi de données.|Filtrer les démos',
+  de: 'Haus ansehen|Warenkorb testen|Startpass erstellen|Suchtreffer bearbeiten|Dein Markenname|Testkauf abschließen|Testbestellung abgeschlossen|Spitzname|Handy|Desktop|Demos ausprobieren|Nur eine Demo. Keine Daten werden gesendet.|Demos filtern',
+  'pt-BR':
+    'Explore a casa|Teste a sacola|Crie seu passe|Edite o resultado|Nome da sua marca|Simular compra|Pedido de teste concluído|Apelido do corredor|Celular|Computador|Abrir demos interativas|Apenas uma simulação. Nenhum dado será enviado.|Filtrar demos',
+}
+export function demoLabels(lang) {
+  const keys = [
+    'corporateAction',
+    'shopAction',
+    'landingAction',
+    'seoAction',
+    'demoBrand',
+    'checkout',
+    'checkoutDone',
+    'nickname',
+    'phoneView',
+    'desktopView',
+    'tryDemos',
+    'localDemo',
+    'demoFilter',
+  ]
+  const words = labels[lang].split('|')
+  if (words.length !== keys.length || !words.every(Boolean))
+    throw Error('Missing demo labels for ' + lang)
+  return Object.fromEntries(keys.map((key, i) => [key, words[i]]))
+}

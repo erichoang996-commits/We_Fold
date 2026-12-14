@@ -11,7 +11,7 @@
 - `src/motion.js` 负责桌面鼠标跟随、滚轮缓动、标题进场、作品悬停预览及首页服务区的自动展开。触屏沿用原生滚动，开启系统减少动态效果后可手动展开服务。页面过渡采用 View Transition API，旧版浏览器沿用正常跳转。
 - 首页以 Eric 的个人照片为背景。`assets/eric.webp` 是在用户提供的照片基础上用 AI 扩展的横向版本，人物和场景细节可能与原照略有不同。首页快捷联系方式由 `src/contact.mjs` 提供。首页和个人介绍页共用可拖动的网站改版对比和 `src/guides.mjs` 中的五篇本地化网站增长指南。
 - 个人介绍页使用 `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
-- 首页展示区和 `/work/` 使用 `src/showcase.mjs`、`src/showcase-ui.js` 和 `assets/showcase.webp`。四项互动均为设计示例，图片由 AI 生成。购物袋、活动报名和搜索预览只在弹窗中模拟，获取报价时仅传入已有服务的编号。
+- 首页展示区和 `/work/` 使用 `src/showcase.mjs`、`src/showcase-ui.js` 和 `assets/showcase.webp`。四项互动均为设计示例，图片由 AI 生成。首页弹窗和示例页使用同一套交互。切换示例时，品牌名、购物袋、模拟报名和搜索预览只在当前页内存中保留。参赛体验票可在本地下载。分享 /work/#demo-shop 等链接只会定位到示例，获取报价时仅传入已有服务的编号。
 - `src/gallery.mjs` 和 `site.js` 保留实验室的海报、任务看板、预约和动态雕塑。工作室参考图来自用户提供的 Cuberto 视频，公开使用前请替换或确认授权。
 - `pricing.mjs` 将公开价格按美分计算。`tools/finance.mjs` 在构建时检查私有成本、毛利下限及汇率。
 - `npm test` 执行计算测试。启动预览后，可用安装了 Playwright 和 Chromium 的 Python 环境运行 `python tests/check.py`、`python tests/interactions.py`、`python tests/languages.py`、`python tests/showcase.py`、`python tests/hero.py` 和 `python tests/motion.py`。浏览器脚本使用本环境的 `/usr/bin/chromium`。

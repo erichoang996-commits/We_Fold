@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'no
 import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, experiments } from './src/gallery.mjs'
-import { examples, sampleArt } from './src/showcase.mjs'
+import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
 import { growthGuide } from './src/guides.mjs'
 import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
@@ -86,6 +86,7 @@ for (const lang of langs)
     const dir = path(lang, page),
       root = '../'.repeat(dir.split('/').length - 1) || './'
     const t = { ...copy[lang], ...billingText(lang) }
+    if (page === 'home' || page === 'work') Object.assign(t, demoLabels(lang))
     for (const key of inactiveServices) {
       delete t[key]
       delete t[key + 'D']
@@ -150,21 +151,42 @@ for (const lang of langs)
  </section>`
     const filters = (keys) =>
       `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
-    const gallery = `<section id="projects" class="${page === 'home' ? 'dark' : ''}"><div class="wrap block">
-    ${page === 'home' ? `<h2>${t.workTitle}<sup>(${twoDigits(Object.keys(examples).length)})</sup></h2>` : filters([...new Set(Object.values(examples))])}
-    <div class="works">${Object.entries(examples)
-      .map(
-        ([
-          key,
-          category,
-        ]) => `<button class="project" aria-haspopup="dialog" data-kind="${category}" data-demo="${key}">
-    <div aria-hidden="true">${sampleArt(key)}</div>
-    <strong>${t[key]} ${arrow()}</strong><span>${t.tryIt}</span>
-    ${page === 'work' ? `<small>${t[key + 'Sample']}</small>` : ''}</button>`,
-      )
-      .join('')}</div>
-    ${page === 'home' ? `<div class="all-work">${btn('work', t.allWork, 'outline')}</div>` : ''}
+    const home = page === 'home'
+    const gallery =
+      home || page === 'work'
+        ? `<section id="projects" class="${home ? 'dark' : 'tryout'}"><div class="wrap block">
+    ${home ? `<h2>${t.workTitle}<sup>(${twoDigits(Object.keys(examples).length)})</sup></h2>` : ''}
+    <div class="${home ? 'works' : 'sample-selector'}">
+      ${Object.entries(examples)
+        .map(
+          ([key, category], i) =>
+            `<button class="project" ${home ? 'aria-haspopup="dialog"' : `aria-controls="live-example" aria-pressed="${i === 0}"`} data-kind="${category}" data-demo="${key}">
+          <div aria-hidden="true">${sampleArt(key)}</div>
+          <strong>${t[key]}</strong>${home ? `<span>${t[key + 'Action']} ${arrow()}</span>` : ''}
+        </button>`,
+        )
+        .join('')}
+      ${
+        home
+          ? ''
+          : `<label class="demo-filter" title="${t.demoFilter}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        <select aria-label="${t.demoFilter}">${['all', ...new Set(Object.values(examples))].map((key) => `<option value="${key}">${key === 'seo' ? 'SEO' : t[key]}</option>`).join('')}</select></label>`
+      }
+    </div>
+    ${
+      home
+        ? `<div class="all-work">${btn('work', t.tryDemos, 'outline')}</div>`
+        : `<div id="live-example" role="region" aria-label="${t.workTitle}"><noscript>${Object.keys(
+            examples,
+          )
+            .map(
+              (key) =>
+                `<p>${t[key + 'Sample']} <a class="under" href="${link('quote')}?add=${key}">${t[key]} · ${t.quote} ${arrow()}</a></p>`,
+            )
+            .join('')}</noscript></div>`
+    }
  </div></section>`
+        : ''
     const marketNote = `<div class="market-note"><button data-info>USD · ${t.info} ⓘ</button><small class="market-status"></small></div>`
     const price = (k) => {
       const unit = unitQuote(k, config)

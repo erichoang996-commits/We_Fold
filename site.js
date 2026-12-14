@@ -190,8 +190,7 @@ modal.addEventListener('close', () => {
 })
 function openDemo(button) {
   const key = button.dataset.demo
-  const artwork = button.querySelector('.sample')
-  if (artwork) openExample(key, artwork)
+  if (button.classList.contains('project')) showExample(button, detail)
   else openExperiment(key)
   modal.showModal()
   modal.scrollTop = 0
@@ -212,6 +211,7 @@ function openExperiment(key) {
   if (key === 'book') booking()
 }
 $$('[data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn)))
+if ($('#live-example')) installTryout()
 function editPoster() {
   const colors = ['#ff562c', '#a3ff19', '#93b2ff', '#e7d9bd']
   let color = colors[0]

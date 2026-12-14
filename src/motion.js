@@ -101,7 +101,7 @@ function installPointer(preference) {
       const dy = (toY - rect.top - rect.height / 2) * 0.2
       button.style.translate = dx + 'px ' + dy + 'px'
     }
-    const mode = target.closest('.project,.refs button')
+    const mode = target.closest('.works .project,.refs button')
       ? 'project'
       : target.closest('a,button,summary')
         ? 'link'
@@ -268,7 +268,7 @@ function installMotion() {
     entrances.observe(title)
   }
   for (const node of $$(
-    '.project,.demos>div,#services details,.journal,.feature,.row,.all-work,.intro p,.refs button',
+    '.works .project,.demos>div,#services details,.journal,.feature,.row,.all-work,.intro p,.refs button',
   )) {
     entrances.observe(node)
   }
