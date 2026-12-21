@@ -169,6 +169,9 @@ function installServices(preference) {
       (entries) => {
         for (const { target, isIntersecting, boundingClientRect } of entries) {
           if (manual.has(target) || target.matches(':focus-within')) continue
+          // Do not push another service out from under a pointer or keyboard focus.
+          if (isIntersecting && items.slice(1).some((item) => item.matches(':hover,:focus-within')))
+            continue
           if (isIntersecting) target.open = true
           else if (boundingClientRect.top > innerHeight * 0.74) target.open = false
         }
@@ -193,6 +196,20 @@ function installServices(preference) {
 }
 
 function installMotion() {
+  // CSS image sprites below the fold should not compete with the first screen.
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.classList.add('media-ready')
+        near.unobserve(target)
+      }
+    },
+    { rootMargin: '48px 0px' },
+  )
+  for (const section of $$('.identity .portraits, #projects, #services, #find, #about, #blog, #contact'))
+    near.observe(section)
+
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   function enter() {
     if (preference.matches) return

@@ -6,10 +6,10 @@
   const empty = directory.querySelector('.work-empty')
   const count = directory.querySelector('output b')
   const normalize = (text) => text.normalize('NFKC').toLowerCase().trim()
-  const entries = Array.from(directory.querySelectorAll('.website'), (row) => ({
-    row,
-    keywords: normalize(row.textContent + ' ' + row.querySelector('a').href),
-  }))
+  const entries = Array.from(directory.querySelectorAll('.website'), (row) => {
+    const link = row.querySelector('a[target]')
+    return { row, keywords: normalize(link.textContent + ' ' + link.href) }
+  })
   const groups = document.querySelectorAll('[data-wall-filter]')
   const refreshWall = installArtwork(entries)
   let selected = 'all'
@@ -53,6 +53,7 @@ function installArtwork(entries) {
   const wall = document.querySelector('.work-wall')
   const board = wall.querySelector('#wall-stage')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const opening = board.querySelector('.opening-print')
   const slots = [
     [22, 65, 12, 14],
     [35, 28, 13, 19],
@@ -94,10 +95,14 @@ function installArtwork(entries) {
     touchInput = false,
     mouse,
     blockClick = false
+  const leadIndex = entries.findIndex(
+    ({ row }) => row.querySelector('.website-no').textContent === board.dataset.opening,
+  )
   const tiles = entries.map(({ row }, index) => {
-    const link = row.querySelector('a').cloneNode(false)
+    const lead = index === leadIndex
+    const link = lead ? opening : row.querySelector('a[target]').cloneNode(false)
     const source = row.querySelector('img')
-    const paper = document.createElement('span')
+    const paper = lead ? link.querySelector('.wall-print') : document.createElement('span')
     paper.className =
       'wall-print' + (source.parentElement.classList.contains('logo-cover') ? ' logo-cover' : '')
     const caption = document.createElement('span')
@@ -106,17 +111,21 @@ function installArtwork(entries) {
     for (const part of ['bdi', 'small', '.arrow'])
       caption.append(row.querySelector(part).cloneNode(true))
     paper.append(caption)
-    link.append(paper)
-    link.className = 'wall-piece'
-    link.hidden = true
+    if (!lead) {
+      link.append(paper)
+      link.className = 'wall-piece'
+      link.hidden = true
+      if (index < leadIndex) opening.before(link)
+      else board.append(link)
+    } else link.removeAttribute('aria-label')
     link.draggable = false
-    board.append(link)
     const tile = {
       link,
       source,
       paper,
       row,
       index,
+      lead,
       ratio: source.getAttribute('width') / source.getAttribute('height'),
     }
     link.onfocus = () => {
@@ -178,6 +187,8 @@ function installArtwork(entries) {
     placePreview(tile)
     tile.link.style.zIndex = ++layer
     tile.link.classList.add('is-front')
+    // The thumbnail stays painted while the full-size screenshot decodes.
+    tile.paper.querySelector('img')?.removeAttribute('srcset')
     if (touch) tile.link.classList.add('is-touch')
   }
 
@@ -286,7 +297,7 @@ function installArtwork(entries) {
     board.classList.add('scattering')
     const flights = visible.map((tile, i) => {
       const { link, index, w, h, scale } = tile
-      const hero = index === 3
+      const hero = tile.lead
       link.style.zIndex = hero ? tiles.length + 1 : 1 + i
       const startX = width / 2 - w / 2 + (hero ? 0 : Math.sin(index * 7) * w * 0.22)
       const startY = height / 2 - h / 2 + (hero ? 0 : Math.cos(index * 5) * h * 0.29)
@@ -379,7 +390,18 @@ function installArtwork(entries) {
     }
   }
   wall.querySelector('.wall-replay').onclick = () => scatter(true)
-  wall.hidden = false
+  // Keep full screenshots out of the initial scatter and the lazy-load margin.
+  const fullSize = new IntersectionObserver(
+    (changes) => {
+      for (const { target, isIntersecting } of changes) {
+        if (!isIntersecting) continue
+        target.removeAttribute('srcset')
+        fullSize.unobserve(target)
+      }
+    },
+    { rootMargin: '80px 0px' },
+  )
+  for (const { source } of tiles) fullSize.observe(source)
   new ResizeObserver(() => {
     if (ready) layout()
   }).observe(board)
@@ -392,12 +414,13 @@ function installArtwork(entries) {
     if (!entry.isIntersecting) return
     observer.disconnect()
     for (const tile of tiles) {
+      if (tile.lead) continue
       const image = tile.source.cloneNode()
-      if (tile.index === 3) image.fetchPriority = 'high'
       image.loading = 'eager'
       image.draggable = false
       tile.paper.prepend(image)
     }
+    opening.classList.remove('opening-print')
     initialized = true
     refresh(true)
   })

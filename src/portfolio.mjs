@@ -91,6 +91,9 @@ export const portfolio = [
   number: String(index + 1).padStart(2, '0'),
 }))
 
+// The first print comes from the same list as the wall and the catalogue.
+export const openingPrint = portfolio[3]
+
 // Keep the directory separate from the interactive examples and from client credits.
 const wording = {
   en: 'Website portfolio & demos|Explore website references by industry or try four interactive demos here. External sites open in a new tab.|Search by name or website|No matches|Show all|Retail|Lifestyle|Business|Travel & transport|Dining|Healthcare|Reference site',
@@ -157,16 +160,16 @@ function escapeText(value) {
     .replaceAll('>', '&gt;')
 }
 
-export function portfolioSection({ labels, t, arrow, root }) {
+export function portfolioSection({ labels, t, arrow, root, d, link }) {
   const button = (id, name) =>
     `<button type="button" aria-controls="website-list" data-sector="${id}" aria-pressed="${id === 'all'}">${name}</button>`
   const entries = portfolio
     .map(
-      ({ cover, height, name, url, category, number, demo }, i) => `
+      ({ cover, height, name, url, category, number, demo }) => `
     <li class="website" data-category="${category}" data-kind="${demo ? 'demo' : 'reference'}">
       <a href="${escapeText(url)}" rel="noopener noreferrer" target="_blank">
         <span class="website-cover${cover === '01-rs-antique.webp' ? ' logo-cover' : ''}">
-          <img src="${root}assets/portfolio/${cover}" alt="" width="1200" height="${height}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+          <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="" width="1200" height="${height}" loading="lazy" decoding="async">
         </span>
         <span class="website-info">
           <span class="website-meta"><span class="website-no">${number}</span>
@@ -177,14 +180,19 @@ export function portfolioSection({ labels, t, arrow, root }) {
           ${arrow()}
         </span>
       </a>
+      <a class="use-style" href="${link('quote')}?ref=${cover.replace('.webp', '')}" aria-label="${d.useStyle} · ${escapeText(name)}">${d.useStyle} ${arrow()}</a>
     </li>`,
     )
     .join('')
   const demos = portfolio.filter((entry) => entry.demo).length
   const group = (id, label, n) =>
     `<button type="button" data-wall-filter="${id}" aria-pressed="${id === 'all'}" aria-controls="wall-stage website-list">${label}<sup>${n}</sup></button>`
-  return `<section class="work-wall" aria-label="${t.work}" hidden>
-    <div id="wall-stage" data-visit="${labels.visit}"></div>
+  return `<section class="work-wall" aria-label="${t.work}">
+    <div id="wall-stage" data-visit="${labels.visit}" data-opening="${openingPrint.number}">
+      <a class="wall-piece opening-print" href="${escapeText(openingPrint.url)}" target="_blank" rel="noopener noreferrer" aria-label="${openingPrint.name}">
+        <span class="wall-print"><img alt="" width="1200" height="${openingPrint.height}" fetchpriority="high" src="${root}assets/portfolio/${openingPrint.cover}" srcset="${root}assets/thumbs/${openingPrint.cover} 1x"></span>
+      </a>
+    </div>
     <div class="wall-bar">
       <a href="#portfolio" aria-label="${labels.catalogue}">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
@@ -204,7 +212,8 @@ export function portfolioSection({ labels, t, arrow, root }) {
     <div class="wrap">
       <div class="intro work-head">
         <h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
-        <div><p>${escapeText(labels.description)}</p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a></div>
+        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit}</p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
+        <a class="under" href="${link('studio')}#kitafold">${d.caseTitle} ${arrow()}</a></div>
       </div>
       <div class="work-toolbar">
         <div class="sectors" role="group" aria-label="${t.work}">

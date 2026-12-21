@@ -61,6 +61,11 @@ with sync_playwright() as pw:
         assert p.locator('.fold-controls button:visible').evaluate_all(
             'els=>els.every(e=>e.getBoundingClientRect().x>=0 && e.getBoundingClientRect().right<=innerWidth)')
         if not touch:
+            # Let the first row's scroll animation settle before moving to the next.
+            first=p.locator('.offerings details').first
+            first.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            p.wait_for_function("document.querySelector('.offerings details').open")
+            first.evaluate("el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished))")
             p.locator('.offerings summary').nth(1).hover()
             p.wait_for_function("getComputedStyle(document.querySelector('.service-preview.art-shop')).opacity>0.5")
         if touch:

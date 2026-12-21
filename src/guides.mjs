@@ -422,6 +422,12 @@ const articles = {
   ],
 }
 
+// Reuse the practical first step for each self-check result.
+export function checkAdvice(lang) {
+  const [, mobile, search, , , measurement] = articles[lang]
+  return [mobile[1], search[1], measurement[1], measurement[2]]
+}
+
 const topics = ['web', 'seo', 'business', 'landing', null]
 
 export function growthGuide(lang, t, link, arrow) {

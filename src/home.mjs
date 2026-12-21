@@ -5,31 +5,48 @@ export function ribbon(label, arrow, heading = 'h2') {
   return `<div class="ribbon"><${heading}>${letters(false)}${letters(true)}${pair}</${heading}><div aria-hidden="true">${pair + pair}</div></div>`
 }
 
-export function homeSections({ t, root, link, arrow, btn, contact, packages, examples, portfolioCount }) {
+export function homeSections({
+  t,
+  d,
+  root,
+  link,
+  arrow,
+  btn,
+  contact,
+  packages,
+  examples,
+  portfolioCount,
+}) {
   const number = (n) => String(n).padStart(2, '0')
   const wa = `https://wa.me/${contact.whatsapp}`
   const phone = '+' + contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')
   const diagonal = `<svg viewBox="0 0 100 100" aria-hidden="true" class="diagonal"><path d="M6 79 57 28H14V6H94V86H72V43L21 94Z"/></svg>`
   const hero = `<section class="hero ruled" aria-labelledby="welcome">
-      <div class="hero-scene" aria-hidden="true"><img src="${root}assets/editorial.webp" width="1254" height="1254" alt="" fetchpriority="high"></div>
+      <div class="hero-scene" aria-hidden="true"><img src="${root}assets/hero.webp" width="621" height="621" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
-        <a class="about-link" href="${link('studio')}" aria-label="Eric · ${t.moreAbout}">
+        <a class="about-link" href="${link('studio')}" aria-label="Hi, I’m Eric. · ${t.moreAbout}">
           <h1 id="welcome" lang="en">Hi, I’m Eric.</h1>${arrow()}
         </a>
         <div class="hero-display" lang="en">
           <div>I build <span>websites</span></div>
           <div>${diagonal} <span>that get <b>found.</b></span></div>
         </div>
-        <p>${t.role.replace('，', '，<br>')}</p>
+        <div class="hero-offer">
+          <p>${d.pitch}</p>
+          <div class="hero-actions">
+            ${btn('quote', t.quote, 'lime')}
+            <a class="under" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp ${arrow()}</a>
+          </div>
+        </div>
         <div class="hero-links">
-          <a href="${link('services')}#types"><b>${number(packages.length)}</b>${t.compare}</a>
+          <a href="${link('pricing')}#compare-plans"><b>${number(packages.length)}</b>${d.compare}</a>
           <a href="${link('work')}"><b>${number(portfolioCount)}</b>${t.work}</a>
           <a href="#projects"><b>${number(Object.keys(examples).length)}</b>${t.view}</a>
         </div>
       </div>
-      <button class="watch" aria-haspopup="dialog" aria-label="${t.play} · ${t.workTitle}">
+      <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${t.workTitle}">
         <svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="orbit" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
-          <text><textPath href="#orbit" textLength="301">PLAY SHOWREEL • KITAFOLD • PLAY SHOWREEL • KITAFOLD • </textPath></text></svg>
+          <text id="reel-type"><textPath href="#orbit" textLength="150.5">PLAY SHOWREEL • KITAFOLD • </textPath></text><use href="#reel-type" transform="rotate(180 60 60)"/></svg>
         <span></span>
       </button>
       <div class="hero-foot">
@@ -37,12 +54,12 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
           <a href="mailto:${contact.email}">${contact.email}</a>
           <a href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +${contact.whatsapp}">${phone}</a>
         </div>
-        <a class="scroll" href="#projects" aria-label="${t.view}">${t.scroll} ${arrow('down')}</a>
+        <a class="scroll" href="#projects" aria-label="${t.scroll} · ${t.view}">${t.scroll} ${arrow('down')}</a>
       </div>
     </section>
     <div class="hello">
       <a href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp · Eric">
-        <picture><img src="${root}assets/eric.webp" width="98" height="126" alt=""></picture><span lang="en">Hello!</span>
+        <picture><img src="${root}assets/eric-avatar.webp" loading="lazy" width="98" height="126" alt=""></picture><span lang="en">Hello!</span>
       </a>
       <button aria-label="${t.close}">×</button>
     </div>
@@ -51,14 +68,16 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
   const intro = `<section class="identity"><div class="wrap block">
       <div class="portraits" aria-hidden="true">
         <div class="print proof"></div>
-        <img loading="lazy" src="${root}assets/eric.webp" alt="" width="740" height="740">
+        <img loading="lazy" src="${root}assets/eric-small.webp" alt="" width="760" height="428">
       </div>
       <div class="bio">
         <small class="eyebrow">${t.studio} ${arrow()}</small>
         <h2>${t.studioTitle}</h2>
         <p>${t.studioIntro}</p>
         <div class="disciplines">${['web', 'seo'].map((k) => `<a href="${link('quote')}?add=${k}">${t[k]} ${arrow()}</a>`).join('')}</div>
-        ${btn('studio', t.moreAbout, 'outline')}
+        <div class="bio-links">${btn('studio', t.moreAbout, 'outline')}
+          <a class="under" href="${link('studio')}#kitafold">${d.caseTitle}${arrow()}</a>
+        </div>
       </div>
     </div></section>`
 

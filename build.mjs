@@ -3,9 +3,10 @@ import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, experiments } from './src/gallery.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
-import { portfolio, portfolioLabels, portfolioSection } from './src/portfolio.mjs'
+import { openingPrint, portfolio, portfolioLabels, portfolioSection } from './src/portfolio.mjs'
 import { homeSections, ribbon } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
+import { consultation, comparePlans, siteCase, selfCheck } from './src/consultation.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
@@ -48,7 +49,7 @@ const arrow = (dir = 'up') =>
 const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
-for (const folder of ['flags', 'portfolio'])
+for (const folder of ['flags', 'portfolio', 'thumbs'])
   cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
 for (const file of ['home.css', 'portfolio.css', 'portfolio.js'])
   copyFileSync('src/' + file, dataDir + '/' + file)
@@ -64,6 +65,9 @@ for (const file of [
   'inter-vietnamese.woff2',
   'k.svg',
   'eric.webp',
+  'eric-small.webp',
+  'eric-avatar.webp',
+  'hero.webp',
   'playfair-display.woff2',
   'editorial.webp',
   ...[0, 1, 2].map((i) => 'chrome-' + i + '.webp'),
@@ -79,9 +83,11 @@ for (const file of [
   ...[0, 1, 2].map((i) => 'fold-' + i + '.webp'),
 ])
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
+const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
+save('quote.js', bundle(['src/inquiry.mjs', 'src/quotation.js', 'src/pdf.js']))
 save(
   'site.js',
-  [
+  bundle([
     'pricing.mjs',
     'src/gallery.mjs',
     'src/showcase-ui.js',
@@ -89,18 +95,14 @@ save(
     'src/translate-options.js',
     'src/language-menu.js',
     'src/currency.js',
-    'src/inquiry.mjs',
-    'src/quotation.js',
-    'src/pdf.js',
     'site.js',
-  ]
-    .map((f) => readFileSync(f, 'utf8').replaceAll('export ', ''))
-    .join('\n'),
+  ]),
 )
 for (const lang of langs)
   for (const page of pages) {
     const dir = path(lang, page),
       root = '../'.repeat(dir.split('/').length - 1) || './'
+    const d = consultation(lang)
     const t = { ...copy[lang], ...billingText(lang) }
     if (page === 'home' || page === 'work') Object.assign(t, demoLabels(lang))
     for (const key of inactiveServices) {
@@ -162,6 +164,7 @@ for (const lang of langs)
       home &&
       homeSections({
         t,
+        d,
         root,
         link,
         arrow,
@@ -205,6 +208,7 @@ for (const lang of langs)
       <span class="reference"></span>`
       }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
     }
+    const guideTools = { lang, d, t, link, arrow }
     const client = clientPages({
       t,
       c,
@@ -235,16 +239,18 @@ for (const lang of langs)
           const kind = monthly.includes(k) ? 'monthly' : 'once'
           const category = packages.includes(k) ? 'compare' : extras.includes(k) ? 'addons' : ''
           const desc = t[k + 'D'] || t[category || kind]
-          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}"><div><h3>${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
+          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}"><div><h3 id="service-${k}">${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
-    const types = `<section class="wrap block site-types" id="types"><h2>${t.compare}</h2>
+    const types = `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
+      <a class="under compare-link" href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a>
       ${rows(packages)}<h2 class="more-services">${t.addons}</h2>${rows(extras)}
       <p class="plan-note">${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
-        ? marketNote +
+        ? comparePlans({ ...guideTools, packages, price }) +
+          marketNote +
           filters(['once', 'monthly', 'compare', 'addons']) +
           rows(services) +
           `<p class="plan-note" data-plan-note>${t.careTerms}</p>`
@@ -267,7 +273,9 @@ for (const lang of langs)
       .join('')
     const step = (n, label) => `<h2 class="step-title"><span>0${n}</span>${label}</h2>`
     const quote = `<div class="wrap block calculator"><section class="build-steps">
-      <div id="website-type">${step(1, t.chooseSite)}${marketNote}
+      <div id="website-type">${step(1, t.chooseSite)}
+        <p class="scope-note">${d.scope} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
+        ${marketNote}
         <div class="site-grid" role="radiogroup" aria-label="${t.chooseSite}">${siteChoices}</div>
         ${siteQuantity}
         <button class="under proceed" data-step="extra-services" disabled>${t.nextStep} · ${t.chooseExtras} ${arrow('down')}</button>
@@ -340,10 +348,13 @@ for (const lang of langs)
         .join('')}</div>
     </section>`
         : ''
+    const chosenStyle = `<div id="chosen-style" hidden>
+      <img width="100" height="68" alt=""><div><small>${d.style}</small><bdi></bdi></div>
+      <button aria-label="${t.remove} · ${d.style}" type="button">×</button></div>`
     const intro =
       page === 'studio'
         ? profile
-        : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + client.links + '</div>' : ''}`
+        : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + chosenStyle + client.links + '</div>' : ''}`
     const content = {
       home: home
         ? front.hero +
@@ -352,12 +363,15 @@ for (const lang of langs)
           serviceList +
           ribbon(t.pricingTitle, arrow) +
           client.finder +
+          selfCheck(guideTools) +
           redesign +
           guide +
           ribbon('KitaFold', arrow, 'div')
         : '',
-      work: directory ? portfolioSection({ labels: directory, t, arrow, root }) + gallery() : '',
-      services: client.finder + serviceList + types,
+      work: directory
+        ? portfolioSection({ labels: directory, t, arrow, root, d, link }) + gallery()
+        : '',
+      services: client.finder + selfCheck(guideTools) + serviceList + types,
       process: client.process,
       faq: client.faq,
       contact: client.contact,
@@ -365,7 +379,14 @@ for (const lang of langs)
       pricing,
       quote,
       lab,
-      studio: '<div class="wrap">' + client.links + '</div>' + redesign + guide + studioExamples,
+      studio:
+        '<div class="wrap">' +
+        client.links +
+        '</div>' +
+        siteCase(guideTools) +
+        redesign +
+        guide +
+        studioExamples,
     }[page]
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
@@ -391,7 +412,8 @@ for (const lang of langs)
         priceCurrency: 'USD',
         price: (unitQuote(k, config).usd / 100).toFixed(2),
       }))
-    const meta = `${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
+    const leadImage = home ? 'hero.webp' : directory ? 'thumbs/' + openingPrint.cover : null
+    const meta = `${leadImage ? `<link rel="preload" as="image" fetchpriority="high" href="${root}assets/${leadImage}">` : ''}${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
  <meta name="description" content="${desc}">
  <link rel="canonical" href="${url}">
  ${langs
@@ -403,7 +425,7 @@ for (const lang of langs)
    .join('\n')}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
  <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}assets/${['home', 'contact'].includes(page) ? 'eric' : 'fold-0'}.webp">
- <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), isPartOf: { '@type': 'WebSite', name: 'KitaFold', url: domain } })}</script>`
+ <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), author: { '@type': 'Person', '@id': domain + '#eric', name: 'Eric', url: canonical(lang, 'studio') }, isPartOf: { '@type': 'WebSite', '@id': domain + '#website', name: 'KitaFold', url: domain } })}</script>`
     const data = {
       lang,
       meta,
@@ -420,8 +442,18 @@ for (const lang of langs)
           ? `<link rel="stylesheet" href="${root}home.css"><script defer src="${root}home.js"></script>`
           : page === 'studio'
             ? `<script defer src="${root}sculpture.js"></script>`
-            : '',
-      state: JSON.stringify({ t, root, config, quote: link('quote'), lang }),
+            : page === 'quote'
+              ? `<script defer src="${root}quote.js"></script>`
+              : '',
+      state: JSON.stringify({
+        t,
+        root,
+        config,
+        quote: link('quote'),
+        lang,
+        references:
+          page === 'quote' ? portfolio.map(({ cover, name, url }) => ({ cover, name, url })) : undefined,
+      }),
     }
     save(
       dir + 'index.html',

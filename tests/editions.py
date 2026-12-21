@@ -31,6 +31,20 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
                 route.abort()
             else:route.fulfill(path=file)
         p.route('**/*',local)
+        # The comparison reads the same USD catalogue and live currency controls as the price list.
+        p.goto(site+'zh-Hans/pricing/#compare-plans')
+        pair = p.locator('.plan-pair article:visible')
+        assert pair.count()==2 and 'US$388.00' in pair.first.inner_text()
+        assert 'US$186.36' in pair.last.inner_text()
+        p.locator('.choose-pair select').first.select_option('landing')
+        assert 'US$62.12' in pair.first.inner_text()
+        p.click('.currency summary')
+        p.click('[data-currency="MYR"]')
+        assert 'RM' in pair.first.inner_text() and 'RM' in pair.last.inner_text()
+        assert pair.first.locator('.cost').inner_text() == p.locator('.row [data-price=landing]').inner_text()
+        p.click('.currency summary')
+        p.click('[data-currency="USD"]')
+        assert 'RM' not in pair.first.inner_text()
         # Client-facing paths, with real catalogue prices and isolated currency data.
         p.goto(site+'zh-Hans/services/#find')
         for key,price in [('business','388.00'),('shop','186.36'),('landing','62.12'),('seo','108.00')]:

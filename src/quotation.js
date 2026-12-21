@@ -1,6 +1,10 @@
 function installQuotation(fx) {
   const prefix = config.demo ? 'kf-demo-' : 'kf-'
   const note = $('#brief-note')
+  // Resolve only catalogue entries. Never echo arbitrary query text into the brief.
+  const stylePanel = $('#chosen-style')
+  const findStyle = (key) => references.find((entry) => entry.cover === key + '.webp')
+  let style = null
   const form = $('#brief-form')
   const customer = $('#customer'),
     reply = $('#reply')
@@ -50,6 +54,7 @@ function installQuotation(fx) {
       else setExtra(key, items[key])
     }
     if (!siteType && Object.keys(selection).length) siteType = 'existing'
+    style = findStyle(sessionStorage.getItem(prefix + 'style'))
     note.value = sessionStorage.getItem(prefix + 'note') || ''
     customer.value = sessionStorage.getItem(prefix + 'customer') || ''
     reply.value = sessionStorage.getItem(prefix + 'reply') || ''
@@ -70,6 +75,13 @@ function installQuotation(fx) {
   jump.onclick = () => $('aside').scrollIntoView({ block: 'start' })
   const params = new URLSearchParams(window.kfOffline?.search || location.search)
   const addKey = params.get('add')
+  const requestedStyle = findStyle(params.get('ref'))
+  if (requestedStyle) style = requestedStyle
+  stylePanel.querySelector('button').onclick = () => {
+    style = null
+    refresh()
+    $('#website-type input').focus()
+  }
   if (services.includes(addKey)) {
     if (siteKeys.includes(addKey)) chooseSite(addKey, selection[addKey] || 1)
     else {
@@ -78,9 +90,13 @@ function installQuotation(fx) {
       if (addKey === 'languages')
         manualCoverage = validCoverage(params.get('langPages')) || manualCoverage
     }
-    if (!window.kfOffline && location.protocol !== 'file:')
-      history.replaceState(null, '', location.pathname + location.hash)
   }
+  if (
+    (services.includes(addKey) || requestedStyle) &&
+    !window.kfOffline &&
+    location.protocol !== 'file:'
+  )
+    history.replaceState(null, '', location.pathname + location.hash)
   const message = (text) => 'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(text)
   const amount = (usd, from = false) =>
     usd == null ? t.onRequest : (from ? t.from + ' ' : '') + fx.money(usd)
@@ -142,7 +158,11 @@ function installQuotation(fx) {
         (config.demo ? [...marketInfo, t.demo] : marketInfo).join(' · ') +
         '</p>'
     }
-    if (note.value.trim()) parts.push('', t.note, note.value.trim())
+    const design = style
+      ? stylePanel.querySelector('small').textContent + ' · ' + style.name + '\n' + style.url
+      : ''
+    const brief = [design, note.value.trim()].filter(Boolean).join('\n')
+    if (brief) parts.push('', t.note, brief)
     const text = parts.join('\n')
     return {
       id,
@@ -150,7 +170,7 @@ function installQuotation(fx) {
       siteType,
       customer: customer.value.trim(),
       reply: reply.value.trim(),
-      note: note.value.trim(),
+      note: brief,
       language: lang,
       demo: !!config.demo,
       market: config.market,
@@ -166,8 +186,17 @@ function installQuotation(fx) {
   }
   function refresh() {
     fx.showCoverage(pageCount())
+    stylePanel.hidden = !style
+    if (style) {
+      stylePanel.querySelector('bdi').textContent = style.name
+      const image = stylePanel.querySelector('img')
+      const url = asset('thumbs/' + style.cover)
+      if (image.getAttribute('src') !== url) image.src = url
+    }
     const current = snapshot()
     try {
+      if (style) sessionStorage.setItem(prefix + 'style', style.cover.replace('.webp', ''))
+      else sessionStorage.removeItem(prefix + 'style')
       sessionStorage.setItem(prefix + 'language-pages', manualCoverage || '')
       sessionStorage.setItem(prefix + 'items', JSON.stringify(selection))
       sessionStorage.setItem(prefix + 'note', note.value)
@@ -242,6 +271,7 @@ function installQuotation(fx) {
   })
   $('#reset').onclick = () => {
     selection = {}
+    style = null
     manualCoverage = null
     siteType = ''
     customer.value = reply.value = note.value = ''

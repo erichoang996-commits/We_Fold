@@ -57,6 +57,7 @@
   margin-top: clamp(24px, 3vw, 66px);
 }
 @media (scripting: none) {
+  .page-work .work-wall,
   .work-toolbar {
     display: none;
   }
@@ -378,6 +379,17 @@ body.page-work header.wrap:before {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* Paint the top cover at the centre of the stack while the wall initializes. */
+.wall-piece.opening-print {
+  left: 50%;
+  top: 50%;
+  --full: min(30vw, 44svh);
+  --scale: 1;
+  --cut: 0;
+}
+.opening-print .wall-print {
+  transition: none;
+}
 .wall-piece {
   position: absolute;
   left: 0;
@@ -602,5 +614,31 @@ body.page-work header.wrap:before {
   }
   .pointer[data-mode='wall']:after {
     transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+.work-head p.credits {
+  margin-top: 0.65em;
+  font-size: 0.95em;
+}
+.work-head .under + .under {
+  margin-inline-start: 1.2em;
+}
+.website .use-style {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  margin-top: 0.25em;
+  font-size: clamp(14px, 1.04vw, 20px);
+  color: var(--green);
+}
+.website .use-style:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (scripting: none) {
+  .website .use-style {
+    display: none;
   }
 }

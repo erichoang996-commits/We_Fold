@@ -77,6 +77,12 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         p.click('#review')
         assert not p.locator('dialog').is_visible()
         p.fill('#reply','hello@example.com')
+        # Carry a real catalogue choice into an existing draft without replacing services.
+        p.goto(site+'zh-Hans/work/#portfolio')
+        p.click('.website .use-style[href$="ref=04-kenny-store"]')
+        assert p.inner_text('#chosen-style bdi')=='KENNY STORE'
+        assert p.input_value('#brief-note')=='网站需要中英文，增加一个关于我们页面。'
+        assert 'ref=' not in p.url and not submitted
         p.reload()
         assert p.input_value('#reply')=='hello@example.com'
         assert p.input_value('[data-key=business] input')=='1'
@@ -101,6 +107,8 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         assert wa.netloc=='wa.me' and wa.path=='/601137952214'
         message=parse_qs(wa.query)['text'][0]
         assert message==data['Reference']+'\n'+data['Customer estimate and brief']
+        assert message.count('KENNY STORE')==1
+        assert 'https://fnfmobilitymy-boop.github.io/hangover/?v=airflow-lite-3' in message
         assert '关于我们' in message and '测试客户' in message and 'US$258.07' in message
         p.keyboard.press('Escape')
         p.click('#review')
@@ -110,6 +118,7 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         assert 'US$516.14' not in p.inner_text('#result')
         assert 'US$128.14' in p.inner_text('#result')
         p.click('#reset')
+        assert p.locator('#chosen-style').is_hidden()
         assert p.input_value('#customer')=='' and p.input_value('#reply')==''
         assert not p.locator('input[name=siteType]:checked').count()
         assert p.evaluate('document.body.scrollWidth<=innerWidth')

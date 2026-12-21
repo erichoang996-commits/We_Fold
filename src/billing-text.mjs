@@ -41,7 +41,7 @@ final|Request final quote|索取正式报价|Minta sebut harga akhir|Yêu cầu 
 pdf|Download PDF|下载 PDF|Muat turun PDF|Tải PDF|ดาวน์โหลด PDF|ទាញយក PDF|下載 PDF
 history|Saved quotes|历史报价|Sebutharga disimpan|Báo giá đã lưu|ใบเสนอราคาที่บันทึกไว้|សម្រង់តម្លៃដែលបានរក្សាទុក|歷史報價
 save|Save quote on this device|在此设备保存报价|Simpan pada peranti ini|Lưu báo giá trên thiết bị|บันทึกในอุปกรณ์นี้|រក្សាទុកលើឧបករណ៍នេះ|在此裝置儲存報價
-compare|Website packages|网站套餐对比|Pakej laman web|Gói website|แพ็กเกจเว็บไซต์|កញ្ចប់គេហទំព័រ|網站方案比較
+compare|Website packages|网站套餐|Pakej laman web|Gói website|แพ็กเกจเว็บไซต์|កញ្ចប់គេហទំព័រ|網站方案比較
 addons|Add-ons|附加服务|Tambahan|Tiện ích bổ sung|บริการเสริม|សេវាបន្ថែម|附加服務
 landing|Landing page|营销落地页|Halaman kempen|Trang đích|แลนดิ้งเพจ|ទំព័រផ្សព្វផ្សាយ|行銷頁面
 personal|Personal brand|个人品牌网站|Jenama peribadi|Thương hiệu cá nhân|แบรนด์บุคคล|ម៉ាកផ្ទាល់ខ្លួន|個人品牌網站
@@ -89,6 +89,69 @@ demo|Test prices and rates · not a live quote|测试价格及汇率 · 非正�
 add(
   ['ja', 'ko', 'id', 'es', 'fr', 'de', 'pt-BR'],
   `
+compare|サイトプラン|웹사이트 패키지|Paket situs|Paquetes web|Offres web|Website-Pakete|Pacotes de sites
+personal|個人ブランドサイト|퍼스널 브랜딩 사이트|Situs personal branding|Marca personal|Marque personnelle|Persönliche Marke|Marca pessoal
+portfolio|ポートフォリオサイト|포트폴리오 사이트|Situs portofolio|Sitio de portafolio|Site portfolio|Portfolio-Website|Site de portfólio
+business|ビジネスサイト|비즈니스 사이트|Situs bisnis|Web de servicios|Site de services|Geschäftswebsite|Site de serviços
+catalog|商品カタログ|제품 카탈로그|Katalog produk|Catálogo de productos|Catalogue de produits|Produktkatalog|Catálogo de produtos
+industry|業種別サイト|업종별 사이트|Situs khusus industri|Web sectorial|Site métier|Branchenwebsite|Site por setor
+landingD|キャンペーンの参加登録や問い合わせ、新商品の告知に特化したページ。|가입, 문의 또는 신제품 출시에 집중하는 캠페인 페이지입니다.|Arahkan satu kampanye ke pendaftaran, pertanyaan, atau peluncuran produk.|Centra una campaña en registros, consultas o un lanzamiento.|Dédiez une campagne aux inscriptions, aux demandes ou à un lancement.|Eine Seite für Anmeldungen, Anfragen oder einen Produktstart.|Destaque inscrições, pedidos ou um lançamento em uma campanha.
+personalD|専門性や経歴、仕事の依頼方法を紹介します。|전문 분야, 경력, 협업 방법을 소개합니다.|Perkenalkan keahlian, pengalaman, dan cara bekerja sama.|Presenta tu especialidad, tu trayectoria y cómo trabajar contigo.|Présentez votre expertise, votre parcours et les façons de travailler avec vous.|Stellen Sie Ihre Erfahrung und Möglichkeiten der Zusammenarbeit vor.|Apresente sua experiência, história e formas de trabalhar com você.
+portfolioD|作品とともに制作過程を紹介します。|완성된 작업과 제작 과정을 함께 보여 줍니다.|Tampilkan hasil karya beserta proses pembuatannya.|Muestra los trabajos y el proceso de cada proyecto.|Montrez vos réalisations et les étapes de chaque projet.|Zeigen Sie fertige Arbeiten und wie sie entstanden sind.|Mostre os projetos concluídos e o processo de criação.
+corporateD|対象者ごとに事業案内、ニュース、採用情報を整理します。|방문 목적에 따라 사업 부문, 소식과 채용 정보를 정리합니다.|Tata informasi divisi, berita, dan lowongan sesuai kebutuhan pengunjung.|Organiza divisiones, noticias y empleo según cada público.|Organisez les activités, actualités et offres d’emploi par public.|Geschäftsbereiche, Neuigkeiten und Stellen nach Zielgruppe gliedern.|Organize divisões, notícias e vagas para diferentes públicos.
+catalogD|商品や仕様を比較し、見積もりを依頼できます。|제품과 사양을 비교하고 견적을 요청할 수 있습니다.|Pelanggan dapat membandingkan produk dan meminta penawaran.|Permite comparar productos y solicitar precios.|Permettez de comparer les produits et de demander un tarif.|Produkte vergleichen und Preise anfragen.|Permita comparar produtos e solicitar preços.
+industryD|予約や申込など、業務に合わせて導線を設計します。|예약이나 신청 등 업종에 맞는 절차를 설계합니다.|Sesuaikan alur pemesanan atau pendaftaran dengan bidang Anda.|Organiza procesos específicos como citas o inscripciones.|Adaptez le parcours à votre activité, comme la prise de rendez-vous ou les inscriptions.|Abläufe wie Terminbuchungen oder Anträge passend zur Branche gestalten.|Planeje fluxos específicos, como agendamentos ou inscrições.
+chooseSite|サイトの種類を選択|사이트 유형 선택|Pilih jenis situs|Elige el tipo de web|Choisir un type de site|Websitetyp wählen|Escolha o tipo de site
+customSite|オーダーメイドサイト|맞춤 웹사이트|Situs kustom|Web a medida|Site sur mesure|Individuelle Website|Site personalizado
+existingSite|既存のサイトがある|이미 사이트가 있어요|Saya sudah punya situs|Ya tengo web|J’ai déjà un site|Ich habe eine Website|Já tenho um site
+existingD|必要なオプションや月額サービスのみ選べます。|필요한 추가 옵션과 월간 서비스만 선택하세요.|Pilih layanan tambahan atau bulanan yang diperlukan saja.|Elige solo los extras o servicios mensuales necesarios.|Choisissez uniquement les options ou services mensuels utiles.|Wählen Sie nur die benötigten Extras oder Monatsleistungen.|Escolha apenas os extras ou serviços mensais necessários.
+chooseExtras|サービスを追加|서비스 추가|Tambahkan layanan|Añadir servicios|Ajouter des services|Leistungen ergänzen|Adicionar serviços
+addons|オプション|추가 옵션|Tambahan|Extras|Options|Extras|Adicionais
+briefTitle|ご要望と連絡先|프로젝트 내용과 연락처|Proyek dan kontak|Proyecto y contacto|Projet et coordonnées|Projekt und Kontakt|Projeto e contato
+customerName|お名前|이름|Nama Anda|Tu nombre|Votre nom|Ihr Name|Seu nome
+replyTo|メールまたは WhatsApp 番号|이메일 또는 WhatsApp 번호|Email atau nomor WhatsApp|Correo o WhatsApp|E-mail ou numéro WhatsApp|E-Mail oder WhatsApp-Nummer|E-mail ou WhatsApp
+badReply|正しいメールまたは国番号付きの電話番号を入力してください。|올바른 이메일이나 국가 코드가 포함된 전화번호를 입력해 주세요.|Masukkan email yang valid atau nomor telepon dengan kode negara.|Escribe un correo válido o teléfono con prefijo internacional.|Indiquez un e-mail valide ou un numéro avec indicatif international.|Gültige E-Mail oder Telefonnummer mit Ländervorwahl eingeben.|Insira um e-mail válido ou telefone com código do país.
+briefHint|目的、必要な言語や機能、公開希望日をご記入ください。|목표, 언어, 기능과 출시 희망일을 알려 주세요.|Tuliskan tujuan, bahasa, fitur, dan target peluncuran.|Indica objetivos, idiomas, funciones y fecha prevista.|Indiquez les objectifs, langues, fonctions et la date prévue.|Ziele, Sprachen, Funktionen und gewünschten Starttermin angeben.|Informe objetivos, idiomas, recursos e data prevista.
+review|内容を確認|문의 검토|Tinjau permintaan|Revisar consulta|Vérifier la demande|Anfrage prüfen|Revisar pedido
+submitBrief|KitaFold に送信|KitaFold로 보내기|Kirim ke KitaFold|Enviar a KitaFold|Envoyer à KitaFold|An KitaFold senden|Enviar para KitaFold
+submitting|送信中…|전송 중…|Mengirim…|Enviando…|Envoi…|Wird gesendet…|Enviando…
+sentBrief|送信しました。受付番号を保管してください。|문의가 접수되었습니다. 접수 번호를 보관하세요.|Permintaan terkirim. Simpan nomor referensi.|Consulta enviada. Guarda la referencia.|Demande envoyée. Conservez la référence.|Anfrage gesendet. Bitte die Referenznummer aufbewahren.|Pedido enviado. Guarde o número de referência.
+failedBrief|送信を確認できません。入力内容は残っています。再試行するか WhatsApp をお使いください。|전송을 확인하지 못했습니다. 입력한 내용은 유지됩니다. 다시 시도하거나 WhatsApp을 이용하세요.|Pengiriman belum terkonfirmasi. Data tetap tersedia. Coba lagi atau gunakan WhatsApp.|No se pudo confirmar el envío. Tus datos siguen aquí. Inténtalo de nuevo o usa WhatsApp.|Envoi non confirmé. Vos données sont toujours là. Réessayez ou utilisez WhatsApp.|Versand unbestätigt. Ihre Angaben sind noch da. Bitte erneut versuchen oder WhatsApp nutzen.|Envio sem confirmação. Os dados continuam aqui. Tente de novo ou use o WhatsApp.
+privacyBrief|回答のため連絡先、要望、見積額を {provider} 経由で KitaFold に送信します。|답변을 받기 위해 연락처, 요구사항, 견적을 {provider} 서비스를 통해 KitaFold에 전송합니다.|Kirim kontak, kebutuhan, dan estimasi saya ke KitaFold melalui {provider} untuk mendapat tanggapan.|Enviar mis datos de contacto, requisitos y presupuesto a KitaFold mediante {provider} para recibir una respuesta.|Envoyer mes coordonnées, mes besoins et mon estimation à KitaFold via {provider} pour obtenir une réponse.|Meine Kontaktdaten, Anforderungen und Schätzung für eine Antwort über {provider} an KitaFold senden.|Enviar meu contato, requisitos e orçamento à KitaFold via {provider} para obter uma resposta.
+testBrief|送信内容をプレビュー|전송 내용 미리보기|Pratinjau isi permintaan|Vista previa del envío|Aperçu de l’envoi|Anfragevorschau|Prévia do envio
+localBrief|端末内のプレビューです。未送信です。|기기 내 미리보기입니다. 전송되지 않았습니다.|Hanya pratinjau lokal. Tidak ada pesan terkirim.|Vista previa local. No se envió nada.|Aperçu local. Aucun message envoyé.|Lokale Vorschau. Keine Nachricht gesendet.|Prévia local. Nenhuma mensagem enviada.
+manualBrief|WhatsApp で送信を確定してください。|WhatsApp에서 전송을 확인하세요.|Konfirmasikan pengiriman di WhatsApp.|Confirma el envío en WhatsApp.|Confirmez l’envoi dans WhatsApp.|Versand in WhatsApp bestätigen.|Confirme o envio no WhatsApp.
+pickMore|サービスを1つ以上選択してください。|서비스를 하나 이상 선택하세요.|Pilih setidaknya satu layanan.|Elige al menos un servicio.|Choisissez au moins un service.|Mindestens eine Leistung wählen.|Escolha pelo menos um serviço.
+nextStep|次へ|다음|Lanjutkan|Continuar|Continuer|Weiter|Continuar
+demo|テスト料金・為替レート（正式な見積もりではありません）|테스트 가격 및 환율 · 실제 견적 아님|Harga dan kurs uji · bukan penawaran resmi|Precios y tasas de prueba · sin validez comercial|Prix et taux de test · devis non contractuel|Testpreise und Kurse · kein gültiges Angebot|Preços e taxas de teste · sem validade comercial
+currency|通貨|통화|Mata uang|Moneda|Devise|Währung|Moeda
+auto|自動検出|자동 감지|Deteksi otomatis|Detección automática|Détection automatique|Automatisch erkennen|Detecção automática
+searchFx|国名または通貨を検索|국가 또는 통화 검색|Cari negara atau mata uang|Buscar país o moneda|Rechercher un pays ou une devise|Land oder Währung suchen|Buscar país ou moeda
+only|米ドルのみ|USD만 표시|Hanya USD|Solo USD|USD uniquement|Nur USD|Apenas USD
+notFound|該当する通貨がありません|일치하는 통화 없음|Mata uang tidak ditemukan|Sin coincidencias|Aucune devise trouvée|Keine passende Währung|Nenhuma moeda encontrada
+updated|最終確認|마지막 확인|Terakhir diperiksa|Última comprobación|Dernière vérification|Zuletzt geprüft|Última verificação
+info|為替レート情報|환율 정보|Informasi kurs|Información del tipo de cambio|Informations de change|Wechselkursdetails|Informações de câmbio
+source|出典|출처|Sumber|Fuente|Source|Quelle|Fonte
+trading|取引日|거래일|Tanggal kurs|Fecha de cotización|Date du cours|Handelstag|Data da cotação
+base|基準通貨|기준 통화|Mata uang dasar|Moneda base|Devise de base|Basiswährung|Moeda base
+chosen|選択通貨|선택 통화|Mata uang pilihan|Moneda elegida|Devise sélectionnée|Gewählte Währung|Moeda selecionada
+exchange|為替レート|환율|Kurs|Tipo de cambio|Taux de change|Wechselkurs|Taxa de câmbio
+stale|更新待ちです。確認済みの直近のレートを表示しています。|업데이트 대기 중입니다. 최근 확인한 환율을 표시합니다.|Menunggu pembaruan. Kurs terverifikasi terakhir ditampilkan.|Actualización pendiente. Se muestra el último tipo verificado.|Mise à jour en attente. Derniers taux vérifiés affichés.|Aktualisierung ausstehend. Letzte bestätigte Kurse werden angezeigt.|Atualização pendente. Exibimos as últimas taxas verificadas.
+noRates|為替情報を取得できません。お見積もりをご依頼ください。|환율 정보가 없습니다. 견적을 요청하세요.|Kurs belum tersedia. Silakan minta penawaran.|Cambio no disponible. Solicita presupuesto.|Taux indisponibles. Demandez un devis.|Keine Kurse verfügbar. Bitte Angebot anfragen.|Câmbio indisponível. Solicite um orçamento.
+disclaimer|すべての見積もりは米ドル建てです。現地通貨の金額は、入手可能な最新の市場為替レートによる参考値です。実際のお支払い額は決済会社や適用為替レートにより異なる場合があります。|모든 견적은 미국 달러 기준입니다. 현지 통화 금액은 최근 이용 가능한 시장 환율로 계산한 참고 금액입니다. 최종 결제 금액은 결제 업체와 적용 환율에 따라 달라질 수 있습니다.|Semua harga dalam USD. Jumlah dalam mata uang lokal hanya sebagai referensi berdasarkan kurs pasar terbaru yang tersedia. Nilai pembayaran akhir dapat berbeda sesuai penyedia pembayaran dan kurs yang berlaku.|Todos los precios se cotizan en USD. Los importes locales son orientativos y se calculan con el último tipo de cambio de mercado disponible. El pago final puede variar según el proveedor de pago y el cambio aplicado.|Tous les prix sont en USD. Les montants locaux sont indicatifs et utilisent le dernier taux du marché disponible. Le montant final peut varier selon votre prestataire de paiement et le taux appliqué.|Alle Preise sind in USD angegeben. Beträge in Landeswährung dienen der Orientierung und basieren auf den letzten verfügbaren Marktkursen. Der endgültige Betrag kann je nach Zahlungsanbieter und Wechselkurs abweichen.|Todos os preços são em USD. Os valores locais são indicativos e usam a cotação de mercado mais recente disponível. O pagamento final pode variar conforme o provedor e a taxa de câmbio aplicada.
+tax|税金|세금|Pajak|Impuesto|Taxe|Steuer|Imposto
+includes|税込（{tax}）|세금 {tax} 포함|Termasuk pajak {tax}|Incluye {tax} de impuestos|Taxe de {tax} incluse|Inkl. {tax} Steuer|Inclui imposto de {tax}
+from|最低料金|시작가|Mulai|Desde|À partir de|Ab|A partir de
+net|税抜価格|공급가액|Harga dasar|Precio base|Prix de base|Nettopreis|Preço base
+subtotal|小計|소계|Subtotal|Subtotal|Sous-total|Zwischensumme|Subtotal
+total|合計|합계|Total|Total|Total|Gesamt|Total
+deposit|着手金 50%|계약금 50%|Uang muka 50%|Anticipo del 50%|Acompte de 50%|50% Anzahlung|Entrada de 50%
+balance|残額|잔금|Sisa pembayaran|Saldo pendiente|Solde restant|Restbetrag|Saldo restante
+local|現地通貨の目安|현지 통화 예상액|Estimasi lokal|Estimación local|Estimation locale|Lokaler Richtwert|Estimativa local
+final|正式見積もりを依頼|최종 견적 요청|Minta penawaran akhir|Pedir presupuesto final|Demander un devis définitif|Angebot anfordern|Solicitar orçamento final
+pdf|PDF をダウンロード|PDF 다운로드|Unduh PDF|Descargar PDF|Télécharger le PDF|PDF herunterladen|Baixar PDF
+history|保存済みの見積もり|저장된 견적|Penawaran tersimpan|Presupuestos guardados|Devis enregistrés|Gespeicherte Angebote|Orçamentos salvos
+save|この端末に保存|이 기기에 견적 저장|Simpan di perangkat ini|Guardar en este dispositivo|Enregistrer sur cet appareil|Auf diesem Gerät speichern|Salvar neste dispositivo
 corporate|企業サイト|기업 홈페이지|Situs perusahaan|Web corporativa|Site vitrine|Firmenwebsite|Site institucional
 landing|ランディングページ|랜딩 페이지|Halaman promosi|Página de campaña|Page de campagne|Landingpage|Página de campanha
 `,

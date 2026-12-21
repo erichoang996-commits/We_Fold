@@ -6,7 +6,7 @@ base = getenv('TEST_URL', 'http://127.0.0.1:3000/')
 errors = []
 
 def ready(page):
-    page.wait_for_selector('.wall-print img')
+    page.wait_for_function("document.querySelectorAll('.wall-print img').length === 22")
     page.wait_for_function("document.querySelectorAll('.wall-piece').length === 22")
     page.evaluate("Promise.all([...document.querySelectorAll('.wall-piece')].flatMap(t=>t.getAnimations().map(a=>a.finished)))")
 
@@ -19,10 +19,19 @@ with sync_playwright() as pw:
         tab.on('pageerror', lambda error: errors.append(str(error)))
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang + 'work/')
+        # The initial stack must animate on a fresh visit, not just on replay.
+        tab.wait_for_function("document.querySelectorAll('.wall-piece').length === 22")
+        tab.wait_for_function('''[...document.querySelectorAll('.wall-piece')].every(t=>
+             t.getAnimations().some(a=>a.effect.getKeyframes().length>=3))''')
         ready(tab)
+        assert tab.locator('.wall-print img').evaluate_all('''async covers=>{
+            await Promise.all(covers.map(img=>img.decode()))
+            return covers.every(img=>img.currentSrc.includes('/thumbs/'))
+        }''')
+        assert tab.evaluate("!performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/portfolio/'))")
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
         assert tab.locator('.wall-piece').evaluate_all("""links=>links.every((link,i)=>{
-            const item=document.querySelectorAll('.website a')[i]
+            const item=document.querySelectorAll('.website a[target]')[i]
             return link.href===item.href && link.querySelector('img').src===item.querySelector('img').src &&
                 link.querySelector('small').textContent===item.querySelector('small').textContent
         })""")
@@ -41,6 +50,10 @@ with sync_playwright() as pw:
             assert tab.locator('.pointer').get_attribute('data-mode')=='wall'
         tab.wait_for_timeout(560)
         assert front.inner_text()==tile.inner_text()
+        assert shot.locator('img').evaluate('''async img=>{
+            await img.decode()
+            return img.currentSrc.includes('/portfolio/') && img.naturalWidth===1200
+        }''')
         assert shot.bounding_box()['width'] > start['width']*2
         with tab.expect_popup() as opened:
             if touch:

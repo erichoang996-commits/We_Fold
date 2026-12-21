@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
-const { t, root, config, quote, lang } = JSON.parse($('#state').textContent)
+const { t, root, config, quote, lang, references } = JSON.parse($('#state').textContent)
 const asset = (file) => window.kfOffline?.files[file] || root + 'assets/' + file
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const menu = $('#menu')
@@ -161,6 +161,48 @@ if (comparison) {
   updateComparison()
 }
 installMotion()
+const check = $('#self-check')
+if (check) {
+  const answers = $$('#self-check input')
+  const advice = $$('#self-check [data-advice]')
+  function recommend() {
+    const missing = answers.findIndex((answer) => !answer.checked)
+    check.querySelector('output').textContent =
+      answers.filter((answer) => answer.checked).length + ' / ' + answers.length
+    advice.forEach((panel, i) => {
+      panel.hidden = i !== (missing < 0 ? answers.length : missing)
+    })
+  }
+  check.addEventListener('change', recommend)
+  recommend()
+}
+
+const comparePlans = $('#compare-plans')
+if (comparePlans) {
+  const choices = $$('.choose-pair select')
+  function compare() {
+    const keys = choices.map((select) => select.value)
+    choices.forEach((select, i) => {
+      for (const option of select.options) option.disabled = option.value === keys[1 - i]
+    })
+    const pair = $('.plan-pair')
+    const offers = $$('.plan-pair [data-offer]')
+    for (const offer of offers) offer.hidden = !keys.includes(offer.dataset.offer)
+    // Keep screen reader and keyboard order aligned with the two selectors.
+    for (const key of keys) pair.append(offers.find((offer) => offer.dataset.offer === key))
+  }
+  comparePlans.addEventListener('change', compare)
+  compare()
+}
+
+function openLinkedTool() {
+  for (const tool of [check, comparePlans]) {
+    if (tool && location.hash === '#' + tool.id) tool.open = true
+  }
+}
+openLinkedTool()
+addEventListener('hashchange', openLinkedTool)
+
 const goals = $$('[data-goal]')
 goals.forEach((choice) => {
   choice.onclick = () => {

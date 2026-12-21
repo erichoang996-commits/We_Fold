@@ -20,8 +20,12 @@ with sync_playwright() as pw:
         link.click()
         tab.wait_for_url(base + lang + 'work/index.html')
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
-        assert tab.locator('.website img[loading=lazy]').count() == 20
+        assert tab.locator('.website img[loading=lazy]').count() == 22
         assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 23)]
+        # The art wall uses compact previews. Approaching the catalogue fetches originals.
+        for cover in tab.locator('.website img').all():
+            cover.scroll_into_view_if_needed()
+            tab.wait_for_function("img => !img.hasAttribute('srcset')",arg=cover.element_handle())
         assert tab.locator('.website img').evaluate_all("""images=>Promise.all(images.map(async img=>{
             img.loading='eager'
             await img.decode()
@@ -52,14 +56,14 @@ with sync_playwright() as pw:
         query.fill('')
         if width == 1440:
             for entry in visible.all():
-                url = entry.locator('a').evaluate('a=>a.href')
+                url = entry.locator('a[target]').evaluate('a=>a.href')
                 with tab.expect_popup() as opened:
-                    entry.locator('a').click()
+                    entry.locator('a[target]').click()
                 popup = opened.value
                 popup.wait_for_load_state()
                 assert popup.url == url and popup.evaluate('!window.opener')
                 popup.close()
-        tab.click('.work-head a')
+        tab.click('.work-head a[href="#projects"]')
         tab.wait_for_url('**/work/index.html#projects')
         tab.wait_for_function("document.querySelector('#projects').getBoundingClientRect().top<145")
         for key in ['shop', 'business']:
