@@ -39,7 +39,8 @@
         const ref = new URL(document.referrer)
         if (['https:', 'http:'].includes(ref.protocol)) source = ref.origin + '/'
       } catch {}
-      win.startMeasurement(id, canonical, title, source)
+      const loader = document.getElementById('kf-gtm')?.content.querySelector('script')
+      win.startMeasurement(id, canonical, title, source, loader)
       tag = win.gtag
       if (!viewed) report('page_view')
       viewed = true

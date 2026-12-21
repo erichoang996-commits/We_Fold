@@ -140,6 +140,9 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     const html = read(pathname + 'index.html')
     const lang = html.match(/<html lang="([^"]+)"/)[1]
     const slug = lang === 'en' ? pathname.slice(1) : pathname.slice(lang.length + 2)
+    const head = html.split('</head>')[0]
+    assert.equal(head.split('https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2').length, 2)
+    assert.equal(html.split('data-ga="G-R8XEL5Q5TQ"').length, 2)
     assert.equal((html.match(/<h1\b/g) || []).length, 1, url)
     assert.doesNotMatch(html, /<a [^<>]*?href="[^"]*index\.html|name="robots" content="noindex/)
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])

@@ -5,22 +5,34 @@
 <title>KitaFold</title>
 <script>
   // The parent starts this empty document only after consent. A direct visit does nothing.
-  window.dataLayer = []
+  window.dataLayer = window.dataLayer || []
   function gtag() { window.dataLayer.push(arguments) }
-  function startMeasurement(id, url, title, source) {
+  function startMeasurement(id, url, title, source, loader) {
     gtag('consent', 'default', {
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied',
     })
     gtag('js', new Date())
-    gtag('config', id, {
+    const options = {
       page_location: url, page_title: title, page_referrer: source,
       send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: 15552000, cookie_update: false,
-    })
-    const script = document.createElement('script')
-    script.async = true
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
-    document.head.append(script)
+    }
+    // The parent queues one explicit page_view with the canonical URL.
+    gtag('set', options)
+    gtag('config', id, options)
+    function directAnalytics() {
+      if (window['ga-disable-' + id]) return
+      const script = document.createElement('script')
+      script.async = true
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+      document.head.append(script)
+    }
+    if (!loader) return directAnalytics()
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+    const container = document.importNode(loader, true)
+    // Never inject a second Google script on success or on a slow response.
+    container.addEventListener('error', directAnalytics, { once: true })
+    document.head.append(container)
   }
 </script>

@@ -480,6 +480,8 @@ for (const lang of langs)
    )
    .join('\n')}`
     const data = {
+      // Inert until the visitor opts in. Only the empty measurement document executes the tag.
+      googleTag: demo ? '' : '<template id="kf-gtm"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"></script></template>',
       lang,
       meta,
       root,
