@@ -244,4 +244,30 @@ $$('.project[data-demo],.demos [data-demo]').forEach((btn) => (btn.onclick = () 
 const fx = installCurrency()
 if ($('#feature-switch')) installFeatures()
 else if ($('#live-example')) installTryout()
+// Keep only a non-personal referral ID in this tab. Show it before it can be submitted.
+const referralSlot = $('[data-via]')
+const referralKey = config.demo ? 'kf-demo-via' : 'kf-via'
+const referralQuery = new URLSearchParams(window.kfOffline?.search || location.search)
+let referralCode = referralQuery.get('via')
+try {
+  if (referralCode === null) referralCode = sessionStorage.getItem(referralKey)
+} catch {}
+if (!/^KF-[A-F0-9]{12}$/.test(referralCode || '')) referralCode = ''
+if (referralCode) {
+  try { sessionStorage.setItem(referralKey, referralCode) } catch {}
+  if (referralSlot) {
+    referralSlot.hidden = false
+    referralSlot.querySelector('strong').textContent = referralCode
+    referralSlot.querySelector('button').onclick = () => {
+      referralCode = ''
+      referralSlot.hidden = true
+      try { sessionStorage.removeItem(referralKey) } catch {}
+    }
+  }
+}
+if (referralQuery.has('via') && !window.kfOffline && location.protocol !== 'file:') {
+  referralQuery.delete('via')
+  history.replaceState(null, '', location.pathname + (referralQuery.size ? '?' + referralQuery : '') + location.hash)
+}
+if ($('#connect-form')) installConnection()
 if ($('#result')) installQuotation(fx)

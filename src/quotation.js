@@ -18,6 +18,7 @@ function installQuotation(fx) {
   let submitted = null,
     pending = false,
     attempt = null
+  $('[data-via] button')?.addEventListener('click', () => refresh())
   const coverage = $('#language-pages')
   let manualCoverage = null
   function validCoverage(raw) {
@@ -161,7 +162,7 @@ function installQuotation(fx) {
     const design = style
       ? stylePanel.querySelector('small').textContent + ' · ' + style.name + '\n' + style.url
       : ''
-    const brief = [design, note.value.trim()].filter(Boolean).join('\n')
+    const brief = [design, referralCode, note.value.trim()].filter(Boolean).join('\n')
     if (brief) parts.push('', t.note, brief)
     const text = parts.join('\n')
     return {
@@ -443,7 +444,7 @@ function installQuotation(fx) {
     }
     const hint = document.createElement('small')
     hint.textContent = config.whatsapp ? t.manualBrief : t.chooser
-    if (config.demo) {
+    if (config.demo || window.kfOffline) {
       status.textContent = t.localBrief
       send.textContent = t.testBrief
       send.onclick = () => {

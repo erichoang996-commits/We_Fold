@@ -53,10 +53,7 @@ export function inquiryFields(receipt) {
     'Customer estimate and brief': text,
   }
 }
-export async function deliverInquiry(url, receipt, request = fetch) {
-  const provider = inquiryProvider(url)
-  if (!provider || receipt.demo) throw Error('Delivery unavailable')
-  const data = inquiryFields(receipt)
+async function postForm(url, data, request) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 15000)
   try {
@@ -70,12 +67,25 @@ export async function deliverInquiry(url, receipt, request = fetch) {
       signal: controller.signal,
     })
     if (!response.ok) throw Error('Delivery not confirmed')
-    const body = await response.json()
-    const ok =
-      provider === 'FormSubmit' ? body?.success === true || body?.success === 'true' : body?.ok === true
-    if (!ok || body.error || body.errors?.length || /activat|verif(y|ication)/i.test(body.message || ''))
-      throw Error('Delivery not confirmed')
+    return await response.json()
   } finally {
     clearTimeout(timeout)
   }
+}
+function acceptedSubmission(provider, body) {
+  const ok =
+    provider === 'FormSubmit' ? body?.success === true || body?.success === 'true' : body?.ok === true
+  return (
+    ok && !body.error && !body.errors?.length && !/activat|verif(y|ication)/i.test(body.message || '')
+  )
+}
+export async function deliverInquiry(url, receipt, request = fetch) {
+  if (receipt.demo) throw Error('Delivery unavailable')
+  return deliverContact(url, inquiryFields(receipt), request)
+}
+export async function deliverContact(url, data, request = fetch) {
+  const provider = inquiryProvider(url)
+  if (!provider) throw Error('Delivery unavailable')
+  const body = await postForm(url, data, request)
+  if (!acceptedSubmission(provider, body)) throw Error('Delivery not confirmed')
 }

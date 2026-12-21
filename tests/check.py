@@ -6,7 +6,7 @@ import json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
 site='http://127.0.0.1:3000/'
 languages=['en','zh-Hans','ms','ja','ko','id','zh-HK','zh-TW','vi','th','km','es','fr','de','pt-BR']
-routes=['','work/','services/','lab/','pricing/','studio/','quote/','process/','faq/','contact/','privacy/']
+routes=['','work/','services/','lab/','pricing/','studio/','quote/','process/','faq/','contact/','privacy/','partners/','join/','referral/','consultation/','meeting/','web-design/','ecommerce/','seo/']
 urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
 assert len(set(urls))==len(languages)*len(routes)
 portfolio=json.loads(check_output(['node','--input-type=module','-e',

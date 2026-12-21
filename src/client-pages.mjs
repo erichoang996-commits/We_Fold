@@ -1,10 +1,10 @@
 // Render these blocks at build time. All quotes and currency controls use the main catalogue.
-export function clientPages({ t, c, price, link, arrow, root, contact, provider, home }) {
+export function clientPages({ t, c, price, link, arrow, root, contact, words, provider, home }) {
   const quick = (page, label, extra = '') =>
     `<a class="under" href="${link(page)}${extra}">${label}${arrow()}</a>`
   const select = (k) => quick('quote', t.quote, '?add=' + k)
   const email = `<a class="under" href="mailto:${contact.email}">${contact.email}${arrow()}</a>`
-  const links = `<div class="journey-links">${['process', 'faq', 'contact'].map((p) => quick(p, c[p + 'Title'])).join('')}</div>`
+  const links = `<div class="journey-links">${['process', 'faq', 'contact'].map((p) => quick(p, c[p + 'Title'])).join('')}${quick('consultation', words.consultation.title)}</div>`
   const goals = ['business', 'shop', 'landing', 'seo']
   const finder = `<section class="finder wrap" id="find" aria-labelledby="goal-heading">
       <div><h2 id="goal-heading">${c.goal}</h2>
@@ -69,10 +69,12 @@ export function clientPages({ t, c, price, link, arrow, root, contact, provider,
       <h2>${t.contact}</h2>
       <a class="pill lime" href="https://wa.me/${contact.whatsapp}" rel="noopener noreferrer" target="_blank">WhatsApp ${arrow()}</a>
       <p>+${contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')}</p>${email}
+      <div class="reach-quote">${quick('consultation', words.consultation.title)}${quick('meeting', words.meeting.title)}</div>
       <div class="reach-quote">${quick('quote', t.quote)}${quick('process', c.processTitle)}</div>
     </div></section>`
   const privacy = `<section class="wrap client-body data-notice">
      ${c.privacy.map(([label, body], i) => `<div><h2>${label}</h2><p>${body.replace('{provider}', provider)}</p></div>`).join('')}
+     <div><h2>${words.code}</h2><p>${words.notice}</p></div>
      <div><h2>${c.contactTitle}</h2><div><p>${c.requests}</p>${email}</div></div></section>`
   return { finder, links, process, faq, contact: contactPage, privacy }
 }

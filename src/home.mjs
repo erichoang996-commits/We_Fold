@@ -24,13 +24,13 @@ export function homeSections({
   const hero = `<section class="hero ruled" aria-labelledby="welcome">
       <div class="hero-scene" aria-hidden="true"><img src="${root}assets/hero.webp" width="621" height="621" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
-        <a class="about-link" href="${link('studio')}" aria-label="Hi, I’m Eric. · ${t.moreAbout}">
-          <h1 id="welcome" lang="en">Hi, I’m Eric.</h1>${arrow()}
+        <h1 class="hero-title" lang="en"><a class="about-link" href="${link('studio')}" aria-label="Hi, I’m Eric. · ${t.moreAbout}">
+          <span id="welcome">Hi, I’m Eric.</span>${arrow()}
         </a>
-        <div class="hero-display" lang="en">
-          <div>I build <span>websites</span></div>
-          <div>${diagonal} <span>that get <b>found.</b></span></div>
-        </div>
+        <span class="hero-display">
+          <span>I build <span>websites</span></span>
+          <span>${diagonal} <span>that get <b>found.</b></span></span>
+        </span></h1>
         <div class="hero-offer">
           <p>${d.pitch}</p>
           <div class="hero-actions">

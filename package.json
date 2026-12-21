@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs --public",
     "start": "node build.mjs && node tools/serve.mjs",
     "rates": "node tools/rates.mjs",
     "demo": "node build.mjs --demo && PORT=3001 node tools/serve.mjs demo-dist",

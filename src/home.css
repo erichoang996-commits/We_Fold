@@ -245,7 +245,9 @@
 .about-link .arrow {
   color: var(--green);
 }
+.hero-title {font:inherit; letter-spacing:inherit; text-wrap:wrap;}
 .hero-display {
+  display:block;
   font:
     880 min(6.55vw, 12.5svh, 129px) / 1.12 Inter,
     sans-serif;
@@ -255,15 +257,16 @@
   white-space: nowrap;
   margin-left: -0.034em;
 }
-.hero-display > div {
+.hero-display > span {
+  display:block;
   animation: headline 0.94s var(--ease) backwards;
 }
-.hero-display > div:first-child span {
+.hero-display > span:first-child span {
   color: transparent;
   -webkit-text-stroke: 0.019em var(--green);
   paint-order: stroke fill;
 }
-.hero-display > div + div {
+.hero-display > span + span {
   display: flex;
   align-items: center;
   gap: 0.4em;
@@ -598,11 +601,11 @@
     font-size: min(16.3vw, 9.3svh);
     line-height: 0.99;
   }
-  .hero-display > div:first-child span,
+  .hero-display > span:first-child span,
   .hero-display b {
     display: block;
   }
-  .hero-display > div + div {
+  .hero-display > span + span {
     font-size: 0.92em;
     align-items: start;
     margin: 0.09em 0 0;

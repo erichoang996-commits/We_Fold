@@ -8,6 +8,10 @@ import { homeSections, ribbon, homeOpening } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
 import { consultation, comparePlans, siteCase } from './src/consultation.mjs'
 import { selfCheck } from './src/self-check.mjs'
+import { specialties } from './src/service-copy.mjs'
+import { discover, searchMetadata, serviceLinks, servicePage } from './src/discovery.mjs'
+import { connectCopy, connectRoutes } from './src/connect-copy.mjs'
+import { connectionPanel } from './src/connect.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
@@ -42,11 +46,12 @@ if (!demo) {
   config.inquiry ||= businessContact.inquiry
 }
 const dataDir = demo ? 'demo-dist' : 'dist'
+const hosted = process.argv.includes('--public')
 const template = readFileSync('index.html', 'utf8')
 const openingScript = readFileSync('src/opening.js', 'utf8')
 const primary = ['work', 'services', 'lab', 'pricing', 'studio']
 const clientRoutes = ['process', 'faq', 'contact', 'privacy']
-const pages = ['home', ...primary, 'quote', ...clientRoutes]
+const pages = ['home', ...primary, 'quote', ...clientRoutes, ...connectRoutes, ...Object.keys(specialties)]
 const langs = Object.keys(locales)
 const domain = 'https://kitafold.com/'
 const urls = []
@@ -59,14 +64,14 @@ const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
 for (const folder of ['flags', 'portfolio', 'thumbs'])
   cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
-for (const file of ['home.css', 'portfolio.css', 'portfolio.js', 'features.css'])
+for (const file of ['home.css', 'portfolio.css', 'portfolio.js', 'features.css', 'connect.css'])
   copyFileSync('src/' + file, dataDir + '/' + file)
 save(
   'home.js',
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
 )
 copyFileSync('sculpture.js', dataDir + '/sculpture.js')
-save('style.css', readFileSync('style.css', 'utf8') + '\n' + readFileSync('src/pricing.css', 'utf8'))
+save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
 for (const file of [
   'LICENSE',
   'thai.woff2',
@@ -95,6 +100,7 @@ for (const file of [
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
 const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
 save('features.js', bundle(['src/gallery.mjs', 'src/features.js']))
+save('connect.js', bundle(['src/inquiry.mjs', 'src/connect.js']))
 save('quote.js', bundle(['src/inquiry.mjs', 'src/quotation.js', 'src/pdf.js']))
 save(
   'site.js',
@@ -115,7 +121,7 @@ for (const lang of langs)
       root = '../'.repeat(dir.split('/').length - 1) || './'
     const d = consultation(lang)
     const t = { ...copy[lang], ...billingText(lang) }
-    if (['pricing', 'services', 'quote'].includes(page)) Object.assign(t, catalogueText(lang))
+    if (['pricing', 'services', 'quote'].includes(page) || specialties[page]) Object.assign(t, catalogueText(lang))
     if (['home', 'work', 'studio', 'lab', 'services'].includes(page)) Object.assign(t, demoLabels(lang))
     if (page === 'lab') Object.assign(t, featureCopy(lang))
     for (const key of inactiveServices) {
@@ -123,14 +129,15 @@ for (const lang of langs)
       delete t[key + 'D']
     }
     const url = canonical(lang, page)
-    const link = (p, locale = lang) => root + path(locale, p) + 'index.html'
+    const link = (p, locale = lang) => root + path(locale, p) + (hosted ? '' : 'index.html')
     const btn = (p, label = t[p], type = 'ink', dir = 'up') =>
       `<a class="pill ${type}" aria-label="${label}" href="${link(p)}">${label} ${arrow(dir)}</a>`
     const c = customerCopy[lang]
+    const words = connectCopy(lang)
+    const connect = connectRoutes.includes(page)
     const directory = page === 'work' ? portfolioLabels(lang) : null
-    const title = (directory?.heading || c[page + 'Title'] || t[page + 'Title']) + ' — KitaFold'
-    const desc =
-      directory?.description || c[page + 'Intro'] || t[page === 'home' ? 'intro' : page + 'Intro']
+    const { title, desc, detail, pitch } = discover({ lang, page, t, c, words, directory })
+    d.pitch = pitch
     urls.push(url)
     mkdirSync(dataDir + '/' + dir, { recursive: true })
     const logo = `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
@@ -230,6 +237,7 @@ for (const lang of langs)
       arrow,
       root,
       contact: businessContact,
+      words,
       home,
       provider: inquiryProvider(config.inquiry) || 'FormSubmit',
     })
@@ -325,6 +333,7 @@ for (const lang of langs)
       </div>
       <div id="brief">${step(3, t.briefTitle)}
       <form id="brief-form" method="post">
+        <div class="brief-wide" data-via hidden>${words.code} <strong></strong> <button class="under" type="button">${t.remove}</button></div>
         <label>${t.customerName}<input id="customer" required autocomplete="name" maxlength="80" pattern=".*\\S.*"></label>
         <label>${t.replyTo}<input id="reply" required autocomplete="on" autocapitalize="off" spellcheck="false" maxlength="160"></label>
         <label class="brief-wide">${t.note}<textarea id="brief-note" rows="4" maxlength="600" placeholder="${t.briefHint}"></textarea></label>
@@ -391,12 +400,17 @@ for (const lang of langs)
       page === 'studio'
         ? profile
         : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + chosenStyle + client.links + '</div>' : ''}`
-    const content = {
+    const content = detail ? servicePage(guideTools, page, detail, words, price, marketNote)
+      : connect ? connectionPanel({
+      page, words, t, c, link, arrow, root,
+      provider: (inquiryProvider(config.inquiry) || 'FormSubmit') + ' / WhatsApp',
+    }) : {
       home: home
         ? front.hero +
           front.intro +
           gallery() +
           serviceList +
+          serviceLinks(guideTools) +
           ribbon(t.pricingTitle, arrow) +
           client.finder +
           selfCheck(guideTools) +
@@ -407,12 +421,12 @@ for (const lang of langs)
       work: directory
         ? portfolioSection({ labels: directory, t, arrow, root, d, link }) + gallery()
         : '',
-      services: client.finder + selfCheck(guideTools) + serviceList + types,
+      services: serviceLinks(guideTools) + client.finder + selfCheck(guideTools) + serviceList + types,
       process: client.process,
       faq: client.faq,
       contact: client.contact,
       privacy: client.privacy,
-      pricing,
+      pricing: serviceLinks(guideTools) + pricing,
       quote,
       lab: page === 'lab' ? featurePage({ ...guideTools, root }) : '',
       studio:
@@ -428,9 +442,11 @@ for (const lang of langs)
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
     ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">WhatsApp ${arrow()}</a></div>` : ''}
     <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}</div>
+    <div class="footer-links connect-footer">${['consultation','meeting','partners','join','referral'].map((key) => `<a href="${link(key)}">${words[key].title} ${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
  </div></footer>`
     const offers = (
+      detail ? specialties[page].items :
       ['pricing', 'quote', 'services'].includes(page)
         ? services
         : page === 'home'
@@ -445,12 +461,12 @@ for (const lang of langs)
       .map((k) => ({
         '@type': 'Offer',
         name: t[k],
+        itemOffered: { '@type': 'Service', name: t[k], provider: { '@id': domain + '#eric' } },
         priceCurrency: 'USD',
         price: (unitQuote(k, config).usd / 100).toFixed(2),
       }))
     const leadImage = home ? 'hero.webp' : directory ? 'thumbs/' + openingPrint.cover : null
-    const meta = `${leadImage ? `<link rel="preload" as="image" fetchpriority="high" href="${root}assets/${leadImage}">` : ''}${demo ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${title.replaceAll('&', '&amp;')}</title>
- <meta name="description" content="${desc}">
+    const meta = `${leadImage ? `<link rel="preload" as="image" fetchpriority="high" href="${root}assets/${leadImage}">` : ''}${searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo})}
  <link rel="canonical" href="${url}">
  ${langs
    .concat('x-default')
@@ -458,10 +474,7 @@ for (const lang of langs)
      (l) =>
        `<link rel="alternate" hreflang="${l}" href="${canonical(l === 'x-default' ? 'en' : l, page)}">`,
    )
-   .join('\n')}
- <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
- <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}assets/${['home', 'contact'].includes(page) ? 'eric' : 'fold-0'}.webp">
- <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': page === 'work' ? 'CollectionPage' : page === 'studio' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage', name: title, inLanguage: lang, url, description: desc, ...(offers.length ? { mainEntity: { '@type': 'OfferCatalog', name: t.pricingTitle, itemListElement: offers } } : {}), author: { '@type': 'Person', '@id': domain + '#eric', name: 'Eric', url: canonical(lang, 'studio') }, isPartOf: { '@type': 'WebSite', '@id': domain + '#website', name: 'KitaFold', url: domain } })}</script>`
+   .join('\n')}`
     const data = {
       lang,
       meta,
@@ -472,8 +485,10 @@ for (const lang of langs)
       content,
       footer,
       close: t.close,
-      intro: home || directory ? '' : intro,
-      sculpture: directory
+      intro: home || directory || connect || detail ? '' : intro,
+      sculpture: connect
+        ? `<link rel="stylesheet" href="${root}connect.css"><script defer src="${root}connect.js"></script>`
+        : directory
         ? `<link rel="stylesheet" href="${root}portfolio.css"><script defer src="${root}portfolio.js"></script>`
         : page === 'home'
           ? `<link rel="stylesheet" href="${root}home.css"><script defer src="${root}home.js"></script>`
@@ -490,6 +505,7 @@ for (const lang of langs)
         config,
         quote: link('quote'),
         lang,
+        connect: connect ? { words, goal: c.goal, consultURL: canonical(lang, 'consultation') } : undefined,
         references:
           page === 'quote' ? portfolio.map(({ cover, name, url }) => ({ cover, name, url })) : undefined,
       }),

@@ -25,12 +25,12 @@ function checkRoutes(dir) {
     )
     pages.set(path, html)
   }
-  assert.equal(pages.size, Object.keys(locales).length * 11)
+  assert.equal(pages.size, Object.keys(locales).length * 19)
   for (const [path, html] of pages) {
     for (const [, href] of html.matchAll(/<a [^<>]*?href="(.*?)"/g)) {
       if (/^(https:|mailto:)/.test(href)) continue
       const target = new URL(href, 'https://kitafold.com' + path)
-      const linked = pages.get(target.pathname)
+      const linked = pages.get(target.pathname.endsWith('/') ? target.pathname + 'index.html' : target.pathname)
       assert.ok(linked, `${path} to ${href}`)
       const hash = target.hash.slice(1)
       if (hash.startsWith('demo-')) {
@@ -113,4 +113,61 @@ test('motion and system quotes separate the initial deposit and one care subscri
   assert.deepEqual([recurring.usd, recurring.deposit], [7119, null])
   for (const plan of motionCarePlans)
     assert.throws(() => calculate({ maintenance: 1, [plan]: 1 }, config), /one maintenance plan/)
+})
+
+test('public pages have clean links, distinct metadata and reciprocal language alternates', (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'kita-search-'))
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  for (const f of ['build.mjs', 'index.html', 'style.css', 'pricing.mjs', 'site.js', 'sculpture.js'])
+    copyFileSync(f, join(cwd, f))
+  for (const folder of ['tools', 'src', 'assets']) symlinkSync(resolve(folder), join(cwd, folder), 'dir')
+  const cache = join(cwd, 'market.json')
+  writeFileSync(cache, JSON.stringify(sampleMarket))
+  const env = {
+    KITAFOLD_RATE_CACHE: cache,
+    KITAFOLD_GOOGLE_VERIFICATION: 'sample-verification',
+    KITAFOLD_BING_VERIFICATION: 'sample-bing-123',
+  }
+  execFileSync(process.execPath, ['build.mjs', '--public'], { cwd, env })
+  const base = join(cwd, 'dist')
+  checkRoutes(base)
+  const read = (name) => readFileSync(join(base, name), 'utf8')
+  assert.match(read('robots.txt'), /Allow: \/\nSitemap: https:\/\/kitafold.com\/sitemap.xml/)
+  const urls = new Set([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]))
+  const names = new Set(), summaries = new Set()
+  for (const url of urls) {
+    const { pathname } = new URL(url)
+    const html = read(pathname + 'index.html')
+    const lang = html.match(/<html lang="([^"]+)"/)[1]
+    const slug = lang === 'en' ? pathname.slice(1) : pathname.slice(lang.length + 2)
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, url)
+    assert.doesNotMatch(html, /<a [^<>]*?href="[^"]*index\.html|name="robots" content="noindex/)
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
+    assert.equal(graph.url, url)
+    assert.equal(graph.inLanguage, lang)
+    assert.equal(graph.author.name, 'Eric')
+    assert.equal(graph.isPartOf.name, 'KitaFold')
+    names.add(graph.name)
+    summaries.add(graph.description)
+    assert.ok(graph.name && graph.description)
+    const links = new Map([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+      .map(([, code, href]) => [code, href]))
+    assert.equal(links.size, Object.keys(locales).length + 1)
+    for (const code of [...Object.keys(locales), 'x-default']) {
+      const target = 'https://kitafold.com/' + (['en','x-default'].includes(code) ? '' : code + '/') + slug
+      assert.ok(urls.has(target), target)
+      assert.equal(links.get(code), target)
+    }
+    if (['seo/', 'web-design/', 'ecommerce/'].includes(slug)) {
+      assert.equal(graph.about['@type'], 'Service')
+      assert.equal(graph.breadcrumb.itemListElement.at(-1).item, url)
+      assert.ok(graph.mainEntity.itemListElement.length >= 4)
+      assert.ok(graph.mainEntity.itemListElement.every(o => o.priceCurrency === 'USD' && Number(o.price) > 0))
+    }
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'))
+    assert.equal(html.includes('sample-verification'), pathname === '/')
+    assert.equal(html.includes('sample-bing-123'), pathname === '/')
+  }
+  assert.equal(names.size, urls.size)
+  assert.equal(summaries.size, urls.size)
 })
