@@ -18,28 +18,28 @@ function add(lang, block) {
 }
 
 add('en', `
-Eric · Freelance Web Design & SEO in Malaysia|Business website design|E-commerce website development|Local & multilingual SEO
+Freelance Web Design & SEO in Malaysia|Business website design|E-commerce website development|Local & multilingual SEO
 I’m a freelance web designer in Malaysia. I build websites and online stores, and help businesses worldwide get found through SEO.
 Give visitors a clear route from your services to an enquiry. I design and build mobile-friendly websites with you, from the first draft to launch.|For a service business, start with your offer, who you help and how to get a price. Bring a service list, two photos you own and a typical customer question. I’ll map the pages and test the enquiry form with you.
 Let shoppers compare products, choose options and check out on their phones. I help you decide which parts of the store you need to manage yourself.|If every order needs a custom price, a catalogue with an enquiry form may be enough. For online sales, bring a sample product, delivery areas and payment requirements. We’ll agree on checkout, stock and order handling before development.
 Find out how customers search for your business. I check which pages search engines can read and improve the wording for each market and language.|Start with one service and one market. Match the page to the customer’s question, then compare search impressions, clicks and genuine enquiries. Rankings can change. I don’t guarantee a particular position.
 `)
 add('zh-Hans', `
-马来西亚自由网站设计师 Eric 与 SEO 服务|企业网站设计与开发|电商网站设计与开发|本地与多语言 SEO 优化
+马来西亚网站设计与 SEO 服务|企业网站设计与开发|电商网站设计与开发|本地与多语言 SEO 优化
 我是马来西亚的独立网站设计师，为全球客户制作企业官网、线上商店，并通过 SEO 帮助顾客找到你的业务。
 顾客打开网站后，能看懂你的服务、判断是否适合自己，再轻松询价。我直接负责页面规划、手机端设计、开发和上线。|准备一份服务清单、两张可公开的照片，以及顾客最常问的问题。例如装修公司可以先展示施工范围和报价依据，再让顾客通过 WhatsApp 发送尺寸。上线前我们会一起测试询价流程。
 让顾客在手机上比较商品、选择规格和结账。我会根据你的收款与发货方式，帮你选合适的商品目录、网店或电商管理系统。|如果每笔订单都要单独报价，可以先用产品目录配询价表单。想直接收款，请准备一件商品的规格、配送地区和付款需求。开发前一起确定库存、支付接入和订单处理范围。
 顾客用什么词找你的服务？我会检查网页能否被搜索引擎读取，并按目标地区和语言调整页面标题、内容和站内链接。|先选一项服务和一个市场。例如顾客搜“吉隆坡装修价格”，就用真实的计价依据回答问题。后续对照搜索曝光、点击和有效询价，找出值得继续优化的页面。搜索排名会变化，无法保证特定名次。
 `)
 add('zh-HK', `
-馬來西亞自由身網頁設計師 Eric 及 SEO 服務|企業網頁設計及開發|網店設計及開發|本地及多語言 SEO 服務
+馬來西亞網頁設計及 SEO 服務|企業網頁設計及開發|網店設計及開發|本地及多語言 SEO 服務
 我在馬來西亞為世界各地的商戶設計網站、開發網店，並透過 SEO 讓更多顧客找到你的服務。
 讓顧客在手機了解你的服務，再直接查詢報價。我會跟你商討內容，負責設計、開發及上線。|準備服務清單、兩張可公開的相片及顧客常問的問題。我會先規劃頁面，再跟你一起測試查詢流程。
 讓顧客在手機比較貨品、選擇款式及結帳。我會按你的收款及送貨方式規劃網店。|如果每張訂單要獨立報價，可先用產品目錄配合查詢表格。計劃在網上收款，請準備貨品規格、送貨範圍及付款要求，開發前確認庫存及訂單流程。
 了解顧客用甚麼字眼搜尋你的服務。我會檢查網頁能否被收錄，再按地區及語言改善標題和內容。|先從一項服務及一個市場入手，回答顧客的實際問題，再比較搜尋曝光、點擊及有效查詢。排名會變動，無法保證指定名次。
 `)
 add('zh-TW', `
-馬來西亞接案網頁設計師 Eric 與 SEO 服務|企業官網設計與開發|購物網站設計與開發|在地與多語系 SEO 優化
+馬來西亞網站設計與 SEO 服務|企業官網設計與開發|購物網站設計與開發|在地與多語系 SEO 優化
 我是住在馬來西亞的自由接案設計師，為全球客戶製作官網與購物網站，並透過 SEO 協助顧客找到你的服務。
 讓訪客從手機看懂你的服務並主動詢價。我會直接與你討論內容，負責網站規劃、設計、開發與上線。|準備服務清單、兩張可公開的照片及顧客常問的問題。我會先規劃網頁，再與你一起測試詢價流程。
 讓顧客在手機比較商品、挑選規格並結帳。我會依照你的金流與物流需求規劃購物網站。|客製商品若需個別報價，可以先用型錄搭配詢價表單。想直接收款，請準備商品規格、配送地區及付款方式，開發前確認庫存與訂單管理需求。

@@ -45,7 +45,12 @@ with sync_playwright() as p:
             assert set(alts)==set(languages+['x-default'])
             for code,url in alts.items():
                 assert url in urls and url=='https://kitafold.com/'+('' if code in ['x-default','en'] else code+'/')+route
-            titles.add(t.title())
+            title=t.title()
+            if route=='':
+                assert title.startswith('Kita Fold · Eric — ') and title.count('Eric')==1, title
+                assert title==t.locator('meta[property="og:title"]').get_attribute('content')
+                assert title==t.locator('meta[name="twitter:title"]').get_attribute('content')
+            titles.add(title)
             descriptions.add(t.locator('meta[name=description]').get_attribute('content'))
             if route=='work/':
                 links=t.locator('.website a[target="_blank"][rel~="noopener"][rel~="noreferrer"]')

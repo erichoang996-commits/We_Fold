@@ -66,11 +66,12 @@ export function discover({lang,page,t,c,words,directory}) {
   const desc = page === 'home' ? copy.pitch : words[page]?.intro || detail?.intro ||
     updates[page+'Intro'] || directory?.description || c[page+'Intro'] || t[page+'Intro']
   const topic = ['services','quote','pricing','process','faq','contact','lab','studio','work'].includes(page)
-  const label = page === 'home' ? copy.home : searchTitles[lang]?.[page] ||
+  const label = searchTitles[lang]?.[page] ||
     (topic ? heading + ' · ' + (page === 'studio' ? t.web : copy['web-design'].title) : heading)
-  t.homeTitle = copy.home
+  t.homeTitle = `Kita Fold · Eric — ${copy.home}`
   t.intro = copy.pitch
-  return { title: label + ' — KitaFold', desc, detail, pitch:copy.pitch }
+  const title = page === 'home' ? t.homeTitle : label + ' — KitaFold'
+  return { title, desc, detail, pitch:copy.pitch }
 }
 
 export const serviceLinks = ({lang,link,arrow}, except) =>
