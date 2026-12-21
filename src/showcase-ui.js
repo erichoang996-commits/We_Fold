@@ -33,6 +33,7 @@ function showExample(button, region, service = button.dataset.demo) {
       view.querySelector('.sample-controls'),
       view.querySelector('.sample') || view.querySelector('.search-example'),
     )
+    if (key === 'seo' && $('#feature-switch')) enableSnippetDownload(view)
     view.querySelector('.reset-demo').onclick = () => {
       sampleViews.delete(key)
       showExample(button, region, view.dataset.service)
@@ -185,7 +186,9 @@ function previewShop(controls, art) {
   const cart = controls.querySelector('.mini-cart')
   const lines = cart.querySelectorAll('div button')
   const receipt = controls.querySelector('.receipt')
+  let review
   function renderBag() {
+    review?.refresh()
     const total = counts.reduce((sum, n) => sum + n, 0)
     art.dataset.tone = selected
     art.querySelector('.bag-icon b').textContent = total
@@ -223,6 +226,7 @@ function previewShop(controls, art) {
     receipt.hidden = false
     more.focus({ preventScroll: true })
   }
+  if ($('#feature-switch')) review = enableOrderReview(controls,counts,tones)
   renderBag()
 }
 

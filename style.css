@@ -1690,8 +1690,7 @@ dialog:has(.example) #close {
 .sprint {
   background: #b9cbff;
 }
-.sprint > div,
-.booking > div {
+.sprint > div {
   width: 78%;
   background: #fff;
   border-radius: 3cqw;
@@ -1701,8 +1700,7 @@ dialog:has(.example) #close {
   transform: rotate(-7deg);
   transition: transform 0.8s var(--ease);
 }
-.sprint h3,
-.booking h3 {
+.sprint h3 {
   font-size: 5cqw;
   margin: 3cqw 0;
 }
@@ -1732,36 +1730,7 @@ dialog:has(.example) #close {
   float: right;
   color: #3151ea;
 }
-.booking {
-  background: #342f2c;
-}
-.booking > div {
-  width: 54%;
-  transform: rotate(9deg);
-  background: #f4f4ef;
-  box-shadow:
-    0 0 0 1cqw #161513,
-    2cqw 3cqw 6cqw #0007;
-}
-.booking > div > div {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  margin: 3cqw 0;
-}
-.booking span {
-  font-size: 2.3cqw;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-}
-.booking span:nth-child(12),
-.booking small {
-  background: #ffba60;
-  padding: 1cqw;
-  border-radius: 2em;
-  color: #111;
-}
-:is(.booking, .sprint):hover > div {
+.sprint:hover > div {
   transform: rotate(0);
 }
 .dark {
@@ -2320,27 +2289,6 @@ dialog :is(input:not([type='radio']), select) {
 aside .spread:not(:first-child) {
   margin-top: 1.4em;
 }
-.demos > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 7%;
-  margin-bottom: 6vw;
-}
-.demos .cover {
-  border-radius: 1.25em;
-}
-.demos h2 {
-  font-size: clamp(35px, 4.4vw, 80px);
-  margin: 0.5em 0;
-}
-.demos p {
-  margin-bottom: 1.55em;
-  max-width: 24em;
-}
-.demos > div:nth-child(even) > div:first-child {
-  order: 1;
-}
 dialog {
   width: min(840px, 94%);
   max-height: 90svh;
@@ -2407,8 +2355,7 @@ body:has(dialog[open]) {
   background: #090909;
 }
 .editor,
-.board,
-.reserve {
+.board {
   display: grid;
   gap: 1em;
 }
@@ -2479,19 +2426,6 @@ progress {
   width: 100%;
   accent-color: #568906;
   margin: 1em 0;
-}
-.reserve {
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-}
-.reserve .pill {
-  margin: 0;
-  justify-self: start;
-}
-.success {
-  background: var(--green);
-  padding: 1.5em;
-  border-radius: 12px;
 }
 .stage.swap {
   animation: flip 0.58s var(--ease);
@@ -2704,19 +2638,8 @@ progress {
     margin-top: 1.5em;
     max-height: none;
   }
-  .demos > div {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.25em;
-    margin-bottom: 3em;
-  }
-  .demos > div:nth-child(even) > div:first-child {
-    order: 0;
-  }
   .editor,
-  .board,
-  .reserve {
+  .board {
     grid-template-columns: 1fr;
     gap: 1.25em;
   }
@@ -4364,26 +4287,18 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   scroll-margin-top: clamp(94px, 9vw, 160px);
   overflow-wrap: anywhere;
 }
-.site-check,
 .plan-compare {
-  border-bottom: 1px solid var(--rule);
+  border-block: 1px solid var(--rule);
   margin-bottom: 2em;
 }
-.page-services .site-check {
-  margin-top: 1.3em;
-  margin-bottom: 4em;
-}
-.plan-compare {
-  border-top: 1px solid var(--rule);
-}
-:is(.site-check, .plan-compare) summary {
+.plan-compare summary {
   justify-content: space-between;
   gap: 0.8em;
   font-weight: 600;
   font-size: clamp(20px, 1.8vw, 34px);
   padding: 0.85em 0;
 }
-:is(.site-check, .plan-compare) summary span {
+.plan-compare summary span {
   display: grid;
   place-items: center;
   width: 42px;
@@ -4396,10 +4311,9 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   background: var(--green);
   color: var(--ink);
 }
-:is(.site-check, .plan-compare)[open] summary span {
+.plan-compare[open] summary span {
   transform: rotate(45deg);
 }
-.check-grid,
 .choose-pair,
 .plan-pair,
 .case {
@@ -4408,7 +4322,6 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   gap: 1.6em clamp(24px, 4vw, 72px);
   padding: 1em 0 2.3em;
 }
-.check-grid label,
 .choose-pair label {
   display: flex;
   align-items: center;
@@ -4417,39 +4330,23 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   border-bottom: 1px solid var(--rule);
   cursor: pointer;
 }
-.check-grid input {
-  flex: none;
-  accent-color: #488000;
-  width: 22px;
-  height: 22px;
-  cursor: pointer;
-}
-.check-grid > div + div {
-  border-left: 3px solid var(--green);
-  padding-left: 1.5em;
-}
-.check-grid output,
 .choose-pair label span,
 .case small {
   font-size: 0.9em;
   font-weight: 580;
   font-variant-numeric: tabular-nums;
 }
-.check-grid h3,
 .plan-pair h3 {
   font-size: clamp(22px, 2vw, 36px);
   line-height: 1.25;
   margin: 0.45em 0;
 }
-:is(.check-grid, .plan-pair, .case, .plan-compare) p,
+:is(.plan-pair, .case, .plan-compare) p,
 .scope-note {
   max-width: 52em;
   line-height: 1.65;
   letter-spacing: -0.01em;
   margin: 0.55em 0 1em;
-}
-.page-home .check-grid :is(.under, output) {
-  color: var(--green);
 }
 .choose-pair {
   padding: 0;
@@ -4473,11 +4370,11 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
 .plan-pair .under {
   margin-top: auto;
 }
-:is(.check-grid, .plan-pair, .case, .site-types) .under {
+:is(.plan-pair, .case, .site-types) .under {
   min-height: 44px;
   white-space: normal;
 }
-:is(.check-grid, .plan-pair, .case) .arrow {
+:is(.plan-pair, .case) .arrow {
   flex: none;
 }
 .scope-note {
@@ -4563,7 +4460,6 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   font-size: 1.7em;
 }
 @media (max-width: 740px) {
-  .check-grid,
   .case,
   .plan-pair,
   .choose-pair {
@@ -4580,9 +4476,327 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   }
 }
 @media (scripting: none) {
-  .site-check,
   .plan-compare,
+  .try-demo,
   .compare-link {
     display: none;
+  }
+}
+
+/* Guided self-check. Keep the selected question and advice together on phones. */
+.site-check {
+  --accent: #376900;
+  --muted: #51554d;
+  --sheet: #f0f2eb;
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 58fr);
+  gap: 6vw;
+  align-items: start;
+  margin-block: clamp(46px, 6vw, 105px);
+  padding-block: clamp(8px, 1vw, 22px);
+}
+.page-home .site-check {
+  --accent: var(--green);
+  --muted: #c1c3bc;
+  --sheet: #171916;
+}
+.check-intro {
+  position: sticky;
+  top: clamp(96px, 9vw, 175px);
+}
+.check-intro small,
+.issue-body small {
+  display: block;
+  font-weight: 620;
+  font-size: clamp(14px, 1vw, 20px);
+  line-height: 1.5;
+  color: var(--accent);
+  letter-spacing: 0;
+}
+.check-intro small:before {
+  content: '';
+  display: inline-block;
+  width: 0.64em;
+  height: 0.64em;
+  border-radius: 50%;
+  margin-right: 0.65em;
+  background: var(--green);
+}
+.check-intro h2 {
+  font-size: clamp(32px, 3.45vw, 68px);
+  margin: 0.55em 0 0.48em;
+  letter-spacing: -0.05em;
+  line-height: 1.14;
+}
+.check-intro p,
+.issue-body p {
+  font-size: clamp(16px, 1.15vw, 23px);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  max-width: 43em;
+}
+.check-intro p {
+  color: var(--muted);
+  max-width: 28em;
+}
+.issues {
+  border-block-start: 1px solid var(--rule);
+}
+.issue {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin: 100px 0 18px;
+}
+.issue summary {
+  display: grid;
+  grid-template-columns: 2.15em minmax(0, 1fr) auto;
+  gap: 0.5em;
+  padding: 0.95em 0;
+  min-height: 60px;
+  font-size: clamp(18px, 1.54vw, 32px);
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.issue summary strong {
+  font-weight: 560;
+}
+.issue summary span {
+  font-size: 0.68em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.issue[data-answered] summary span {
+  font-size: 0;
+}
+.issue[data-answered] summary span:before {
+  content: '✓';
+  background: var(--green);
+  color: var(--ink);
+  font-size: 15px;
+  border-radius: 50%;
+  display: inline-grid;
+  width: 25px;
+  height: 25px;
+  place-content: center;
+  font-weight: 700;
+}
+.issue summary i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+}
+.issue summary i:after,
+.issue summary i:before {
+  content: '';
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  grid-area: 1/1;
+}
+.issue summary i:after {
+  rotate: 90deg;
+  transition: rotate 0.3s var(--ease);
+}
+.issue[open] summary i:after {
+  rotate: 0deg;
+}
+.issue[open] summary i,
+.issue summary:hover i {
+  background: var(--green);
+  color: var(--ink);
+  border-color: var(--green);
+}
+.issue[open] summary {
+  color: var(--accent);
+}
+.issue-body {
+  padding: 0 0 1.65em clamp(28px, 4vw, 80px);
+  scroll-margin: 96px 0 18px;
+}
+.issue-tip {
+  margin: 0.35em 0 1em;
+}
+.issue-question {
+  font-weight: 620;
+}
+.issue-choices,
+.check-tools,
+.issue-links,
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em 1.1em;
+}
+.issue-choices {
+  gap: 0.65em;
+  margin-top: 0.75em;
+}
+.issue-choices button,
+.view-plan {
+  padding: 0.55em 1.35em;
+  min-height: 44px;
+  border-radius: 4em;
+  border: 1px solid #82847f;
+  font-weight: 560;
+  min-width: 5em;
+  text-align: center;
+}
+.issue-choices button:hover {
+  border-color: var(--accent);
+}
+.issue-choices [aria-pressed='true'],
+.view-plan {
+  color: var(--ink);
+  background: var(--green);
+  border-color: var(--green);
+}
+.issue-result > div {
+  margin-top: 1em;
+  padding: 1em 1.15em;
+  border-left: 3px solid var(--green);
+  background: var(--sheet);
+}
+.issue-result p {
+  margin-top: 0.35em;
+}
+.issue-links,
+.check-intro .check-tools {
+  margin-top: 1.2em;
+  font-size: clamp(14px, 1.03vw, 19px);
+}
+.issue-links .under,
+.check-tools button,
+.plan-actions .under {
+  min-height: 44px;
+  white-space: normal;
+}
+.view-plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.8em 1.15em;
+}
+.view-plan .arrow,
+.issue-links .arrow {
+  flex: none;
+}
+.view-plan span {
+  font-variant-numeric: tabular-nums;
+}
+.view-plan:hover {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+.check-tools [data-clear] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--muted);
+}
+.site-check:not([data-started]) .check-tools,
+.issue:not([data-answered]) .check-tools,
+.site-check:not([data-ready]) :is(.issue-choices, .check-tools, .view-plan),
+.site-check[data-ready] .issue-result small span {
+  display: none;
+}
+#detail .action-plan {
+  overflow-wrap: anywhere;
+}
+#detail .action-plan h2 {
+  font-size: clamp(30px, 3.3vw, 50px);
+  line-height: 1.25;
+}
+#detail .plan-actions {
+  margin: 1.25em 0;
+}
+#detail .plan-actions .pill {
+  white-space: normal;
+  margin: 0;
+}
+.action-plan ol {
+  padding-left: 1.55em;
+  margin-bottom: 0;
+}
+.action-plan li {
+  padding: 1.2em 0;
+  border-top: 1px solid var(--rule);
+}
+.action-plan li:last-child {
+  padding-bottom: 0;
+}
+#detail .action-plan p {
+  margin: 0.55em 0;
+}
+.action-plan small {
+  color: #486124;
+  font-size: 0.95em;
+  letter-spacing: 0;
+}
+.action-plan h3 {
+  font-size: 1.27em;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.action-plan textarea {
+  width: 100%;
+  min-height: 9em;
+  resize: vertical;
+}
+:is(:lang(km), :lang(th)) :is(.check-intro h2, .issue summary, .action-plan h3) {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .issue[open] .issue-body,
+  .issue-result > div:not([hidden]) {
+    animation: reveal-tip 0.25s var(--ease) backwards;
+  }
+  @keyframes reveal-tip {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 850px) {
+  .site-check {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.45em;
+  }
+  .check-intro {
+    position: static;
+  }
+  .check-intro p {
+    max-width: 40em;
+  }
+  .issue summary {
+    grid-template-columns: 1.84em minmax(0, 1fr) auto;
+  }
+  .issue-body {
+    padding-left: 0;
+  }
+}
+@media (max-height: 630px) {
+  .check-intro {
+    position: static;
+  }
+}
+
+/* Put plan actions next to each answer on small screens and keep one sticky group on desktop. */
+@media (min-width: 851px) and (min-height: 631px) {
+  .issue-links .check-tools {
+    display: none;
+  }
+}
+@media (max-width: 850px), (max-height: 630px) {
+  .site-check:has(.issue[open][data-answered]) .check-intro .check-tools {
+    display: none;
+  }
+  .issue-links .check-tools {
+    width: 100%;
   }
 }

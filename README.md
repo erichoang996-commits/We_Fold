@@ -12,9 +12,10 @@
 - 首页以 Eric 的个人照片为背景。`assets/eric.webp` 是在用户提供的照片基础上用 AI 扩展的横向版本，人物和场景细节可能与原照略有不同。首页快捷联系方式由 `src/contact.mjs` 提供。首页和个人介绍页共用可拖动的网站改版对比和 `src/guides.mjs` 中的五篇本地化网站增长指南。
 - 个人介绍页使用 `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
 - 首页展示区和 `/work/` 使用 `src/showcase.mjs`、`src/showcase-ui.js` 和 `assets/showcase.webp`。四项互动均为设计示例，图片由 AI 生成。首页弹窗和示例页使用同一套交互。切换示例时，品牌名、购物袋、模拟报名和搜索预览只在当前页内存中保留。参赛体验票可在本地下载。分享 /work/#demo-shop 等链接只会定位到示例，获取报价时仅传入已有服务的编号。
-- `src/gallery.mjs` 和 `site.js` 保留实验室的海报、任务看板、预约和动态雕塑。关于我页面使用 KitaFold 自己的四个互动设计示例。旧的第三方参考图不再打包发布。
+- `src/features.mjs`、`src/features.js`、`src/features.css` 和 `src/gallery.mjs` 实现「功能体验」。保留 `/lab/` 网址，支持 `#demo-book`、`#demo-shop`、`#demo-landing`、`#demo-corporate` 和 `#demo-seo`。另有海报、任务看板和动效控制。预约与下单仅在本地演示，商品单价由访客选填，和服务报价相互独立。导出的日历文件仅代表下载时的模拟预约。
+- 首页和服务页的 `#self-check` 由 `src/self-check.mjs`、`src/check-copy.mjs` 和 `src/self-check.js` 提供。回答仅在当前标签页的 sessionStorage 保存问题编号和选项。访客可复制或下载建议，点击 WhatsApp 后仅预填问题标题。关闭 JavaScript 后可以展开查看两种答案的建议。
 - `pricing.mjs` 将公开价格按美分计算。`tools/finance.mjs` 在构建时检查私有成本、毛利下限及汇率。
-- `npm test` 执行计算测试。启动预览后，可用安装了 Playwright 和 Chromium 的 Python 环境运行 `python tests/check.py`、`python tests/interactions.py`、`python tests/languages.py`、`python tests/showcase.py`、`python tests/hero.py` 和 `python tests/motion.py`。浏览器脚本使用本环境的 `/usr/bin/chromium`。
+- `npm test` 执行计算测试。启动预览后，可用安装了 Playwright 和 Chromium 的 Python 环境运行 `python tests/check.py`、`python tests/features.py`、`python tests/self_check.py`、`python tests/interactions.py`、`python tests/languages.py`、`python tests/showcase.py`、`python tests/hero.py` 和 `python tests/motion.py`。浏览器脚本使用本环境的 `/usr/bin/chromium`。
 
 ## 语言切换
 

@@ -109,9 +109,11 @@ function installLanguageMenu() {
     if (picker.open) return
     const anchor = location.hash
     const demo =
-      $('.sample-selector') &&
+      ($('.sample-selector') || $('#feature-switch')) &&
       (anchor === '#demo-business' ||
-        $$('.sample-selector [data-demo]').some((b) => anchor === '#demo-' + b.dataset.demo))
+        $$('.sample-selector [data-demo], #feature-switch [data-demo]').some(
+          (b) => anchor === '#demo-' + b.dataset.demo,
+        ))
     for (const a of native) {
       const path = a.getAttribute('href').split('#')[0]
       a.setAttribute(

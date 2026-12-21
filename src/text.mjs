@@ -23,7 +23,7 @@ home|Home|首页|Utama|ホーム|홈|Beranda
 work|Work|作品集|Portfolio|作品集|포트폴리오|Karya
 services|Services|服务|Servis|サービス|서비스|Layanan
 pricing|Pricing|价格|Harga|料金|가격|Harga
-lab|Playground|实验室|Interaktif|体験ラボ|실험실|Eksperimen
+lab|Try it|功能体验|Cuba fungsi|機能体験|기능 체험|Coba fitur
 studio|About|关于我|Tentang saya|自己紹介|소개|Tentang saya
 quote|Get a quote|获取报价|Minta sebut harga|見積もり|견적 받기|Minta penawaran
 talk|Let’s talk|获取报价|Hubungi saya|お問い合わせ|문의하기|Hubungi saya
@@ -60,8 +60,8 @@ servicesTitle|Web design & SEO|网站设计与 SEO|Servis saya|提供サービ�
 servicesIntro|Start with a landing page, portfolio, business site or online store. I design and build the site and offer ongoing SEO after launch.|推广活动可以从一个落地页开始，展示业务可以做企业官网，在线销售则适合电商网站。我负责设计和开发，也提供上线后的 SEO 优化。|Pilih halaman kempen, portfolio, laman perniagaan atau kedai dalam talian. Saya menyediakan reka bentuk, pembangunan dan SEO selepas pelancaran.|ランディングページやポートフォリオ、企業サイト、ECサイトの制作と公開後のSEOに対応します。|랜딩 페이지, 포트폴리오, 기업 사이트, 쇼핑몰을 디자인하고 제작합니다. 출시 후 SEO도 지원합니다.|Pilih halaman promosi, portofolio, situs bisnis atau toko online. Saya menangani desain, pengembangan dan SEO setelah peluncuran.
 pricingTitle|Services & pricing|服务与价格|Servis dan harga|サービスと料金|서비스 및 가격|Layanan dan harga
 pricingIntro|Compare one-time projects and monthly support. Prices are in USD. Request a custom estimate for unlisted rates.|先选网站类型，再按需增加页面、语言或功能。建站费和每月 SEO 费用分开计算，美元报价以外的金额仅供参考。|Bandingkan projek sekali bayar dan sokongan bulanan dalam USD. Minta anggaran jika harga tidak tertera.|単発制作と月額サポートを比較。通貨は米ドルです。未掲載の料金はご相談ください。|일회성 프로젝트와 월간 지원을 비교하세요. 모든 가격은 미국 달러이며 미정 항목은 문의해 주세요.|Bandingkan proyek sekali bayar dan dukungan bulanan dalam USD. Minta estimasi untuk harga yang belum tercantum.
-labTitle|Playground|互动实验室|Ruang interaktif|体験ラボ|인터랙티브 랩|Ruang eksperimen
-labIntro|Make a poster, plan a sprint or test a booking flow. These demos run in your browser without sending data.|给海报换个配色，移动看板上的任务，或走一遍预约流程。这里的操作只在你的浏览器里生效。|Cipta poster, susun tugas atau uji tempahan dalam pelayar tanpa menghantar data.|ポスター制作、タスク管理、予約フローをブラウザで体験。データは送信されません。|포스터 제작, 작업 관리, 예약을 브라우저에서 직접 체험하세요. 데이터는 전송되지 않습니다.|Buat poster, atur tugas, atau coba reservasi di browser tanpa mengirim data.
+labTitle|Try the features|亲手试试网站功能|Cuba fungsi laman web|サイトの機能を試す|웹사이트 기능 체험|Coba fitur situs
+labIntro|Book a time, build a cart or create a race pass. These demos run in your browser. No real bookings, orders or payments.|选时间预约、把商品加入购物车，或报名领取活动票。操作只在浏览器内演示，不会真的预约、下单或扣款。|Pilih masa, isi troli atau dapatkan pas acara. Demo ini hanya dalam pelayar. Tiada tempahan, pesanan atau bayaran sebenar.|日時の予約、買い物、イベント参加証の発行を試せます。ブラウザ内のデモで、実際の予約・注文・決済は行われません。|예약, 장바구니, 참가증 발급을 체험해 보세요. 브라우저에서만 작동하며 실제 예약이나 주문, 결제는 이루어지지 않습니다.|Pilih waktu, belanja atau buat tiket acara langsung di browser. Tidak ada reservasi, pesanan atau pembayaran nyata.
 studioTitle|About Eric|关于 Eric|Tentang Eric|Eric について|Eric 소개|Tentang saya, Eric
 studioIntro|KitaFold is my freelance web design practice. You work directly with me, from deciding what belongs on your homepage to building the site and helping customers find it through search.|我是 Eric，KitaFold 是我的个人品牌。从梳理首页内容、设计页面到开发上线和后续的 SEO 优化，你都可以直接和我沟通。|Saya Eric. KitaFold ialah jenama peribadi saya. Anda berurusan terus dengan saya dari perancangan kandungan dan reka bentuk laman hingga pembangunan dan SEO.|Eric です。KitaFold は私の個人ブランドです。トップページの構成からデザイン、開発、公開後の SEO まで、私が直接ご相談を承ります。|안녕하세요, Eric입니다. KitaFold는 제 개인 브랜드입니다. 첫 화면의 기획부터 디자인, 개발, 출시 후 SEO까지 제가 직접 함께합니다.|Saya Eric. KitaFold adalah merek pribadi saya. Anda bekerja langsung dengan saya, mulai dari merancang halaman utama hingga pengembangan dan SEO setelah peluncuran.
 quoteTitle|Project estimate|项目报价|Anggaran projek|見積もり|프로젝트 견적|Estimasi proyek
@@ -104,12 +104,12 @@ retainerD|A shared queue for new screens, campaign assets and design system upda
 care|SaaS maintenance|SaaS 维护|Penyelenggaraan SaaS|SaaS 保守|SaaS 유지보수|Pemeliharaan SaaS
 careD|Bug fixes, performance checks, small improvements and release support.|处理产品上线后的问题，跟踪性能变化，完成小功能更新并协助发布。|Pembaikan pepijat, semakan prestasi, penambahbaikan dan sokongan keluaran.|不具合修正、速度確認、機能改善とリリース支援。|버그 수정, 성능 점검, 개선 및 배포 지원.|Perbaikan bug, pemeriksaan performa, peningkatan, dan dukungan rilis.
 tryIt|Try it|动手体验|Cuba|体験する|체험하기|Coba
-kinetic|Kinetic studies|动态形态研究|Kajian kinetik|動きの研究|움직임 연구|Studi kinetik
-kineticD|A moving sculpture built from 144 plates. Watch the edges form a continuous surface as each plate turns.|由 144 块薄片组成的动态雕塑。观察每片转动时，边缘如何连成连续曲面。|Arca bergerak dengan 144 kepingan. Perhatikan tepinya membentuk permukaan ketika berputar.|144 枚の板でつくる立体。回転に合わせて縁がひとつの面を描きます。|144개의 판이 회전하며 연속적인 표면을 만듭니다.|Patung bergerak dari 144 keping. Lihat tepinya menyatu saat berputar.
+kinetic|Website motion|网站动效|Animasi web|ウェブアニメーション|웹 애니메이션|Animasi web
+kineticD|Control the speed and scrub through the animation to see how a product visual moves.|调节播放速度，拖动进度条，看看动态视觉如何展示产品细节。|Ubah kelajuan dan seret garis masa untuk meneliti pergerakan produk.|再生速度や再生位置を変えて商品の動きを確認できます。|재생 속도와 위치를 조정해 제품의 움직임을 확인하세요.|Ubah kecepatan dan geser garis waktu untuk melihat gerakan produk.
 poster|Poster maker|海报设计器|Pembuat poster|ポスター制作|포스터 만들기|Pembuat poster
 posterD|A flexible typographic identity. Change the headline and palette, then download your own vector poster.|灵活的文字视觉系统。调整标题与色彩，下载自己的矢量海报。|Tukar tajuk dan warna, kemudian muat turun poster vektor anda.|見出しと配色を変えて、ベクターポスターをダウンロード。|제목과 색상을 바꾸고 벡터 포스터를 다운로드하세요.|Ubah judul dan warna, lalu unduh poster vektor Anda.
 planner|Sprint planner|任务看板|Papan tugas|タスク管理|작업 보드|Papan tugas
-plannerD|A compact SaaS workspace. Add a task and move it through three stages to update progress.|网页看板练习。创建任务，在三个阶段之间移动并查看实时进度。|Tambah tugas dan gerakkan melalui tiga peringkat untuk mengemas kini kemajuan.|タスクを追加し、3 段階のステータスで進捗を確認します。|작업을 추가하고 세 단계를 옮기며 진행 상황을 확인하세요.|Buat tugas dan pindahkan di antara tiga tahap untuk memperbarui progres.
+plannerD|Add tasks, move them from to-do to done and watch progress update.|添加工作、调整任务进度，看看从待办到完成的状态变化。|Tambah tugas, gerakkannya antara peringkat dan lihat kemajuan.|タスクを追加し、作業状況に合わせて移動すると進捗が更新されます。|할 일을 추가하고 단계를 이동하며 진행률을 확인하세요.|Buat tugas, pindahkan antartahap dan lihat progresnya.
 book|Booking flow|在线预约|Tempahan|予約体験|예약 체험|Reservasi
 bookD|Pick a local date and time, then try changing or cancelling your demo appointment.|选择本地日期和时间，体验改期和取消模拟预约。|Pilih tarikh dan masa tempatan. Cuba tukar atau batalkan tempahan demo.|現地日時を選び、デモ予約の変更やキャンセルを体験。|현지 날짜와 시간을 선택하고 데모 예약을 변경하거나 취소하세요.|Pilih tanggal dan waktu setempat, lalu ubah atau batalkan reservasi demo.
 headline|Headline|标题|Tajuk|見出し|제목|Judul

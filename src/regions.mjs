@@ -4,7 +4,7 @@ home|首頁|首頁
 work|作品集|作品集
 services|服務|服務
 pricing|收費|價格
-lab|實驗室|實驗室
+lab|功能體驗|功能體驗
 studio|關於我|關於我
 quote|索取報價|取得報價
 talk|聯絡我|聯絡我
@@ -41,8 +41,8 @@ servicesTitle|服務範疇|服務項目
 servicesIntro|由推廣專頁、作品集到企業網站及網店，我負責設計及開發，並提供上線後的 SEO 優化。|從行銷頁、作品集到企業官網與購物網站，我負責設計及開發，也提供上線後的 SEO 優化。
 pricingTitle|服務及收費|服務與價格
 pricingIntro|比較一次性項目及每月支援服務。收費以美元計算，未列明收費的服務請另行查詢。|比較單次專案與每月支援方案。所有價格以美元計算，未標價的服務請另行詢價。
-labTitle|互動體驗室|互動實驗室
-labIntro|設計海報、規劃工作或試用預約流程。示範只在瀏覽器內運作，不會傳送資料。|製作海報、規劃衝刺任務或體驗預約流程。示範在瀏覽器內執行，不會送出資料。
+labTitle|即試網站功能|親手試試網站功能
+labIntro|揀時間預約、試用購物車，或報名領取活動門票。示範只在瀏覽器內進行，不會真的預約、下單或扣款。|選擇時段、試用購物車，或報名領取活動票券。操作只在瀏覽器內模擬，不會真的預約、下單或扣款。
 studioTitle|認識 Eric|關於 Eric
 studioIntro|我是 Eric，KitaFold 是我的個人品牌。由構思首頁內容、設計及開發網站，到上線後的 SEO 優化，你都可以直接同我商量。|我是 Eric，KitaFold 是我的個人品牌。從規劃首頁、設計版面到網站開發和後續的 SEO 優化，你都能直接與我討論。
 quoteTitle|項目報價|專案報價
@@ -83,12 +83,12 @@ retainerD|透過共用工作清單安排新介面、推廣素材及設計系統�
 care|SaaS 維護|SaaS 維護
 careD|修正錯誤、檢查效能、小型改良及版本推出支援。|錯誤修復、效能檢查、小幅改進與版本發布支援。
 tryIt|立即試用|動手體驗
-kinetic|動態形態研究|動態形態研究
-kineticD|這件動態雕塑由 144 塊薄片組成。細看每塊薄片轉動時，邊緣如何連成一個曲面。|這件動態雕塑由 144 片薄板組成。觀察每片轉動時，邊緣如何連成一個曲面。
+kinetic|網站動效|網站動效
+kineticD|調節播放速度，拖動進度列，細看產品的動態效果。|調整播放速度，拖曳進度條，細看產品的動態效果。
 poster|海報設計工具|海報設計器
 posterD|嘗試不同標題及配色，然後下載自己的向量海報。|調整標題與配色，下載專屬的向量海報。
 planner|工作看板|任務看板
-plannerD|在小型 SaaS 工作區新增工作，移至三個不同階段，進度會即時更新。|在輕量的 SaaS 工作區新增任務，在三個階段間移動，即時查看進度。
+plannerD|新增任務，移到不同階段，查看完成進度。|新增工作，移到不同階段，查看完成進度。
 book|網上預約|線上預約
 bookD|選擇本地日期及時間，再試試更改或取消模擬預約。|選擇當地日期與時間，再試著改期或取消模擬預約。
 headline|標題|標題
@@ -118,7 +118,7 @@ home|Trang chủ|หน้าแรก|ទំព័រដើម
 work|Dự án|ผลงาน|ស្នាដៃ
 services|Dịch vụ|บริการ|សេវាកម្ម
 pricing|Bảng giá|ราคา|តម្លៃ
-lab|Thử nghiệm|ทดลองใช้|សាកល្បង
+lab|Dùng thử|ลองใช้งาน|សាកល្បង
 studio|Giới thiệu|เกี่ยวกับผม|អំពីខ្ញុំ
 quote|Nhận báo giá|ขอใบเสนอราคา|សុំតម្លៃ
 talk|Liên hệ|ติดต่อเรา|ទាក់ទង
@@ -155,8 +155,8 @@ servicesTitle|Dịch vụ của tôi|บริการของเรา|សេ
 servicesIntro|Tôi thiết kế và xây dựng trang đích, hồ sơ cá nhân, website doanh nghiệp và cửa hàng trực tuyến, đồng thời hỗ trợ SEO sau khi ra mắt.|รับออกแบบและพัฒนาแลนดิ้งเพจ พอร์ตโฟลิโอ เว็บไซต์ธุรกิจ และร้านค้าออนไลน์ พร้อมบริการ SEO หลังเปิดเว็บ|ខ្ញុំរចនា និងបង្កើតទំព័រផ្សព្វផ្សាយ គេហទំព័រអាជីវកម្ម និងហាងអនឡាញ ហើយផ្តល់សេវា SEO ក្រោយបើកដំណើរការ។
 pricingTitle|Dịch vụ và bảng giá|บริการและราคา|សេវាកម្ម និងតម្លៃ
 pricingIntro|So sánh chi phí một lần và gói hỗ trợ hằng tháng bằng USD. Liên hệ để nhận báo giá cho dịch vụ chưa niêm yết.|เปรียบเทียบงานแบบครั้งเดียวกับบริการรายเดือน ราคาทั้งหมดเป็นดอลลาร์สหรัฐ สอบถามราคางานที่ยังไม่ระบุได้|ប្រៀបធៀបការងារម្ដង និងសេវាប្រចាំខែ។ តម្លៃគិតជា USD។ សូមសុំតម្លៃសម្រាប់សេវាដែលមិនទាន់មានតម្លៃ។
-labTitle|Góc thử nghiệm|พื้นที่ทดลอง|កន្លែងសាកល្បង
-labIntro|Tạo áp phích, lên kế hoạch hoặc thử đặt lịch. Bản thử chạy ngay trên trình duyệt và không gửi dữ liệu đi.|ออกแบบโปสเตอร์ วางแผนงาน หรือลองจองเวลา ตัวอย่างทำงานในเบราว์เซอร์โดยไม่ส่งข้อมูลออกไป|បង្កើតផ្ទាំងផ្សាយ រៀបចំការងារ ឬសាកល្បងកក់ពេល។ គំរូទាំងនេះដំណើរការក្នុងកម្មវិធីរុករក ដោយមិនផ្ញើទិន្នន័យចេញ។
+labTitle|Trải nghiệm tính năng|ลองใช้ฟีเจอร์เว็บไซต์|សាកល្បងមុខងារវេបសាយ
+labIntro|Đặt lịch, thêm vào giỏ hoặc tạo vé sự kiện ngay trong trình duyệt. Không có lịch hẹn, đơn hàng hay thanh toán thật.|ลองจองเวลา เพิ่มสินค้า หรือสร้างบัตรเข้างานในเบราว์เซอร์ ไม่มีการจอง สั่งซื้อ หรือชำระเงินจริง|សាកកក់ពេល ទិញទំនិញ ឬបង្កើតសំបុត្រក្នុងកម្មវិធីរុករក។ មិនមានការកក់ បញ្ជាទិញ ឬបង់ប្រាក់ពិតទេ។
 studioTitle|Về Eric|รู้จัก Eric|អំពី Eric
 studioIntro|Tôi là Eric, người đứng sau thương hiệu cá nhân KitaFold. Bạn làm việc trực tiếp với tôi từ lúc lên nội dung trang chủ, thiết kế và lập trình đến khi tối ưu SEO.|ผมชื่อ Eric และ KitaFold คือแบรนด์ส่วนตัวของผม คุณคุยกับผมได้โดยตรงตั้งแต่การวางเนื้อหาหน้าแรก ออกแบบและพัฒนาเว็บ ตลอดจนทำ SEO หลังเปิดเว็บไซต์|ខ្ញុំឈ្មោះ Eric។ KitaFold ជាម៉ាកផ្ទាល់ខ្លួនរបស់ខ្ញុំ។ អ្នកធ្វើការផ្ទាល់ជាមួយខ្ញុំ ចាប់ពីការរៀបចំទំព័រដើម ការរចនា និងអភិវឌ្ឍគេហទំព័រ រហូតដល់ការធ្វើ SEO។
 quoteTitle|Dự toán chi phí|ประมาณราคาโครงการ|ការប៉ាន់តម្លៃគម្រោង
@@ -197,12 +197,12 @@ retainerD|Hàng đợi chung cho giao diện mới, ấn phẩm chiến dịch v
 care|Bảo trì SaaS|ดูแลระบบ SaaS|ថែទាំ SaaS
 careD|Sửa lỗi, kiểm tra hiệu suất, cải tiến nhỏ và hỗ trợ phát hành.|แก้บั๊ก ตรวจประสิทธิภาพ ปรับปรุงเล็กน้อย และช่วยออกรุ่นใหม่|កែកំហុស ពិនិត្យប្រសិទ្ធភាព កែលម្អតិចតួច និងគាំទ្រការចេញកំណែថ្មី។
 tryIt|Thử ngay|ลองใช้|សាកល្បង
-kinetic|Nghiên cứu chuyển động|การศึกษาการเคลื่อนไหว|សិក្សាចលនា
-kineticD|Tác phẩm chuyển động gồm 144 tấm mỏng. Khi từng tấm xoay, các cạnh nối thành một bề mặt liên tục.|ประติมากรรมเคลื่อนไหวจากแผ่น 144 แผ่น สังเกตขอบที่ต่อกันเป็นผิวเดียวเมื่อแต่ละแผ่นหมุน|ចម្លាក់ចលនាពីបន្ទះ 144 សន្លឹក។ សង្កេតគែមបន្ទះភ្ជាប់គ្នាជាផ្ទៃតែមួយពេលបង្វិល។
+kinetic|Chuyển động web|ภาพเคลื่อนไหวบนเว็บ|ចលនាលើវេបសាយ
+kineticD|Chỉnh tốc độ và kéo thanh thời gian để xem chi tiết chuyển động của sản phẩm.|ปรับความเร็วและเลื่อนแถบเวลาเพื่อดูการเคลื่อนไหวของสินค้า|ប្ដូរល្បឿននិងអូសរបារពេលវេលាដើម្បីមើលចលនាផលិតផល។
 poster|Tạo áp phích|เครื่องมือทำโปสเตอร์|បង្កើតផ្ទាំងផ្សាយ
 posterD|Thay tiêu đề và bảng màu, sau đó tải áp phích vector của bạn về.|เปลี่ยนหัวเรื่องและชุดสี แล้วดาวน์โหลดโปสเตอร์เวกเตอร์ของคุณ|ប្ដូរចំណងជើង និងពណ៌ រួចទាញយកផ្ទាំងផ្សាយវ៉ិចទ័ររបស់អ្នក។
 planner|Bảng công việc|กระดานงาน|ក្ដារការងារ
-plannerD|Thêm việc và di chuyển qua ba giai đoạn để cập nhật tiến độ trong không gian SaaS nhỏ gọn.|เพิ่มงานและย้ายผ่านสามขั้นตอนเพื่ออัปเดตความคืบหน้าในพื้นที่ SaaS ขนาดย่อม|បន្ថែមកិច្ចការ និងផ្លាស់ទីតាមបីដំណាក់កាល ដើម្បីកែប្រែវឌ្ឍនភាពក្នុងកន្លែងធ្វើការ SaaS។
+plannerD|Thêm việc, chuyển qua từng giai đoạn và xem tiến độ.|เพิ่มงาน ย้ายสถานะ แล้วดูความคืบหน้า|បន្ថែមការងារ ប្ដូរដំណាក់កាល និងមើលវឌ្ឍនភាព។
 book|Đặt lịch trực tuyến|ระบบจองเวลา|ការកក់តាមអ៊ីនធឺណិត
 bookD|Chọn ngày giờ địa phương, sau đó thử đổi hoặc hủy lịch hẹn mẫu.|เลือกวันเวลาท้องถิ่น แล้วลองเลื่อนหรือยกเลิกการจองตัวอย่าง|ជ្រើសរើសកាលបរិច្ឆេទ និងម៉ោងក្នុងតំបន់ រួចសាកល្បងប្ដូរ ឬបោះបង់ការកក់គំរូ។
 headline|Tiêu đề|หัวเรื่อง|ចំណងជើង
@@ -232,7 +232,7 @@ home|Inicio|Accueil|Startseite|Início
 work|Trabajos|Portfolio|Projekte|Portfólio
 services|Servicios|Services|Leistungen|Serviços
 pricing|Precios|Tarifs|Preise|Preços
-lab|Laboratorio|Labo|Labor|Laboratório
+lab|Probar|Démos|Demos|Testar
 studio|Sobre mí|À propos|Über mich|Sobre mim
 quote|Pedir presupuesto|Demander un devis|Angebot anfragen|Pedir orçamento
 talk|Hablemos|Contact|Kontakt|Contato
@@ -269,8 +269,8 @@ servicesTitle|Mis servicios|Mes services|Mein Angebot|Meus serviços
 servicesIntro|Diseño y desarrollo páginas de campaña, portafolios, sitios corporativos y tiendas en línea. También ofrezco SEO tras el lanzamiento.|Je réalise des pages de campagne, portfolios, sites vitrines et boutiques en ligne. Je propose un suivi SEO après la mise en ligne.|Ich gestalte und entwickle Landingpages, Portfolios, Firmenwebsites und Onlineshops und betreue nach dem Start die Suchmaschinenoptimierung.|Crio páginas de campanha, portfólios, sites corporativos e lojas virtuais. Também ofereço SEO após o lançamento.
 pricingTitle|Servicios y precios|Services et tarifs|Leistungen und Preise|Serviços e preços
 pricingIntro|Compara proyectos puntuales y soporte mensual. Precios en USD. Solicita un presupuesto si no se indica el precio.|Comparez les prestations ponctuelles et le suivi mensuel. Les tarifs sont en USD. Demandez un devis pour les prix non indiqués.|Vergleiche einmalige Projekte und monatliche Betreuung. Alle Preise in USD. Nicht aufgeführte Preise auf Anfrage.|Compare projetos avulsos e suporte mensal. Valores em USD. Peça um orçamento para serviços sem preço indicado.
-labTitle|Laboratorio interactivo|Labo interactif|Interaktives Labor|Laboratório interativo
-labIntro|Crea un cartel, organiza tareas o prueba una reserva. Las demos se ejecutan en tu navegador sin enviar datos.|Créez une affiche, planifiez un sprint ou testez une réservation. Ces démos restent dans le navigateur sans envoyer de données.|Gestalte ein Plakat, plane einen Sprint oder teste die Terminbuchung. Alle Demos laufen im Browser, ohne Daten zu senden.|Crie um cartaz, planeje uma sprint ou teste um agendamento. As demonstrações rodam no navegador sem enviar dados.
+labTitle|Prueba las funciones|Testez les fonctionnalités|Funktionen testen|Teste os recursos
+labIntro|Reserva una cita, llena el carrito o crea un pase en tu navegador. No se realizan reservas, pedidos ni pagos reales.|Réservez un créneau, remplissez le panier ou créez un billet dans votre navigateur. Aucune réservation, commande ou transaction réelle.|Termin wählen, Warenkorb füllen oder Startpass erstellen. Alles läuft im Browser, ohne echte Buchungen, Bestellungen oder Zahlungen.|Marque um horário, encha o carrinho ou crie um ingresso no navegador. Não há reservas, pedidos ou pagamentos reais.
 studioTitle|Sobre Eric|À propos d’Eric|Über Eric|Sobre mim, Eric
 studioIntro|Soy Eric y KitaFold es mi marca personal. Trabajarás directamente conmigo en cada paso, desde planificar la portada y desarrollar el sitio hasta optimizarlo para los buscadores.|Je m’appelle Eric et KitaFold est ma marque personnelle. Vous travaillez directement avec moi, de la conception de la page d’accueil au développement du site et à son référencement.|Ich bin Eric und KitaFold ist meine Marke. Du arbeitest direkt mit mir, von der Planung der Startseite über Gestaltung und Entwicklung bis zur Suchmaschinenoptimierung.|Sou Eric e KitaFold é minha marca pessoal. Você trabalha diretamente comigo, desde o planejamento da página inicial até o desenvolvimento do site e a otimização para buscas.
 quoteTitle|Presupuesto del proyecto|Estimation du projet|Kostenschätzung|Orçamento do projeto
@@ -311,12 +311,12 @@ retainerD|Una cola compartida para pantallas nuevas, campañas y actualizaciones
 care|Mantenimiento SaaS|Maintenance SaaS|SaaS-Wartung|Manutenção de SaaS
 careD|Corrección de errores, revisión del rendimiento, pequeñas mejoras y apoyo en cada versión.|Corrections, contrôles des performances, petites améliorations et aide au déploiement.|Fehlerbehebung, Leistungstests, kleinere Verbesserungen und Unterstützung bei Releases.|Correção de falhas, testes de desempenho, pequenas melhorias e suporte a lançamentos.
 tryIt|Probar|Essayer|Ausprobieren|Testar
-kinetic|Estudios cinéticos|Études cinétiques|Kinetische Studien|Estudos cinéticos
-kineticD|Una escultura móvil de 144 placas. Observa cómo los bordes forman una superficie continua al girar.|Une sculpture mobile de 144 plaques. Observez les bords former une surface continue en tournant.|Eine bewegliche Skulptur aus 144 Platten. Beim Drehen bilden die Kanten eine durchgehende Fläche.|Escultura móvel de 144 placas. Veja as bordas formarem uma superfície contínua enquanto giram.
+kinetic|Animación web|Animation web|Webanimation|Animação web
+kineticD|Cambia la velocidad y recorre la línea de tiempo para ver los detalles del producto.|Modifiez la vitesse et déplacez le curseur pour observer le produit en mouvement.|Ändern Sie das Tempo und bewegen Sie den Abspielkopf, um die Produktbewegung zu prüfen.|Ajuste a velocidade e arraste a barra de tempo para ver o produto em movimento.
 poster|Creador de carteles|Créateur d’affiches|Plakatgestaltung|Criador de cartazes
 posterD|Cambia el título y la paleta de colores y descarga tu cartel vectorial.|Modifiez le titre et la palette de couleurs, puis téléchargez votre affiche vectorielle.|Ändere Titel und Farbpalette und lade dein Vektorplakat herunter.|Mude o título e a paleta de cores e baixe seu cartaz vetorial.
 planner|Planificador de tareas|Tableau des tâches|Sprintplanung|Quadro de tarefas
-plannerD|Añade una tarea y muévela entre tres etapas para ver el progreso en este espacio SaaS.|Ajoutez une tâche et déplacez-la entre trois étapes pour suivre la progression dans cet espace SaaS.|Lege eine Aufgabe an und verschiebe sie zwischen drei Phasen, um den Fortschritt zu sehen.|Adicione uma tarefa e mova-a por três etapas para acompanhar o progresso neste espaço SaaS.
+plannerD|Crea tareas, cambia su estado y consulta el progreso.|Créez des tâches, changez leur état et suivez votre progression.|Erstellen und verschieben Sie Aufgaben und verfolgen Sie den Fortschritt.|Crie e mova tarefas entre etapas e acompanhe o progresso.
 book|Reserva en línea|Prise de rendez-vous|Terminbuchung|Agendamento online
 bookD|Elige fecha y hora locales y prueba a cambiar o cancelar la cita de ejemplo.|Choisissez une date et une heure locales, puis modifiez ou annulez le rendez-vous de démonstration.|Wähle Datum und Ortszeit. Probiere anschließend aus, wie sich der Testtermin verschieben oder absagen lässt.|Escolha data e hora locais e teste a alteração ou o cancelamento do agendamento de demonstração.
 headline|Título|Titre|Titel|Título

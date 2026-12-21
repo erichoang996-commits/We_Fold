@@ -1,0 +1,381 @@
+/* Keep the task selector and the first working example in the same viewport. */
+.page-lab .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 5vw, 100px);
+  padding-block: clamp(36px, 4.5vw, 86px) clamp(26px, 3vw, 56px);
+}
+.page-lab .intro h1 {
+  font-size: clamp(48px, 5.4vw, 105px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.page-lab .intro p,
+.demos p {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.55;
+  letter-spacing: -0.018em;
+}
+#feature-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em clamp(18px, 3vw, 62px);
+  border-block: 1px solid var(--rule);
+  padding: 0.8em 0;
+  margin-bottom: clamp(20px, 2.6vw, 46px);
+}
+.feature-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+  min-height: 44px;
+  font-size: clamp(16px, 1.43vw, 27px);
+  font-weight: 550;
+}
+.feature-tab b {
+  font-weight: inherit;
+}
+.feature-tab small {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  aspect-ratio: 1;
+  color: #565853;
+  font-size: 0.65em;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  transition: background 0.24s;
+}
+.feature-tab[aria-pressed='true'] small,
+.feature-tab:hover small {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+.feature-tab[aria-pressed='true'] b {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+.page-lab #live-example {
+  min-height: 0;
+}
+/* Reserve the first panel while the visitor's local calendar is being built. */
+@media (scripting: enabled) {
+  .page-lab #live-example:empty {
+    min-height: clamp(500px, 36vw, 690px);
+  }
+}
+@media (scripting: enabled) and (max-width: 760px) {
+  .page-lab #live-example:empty {
+    min-height: 810px;
+  }
+}
+.calendar {
+  --cell: clamp(41px, 3.4vw, 68px);
+  border-radius: clamp(16px, 1.6vw, 32px);
+  padding: clamp(24px, 3vw, 65px);
+  background: var(--ink);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.calendar strong {
+  font-size: clamp(28px, 2.6vw, 48px);
+  letter-spacing: -0.065em;
+}
+.calendar .spread {
+  color: var(--green);
+  line-height: 1;
+  border-bottom: 1px solid #444743;
+  padding-bottom: 1em;
+}
+.calendar .spread span {
+  font-size: 0.72em;
+  letter-spacing: 0.1em;
+}
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em 0;
+  text-align: center;
+}
+.month b {
+  font-weight: 500;
+  font-size: clamp(18px, 1.55vw, 30px);
+}
+.month button {
+  font-size: 1.3em;
+  height: 44px;
+  min-width: 44px;
+  text-align: center;
+}
+.month button:hover {
+  color: var(--green);
+}
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+}
+.week {
+  font-size: clamp(11px, 1vw, 18px);
+  color: #c8cbc3;
+  margin-bottom: 0.8em;
+  overflow-wrap: anywhere;
+}
+.days {
+  row-gap: 3px;
+  grid-auto-rows: var(--cell);
+  min-height: calc(5 * var(--cell) + 12px);
+}
+.days button {
+  height: var(--cell);
+  width: min(100%, var(--cell));
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  font-size: clamp(16px, 1.34vw, 24px);
+}
+.days button:disabled {
+  opacity: 1;
+  color: #868882;
+}
+.days button:hover:enabled {
+  border-color: var(--green);
+}
+.days button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--green);
+}
+.calendar :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 0;
+}
+.reserve fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+}
+.reserve fieldset > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.reserve legend {
+  padding: 0;
+}
+.reserve input[type='date'],
+.reserve fieldset > div {
+  margin-top: 2px;
+}
+.reserve fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+.reserve input[type='radio'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.reserve label span,
+.play-rates button {
+  justify-content: center;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b8bab3;
+  border-radius: 11px;
+  height: 44px;
+}
+.reserve :checked + span,
+.play-rates button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--green);
+}
+.reserve :focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.reserve .pill,
+.review .pill {
+  justify-content: center;
+  padding: 0.9em 1.5em;
+  white-space: normal;
+}
+.book-result .pill {
+  margin: 0.8em 0.5em 0.8em 0;
+}
+.book-result a {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+}
+.success {
+  background: var(--green);
+  padding: 1.4em;
+  border-radius: 14px;
+}
+.review {
+  border-block: 1px solid var(--rule);
+  padding: 1em 0;
+}
+.review p {
+  white-space: pre-line;
+}
+.review .under {
+  border: 0;
+  margin-left: 0.35em;
+}
+.demo-prices {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: end;
+  overflow-wrap: anywhere;
+}
+.demo-prices input:disabled {
+  background: #eeefe9;
+  cursor: not-allowed;
+}
+.cart-sum,
+.review,
+.receipt {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cart-sum {
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.play-rates,
+.flow-shortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+.play-rates {
+  margin: 1em 0;
+}
+.play-rates button {
+  min-width: 48px;
+  padding: 0 0.5em;
+}
+.play-rates span {
+  overflow-wrap: anywhere;
+}
+.tool-suite {
+  padding-block: clamp(48px, 7vw, 130px) 3em;
+}
+.tool-suite h2 {
+  font-size: clamp(32px, 3.8vw, 65px);
+  margin-bottom: 0.9em;
+}
+.demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 64px);
+}
+.demos > div {
+  position: relative;
+}
+.demos .cover {
+  cursor: pointer;
+  width: 100%;
+  border-radius: 1em;
+}
+.demos h3 {
+  margin: 0.65em 0 0.4em;
+}
+.demos h3 button {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.demos h3 button .arrow {
+  flex: none;
+}
+.demos .sprint p {
+  font-size: 2.5cqw;
+  margin: 0;
+}
+
+.flow-shortcuts {
+  border-top: 1px solid var(--rule);
+  padding: 2em 0 4em;
+  gap: 1em 2em;
+}
+.flow-shortcuts a {
+  white-space: normal;
+  min-height: 44px;
+}
+@media (max-width: 960px) {
+  .page-lab .intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .page-lab .intro p {
+    max-width: 40em;
+  }
+  .calendar {
+    padding: 20px;
+  }
+  .demos {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .page-lab .intro {
+    padding-block: 28px 22px;
+  }
+  .page-lab .intro h1 {
+    font-size: clamp(32px, 8.5vw, 56px);
+  }
+  #feature-switch {
+    gap: 0 1.05em;
+    padding: 8px 0;
+  }
+  .feature-tab {
+    font-size: 15px;
+    gap: 0.4em;
+  }
+  .calendar {
+    --cell: clamp(36px, 10.8vw, 48px);
+    padding: 18px clamp(10px, 4vw, 24px);
+  }
+  .month {
+    padding: 0.3em 0;
+  }
+  .week {
+    margin-bottom: 0.45em;
+    font-size: 10px;
+  }
+  .calendar .spread {
+    padding-bottom: 0.8em;
+  }
+  .demos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2em;
+  }
+  .tool-suite h2 {
+    line-height: 1.14;
+  }
+}
+@media (scripting: none) {
+  #feature-switch,
+  .tool-suite,
+  .flow-shortcuts a[href$='#compare-plans'] {
+    display: none;
+  }
+}

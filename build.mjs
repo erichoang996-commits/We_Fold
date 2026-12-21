@@ -1,12 +1,13 @@
 import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
 import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
-import { cover, experiments } from './src/gallery.mjs'
+import { featurePage, featureCopy } from './src/features.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
 import { openingPrint, portfolio, portfolioLabels, portfolioSection } from './src/portfolio.mjs'
 import { homeSections, ribbon } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
-import { consultation, comparePlans, siteCase, selfCheck } from './src/consultation.mjs'
+import { consultation, comparePlans, siteCase } from './src/consultation.mjs'
+import { selfCheck } from './src/self-check.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
@@ -51,7 +52,7 @@ const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
 for (const folder of ['flags', 'portfolio', 'thumbs'])
   cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
-for (const file of ['home.css', 'portfolio.css', 'portfolio.js'])
+for (const file of ['home.css', 'portfolio.css', 'portfolio.js', 'features.css'])
   copyFileSync('src/' + file, dataDir + '/' + file)
 save(
   'home.js',
@@ -84,17 +85,18 @@ for (const file of [
 ])
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
 const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
+save('features.js', bundle(['src/gallery.mjs', 'src/features.js']))
 save('quote.js', bundle(['src/inquiry.mjs', 'src/quotation.js', 'src/pdf.js']))
 save(
   'site.js',
   bundle([
     'pricing.mjs',
-    'src/gallery.mjs',
     'src/showcase-ui.js',
     'src/motion.js',
     'src/translate-options.js',
     'src/language-menu.js',
     'src/currency.js',
+    'src/self-check.js',
     'site.js',
   ]),
 )
@@ -104,7 +106,8 @@ for (const lang of langs)
       root = '../'.repeat(dir.split('/').length - 1) || './'
     const d = consultation(lang)
     const t = { ...copy[lang], ...billingText(lang) }
-    if (page === 'home' || page === 'work') Object.assign(t, demoLabels(lang))
+    if (['home', 'work', 'studio', 'lab', 'services'].includes(page)) Object.assign(t, demoLabels(lang))
+    if (page === 'lab') Object.assign(t, featureCopy(lang))
     for (const key of inactiveServices) {
       delete t[key]
       delete t[key + 'D']
@@ -305,7 +308,6 @@ for (const lang of langs)
         <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
         <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
       </aside><pre id="print-quote"></pre></div>`
-    const lab = `<section class="wrap block demos">${experiments.map((key, i) => `<div><div aria-hidden="true">${cover(key, t, root)}</div><div><small>/ ${twoDigits(i + 1)}</small><h2>${t[key]}</h2><p>${t[key + 'D']}</p><button class="pill ink" data-demo="${key}">${t.tryIt}${arrow()}</button></div></div>`).join('')}</section>`
     const guide = page === 'home' || page === 'studio' ? growthGuide(lang, t, link, arrow) : ''
     const redesign = `<section id="about" class="wrap block" aria-labelledby="redesign">
       <div class="feature">
@@ -378,7 +380,7 @@ for (const lang of langs)
       privacy: client.privacy,
       pricing,
       quote,
-      lab,
+      lab: page === 'lab' ? featurePage({ ...guideTools, root }) : '',
       studio:
         '<div class="wrap">' +
         client.links +
@@ -440,11 +442,13 @@ for (const lang of langs)
         ? `<link rel="stylesheet" href="${root}portfolio.css"><script defer src="${root}portfolio.js"></script>`
         : page === 'home'
           ? `<link rel="stylesheet" href="${root}home.css"><script defer src="${root}home.js"></script>`
-          : page === 'studio'
-            ? `<script defer src="${root}sculpture.js"></script>`
-            : page === 'quote'
-              ? `<script defer src="${root}quote.js"></script>`
-              : '',
+          : page === 'lab'
+            ? `<link rel="stylesheet" href="${root}features.css"><script defer src="${root}features.js"></script>`
+            : page === 'studio'
+              ? `<script defer src="${root}sculpture.js"></script>`
+              : page === 'quote'
+                ? `<script defer src="${root}quote.js"></script>`
+                : '',
       state: JSON.stringify({
         t,
         root,

@@ -161,22 +161,6 @@ if (comparison) {
   updateComparison()
 }
 installMotion()
-const check = $('#self-check')
-if (check) {
-  const answers = $$('#self-check input')
-  const advice = $$('#self-check [data-advice]')
-  function recommend() {
-    const missing = answers.findIndex((answer) => !answer.checked)
-    check.querySelector('output').textContent =
-      answers.filter((answer) => answer.checked).length + ' / ' + answers.length
-    advice.forEach((panel, i) => {
-      panel.hidden = i !== (missing < 0 ? answers.length : missing)
-    })
-  }
-  check.addEventListener('change', recommend)
-  recommend()
-}
-
 const comparePlans = $('#compare-plans')
 if (comparePlans) {
   const choices = $$('.choose-pair select')
@@ -196,9 +180,7 @@ if (comparePlans) {
 }
 
 function openLinkedTool() {
-  for (const tool of [check, comparePlans]) {
-    if (tool && location.hash === '#' + tool.id) tool.open = true
-  }
+  if (comparePlans && location.hash === '#compare-plans') comparePlans.open = true
 }
 openLinkedTool()
 addEventListener('hashchange', openLinkedTool)
@@ -247,6 +229,7 @@ modal.addEventListener('close', () => {
   // A second sample can open before the previous close event is delivered.
   if (!modal.open) detail.replaceChildren()
 })
+if ($('#self-check')) installSelfCheck($('#self-check'), modal, detail)
 function openDemo(button) {
   const key = button.dataset.demo
   if (button.classList.contains('project')) showExample(button, detail)
@@ -254,137 +237,8 @@ function openDemo(button) {
   modal.showModal()
   modal.scrollTop = 0
 }
-function openExperiment(key) {
-  if (!experiments.includes(key)) return
-  const name = t[key]
-  const resource =
-    key === 'kinetic'
-      ? `<video src="${asset('fold.mp4')}" poster="${asset('poster.webp')}" muted playsinline loop controls ${reduced ? '' : 'autoplay'}></video>`
-      : ''
-  const service = key === 'book' ? 'scheduling' : 'web'
-  detail.innerHTML = `<h2 id="title">${name}</h2><p>${t[key + 'D'] || ''}</p>${resource}<div id="demo"></div>
-    <a class="under follow" href="${quote}?add=${service}">${t.project} ↗</a>`
-  if (key === 'poster') editPoster()
-  if (key === 'planner') planner()
-  if (key === 'book') booking()
-}
-$$('[data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn)))
-if ($('#live-example')) installTryout()
-function editPoster() {
-  const colors = ['#ff562c', '#a3ff19', '#93b2ff', '#e7d9bd']
-  let color = colors[0]
-  $('#demo').innerHTML = `<div class="editor"><div id="art"></div><div>
-    <label>${t.headline}<input maxlength="14" value="Forma"></label>${t.color}
-    <div class="swatches">${colors.map((c) => `<button aria-label="${t.color} ${c}" style="background:${c}"></button>`).join('')}</div>
-    <a download="KitaFold.svg" class="pill ink">${t.download} ↓</a></div></div>`
-  function update() {
-    const svg = poster($('.editor input').value.trim() || 'Forma', color)
-    $('#art').innerHTML = svg
-    $('.editor a').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
-    $$('.swatches button').forEach((b, i) => b.setAttribute('aria-pressed', color === colors[i]))
-  }
-  $$('.swatches button').forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        color = colors[i]
-        update()
-      }),
-  )
-  $('.editor input').oninput = update
-  update()
-}
-function planner() {
-  let items = [
-      { name: t.web, col: 0 },
-      { name: t.seo, col: 1 },
-      { name: t.pages, col: 2 },
-    ],
-    drag = null
-  $('#demo').innerHTML =
-    `<form class="new-task"><input aria-label="${t.task}" placeholder="${t.task}" required maxlength="48"><button class="pill ink">+ ${t.add}</button></form><progress aria-label="${t.done}" max="3" value="1"></progress><div class="board"></div>`
-  function render() {
-    $('progress').max = items.length || 1
-    $('progress').value = items.filter((item) => item.col === 2).length
-    $('.board').innerHTML = [t.todo, t.doing, t.done]
-      .map((s, i) => `<article>${s} (${items.filter((item) => item.col === i).length})</article>`)
-      .join('')
-    const columns = $$('.board article')
-    columns.forEach((c, i) => {
-      c.ondragover = (e) => {
-        e.preventDefault()
-        c.classList.add('over')
-      }
-      c.ondragleave = () => c.classList.remove('over')
-      c.ondrop = (e) => {
-        e.preventDefault()
-        if (drag) {
-          drag.col = i
-          drag = null
-          render()
-        }
-      }
-    })
-    items.forEach((item) => {
-      const node = document.createElement('div')
-      node.className = 'task'
-      node.draggable = true
-      node.ondragstart = () => (drag = item)
-      node.ondragend = () => {
-        drag = null
-        columns.forEach((c) => c.classList.remove('over'))
-      }
-      node.textContent = item.name
-      const line = document.createElement('div')
-      line.className = 'spread'
-      ;[-1, 0, 1].forEach((step, i) => {
-        const b = document.createElement('button')
-        b.textContent = ['←', '×', '→'][i]
-        b.setAttribute('aria-label', [t.back, t.remove, t.next][i] + ' ' + item.name)
-        b.disabled = item.col + step < 0 || item.col + step > 2
-        b.onclick = () => {
-          if (step) item.col += step
-          else items = items.filter((it) => it !== item)
-          render()
-        }
-        line.append(b)
-      })
-      node.append(line)
-      columns[item.col].append(node)
-    })
-  }
-  $('.new-task').onsubmit = (e) => {
-    e.preventDefault()
-    const input = $('.new-task input')
-    if (input.value.trim()) items.push({ name: input.value.trim(), col: 0 })
-    input.value = ''
-    render()
-  }
-  render()
-}
-function booking() {
-  const day = new Date()
-  day.setDate(day.getDate() + 1)
-  const min = [
-    day.getFullYear(),
-    String(day.getMonth() + 1).padStart(2, '0'),
-    String(day.getDate()).padStart(2, '0'),
-  ].join('-')
-  function edit(date = min, time = '10:00') {
-    $('#demo').innerHTML =
-      `<form class="reserve"><label>${t.date}<input type="date" required min="${min}" value="${date}"></label>
-      <label>${t.time}<select>${['10:00', '12:00', '14:00', '16:00'].map((h) => `<option ${time === h ? 'selected' : ''}>${h}</option>`).join('')}</select></label>
-      <button class="pill ink">${t.confirm} ↗</button></form>`
-    $('.reserve').onsubmit = (e) => {
-      e.preventDefault()
-      const d = $('.reserve input').value,
-        h = $('.reserve select').value
-      $('#demo').innerHTML = `<div class="success">✓ ${t.booked} · ${d} · ${h}</div>
-      <button id="change" class="pill ink">${t.change}</button> <button id="cancel" class="pill outline">${t.cancel}</button>`
-      $('#change').onclick = () => edit(d, h)
-      $('#cancel').onclick = () => edit()
-    }
-  }
-  edit()
-}
+$$('.project[data-demo],.demos [data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn)))
 const fx = installCurrency()
+if ($('#feature-switch')) installFeatures()
+else if ($('#live-example')) installTryout()
 if ($('#result')) installQuotation(fx)

@@ -39,12 +39,15 @@ with sync_playwright() as pw:
             if problems: errors.append((lang, w, problems))
         tab.set_viewport_size(dict(width=320,height=640))
         tab.goto(site+'services/#self-check')
-        for i, key in enumerate(['audit','seo','tracking','maintenance']):
-            item=tab.locator('[data-advice]:visible')
-            assert item.get_attribute('data-advice') == key and item.locator('p').inner_text()
-            assert item.locator('a').get_attribute('href').endswith('#service-'+key)
-            assert tab.inner_text('.check-grid output')==f'{i} / 3'
-            if i < 3: tab.locator('.check-grid input').nth(i).check()
+        # Choose the last topic first. The old widget only reacted to the first missing answer.
+        row = tab.locator('[data-issue=track]')
+        row.locator('summary').click()
+        assert row.locator('.issue-tip').is_visible()
+        row.locator('[data-answer=no]').click()
+        assert row.locator('[data-route=no]').is_visible()
+        assert row.locator('[data-count]').inner_text()=='1'
+        assert row.locator('.under').get_attribute('href').endswith('#service-tracking')
+        row.locator('[data-clear]').click()
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
         tab.goto(site)
         tab.click('.hero-links a[href$="#compare-plans"]')
