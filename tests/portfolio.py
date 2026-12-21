@@ -16,26 +16,27 @@ with sync_playwright() as pw:
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang)
         link = tab.locator('.hero-links a[href$="work/index.html"]')
-        assert link.locator('b').inner_text() == '24'
+        assert link.locator('b').inner_text() == '22'
         link.click()
         tab.wait_for_url(base + lang + 'work/index.html')
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
-        assert tab.locator('.website img[loading=lazy]').count() == 22
+        assert tab.locator('.website img[loading=lazy]').count() == 20
+        assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 23)]
         assert tab.locator('.website img').evaluate_all("""images=>Promise.all(images.map(async img=>{
             img.loading='eager'
             await img.decode()
             return img.naturalWidth===+img.getAttribute('width') &&
                    img.naturalHeight===+img.getAttribute('height')
-        })).then(values=>values.length===24 && values.every(Boolean))""")
+        })).then(values=>values.length===22 && values.every(Boolean))""")
         assert tab.locator('.website[data-kind=demo] .website-no').all_inner_texts() == [
             '02', '03', '04', '05', '06', '08', '09']
         assert tab.locator('.website[data-kind=demo] small').all_inner_texts() == ['DEMO'] * 7
         assert tab.locator('.website[data-kind=reference] small').all_inner_texts() == [
-            tab.inner_text('[data-sector=reference]')] * 17
+            tab.inner_text('[data-sector=reference]')] * 15
         visible = tab.locator('.website:visible')
         query = tab.locator('.find-website input')
-        for sector, count in [('reference', 17), ('retail', 4), ('lifestyle', 5), ('business', 4),
-                              ('travel', 5), ('food', 3), ('health', 3), ('demo', 7), ('all', 24)]:
+        for sector, count in [('reference', 15), ('retail', 4), ('lifestyle', 5), ('business', 4),
+                              ('travel', 3), ('food', 3), ('health', 3), ('demo', 7), ('all', 22)]:
             tab.click(f'[data-sector={sector}]')
             assert visible.count() == count, (sector, visible.count())
             assert int(tab.inner_text('.find-website output b')) == count
@@ -45,7 +46,7 @@ with sync_playwright() as pw:
         tab.click('[data-sector=demo]')
         assert not visible.count() and tab.is_visible('.work-empty')
         tab.click('.work-empty button')
-        assert visible.count() == 24 and query.evaluate('el=>el===document.activeElement')
+        assert visible.count() == 22 and query.evaluate('el=>el===document.activeElement')
         query.fill('kennykitchendemo.cfd')
         assert visible.locator('bdi').inner_text() == 'KENNY KITCHEN'
         query.fill('')
@@ -69,6 +70,6 @@ with sync_playwright() as pw:
         tab.context.close()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(base + 'work/')
-    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 24
+    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 22
     browser.close()
 assert not errors, errors

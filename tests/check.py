@@ -12,7 +12,8 @@ assert len(set(urls))==len(languages)*len(routes)
 portfolio=json.loads(check_output(['node','--input-type=module','-e',
     "import {portfolio} from './src/portfolio.mjs';console.log(JSON.stringify(portfolio))"]))
 external=[e['url'] for e in portfolio]
-assert len(set(external))==24
+assert len(set(external))==22
+assert {file.name for file in (root/'assets/portfolio').glob('*.webp')}=={e['cover'] for e in portfolio}
 titles,descriptions=set(),set()
 errors=[]
 with sync_playwright() as p:
@@ -50,10 +51,9 @@ with sync_playwright() as p:
                 links=t.locator('.website a[target="_blank"][rel~="noopener"][rel~="noreferrer"]')
                 assert links.evaluate_all('els=>els.map(el=>el.getAttribute("href"))')==external
                 assert t.locator('.website[data-kind=demo]').count()==7
-                assert t.locator('.website[data-kind=reference]').count()==17
+                assert t.locator('.website[data-kind=reference]').count()==15
                 images=t.locator('.website img').evaluate_all('els=>els.map(el=>el.src)')
                 assert images==[site+'assets/portfolio/'+e['cover'] for e in portfolio]
-                assert all((root/'assets/portfolio'/e['cover']).is_file() for e in portfolio)
             for raw,href in t.locator('a[href]').evaluate_all('els=>els.map(el=>[el.getAttribute("href"),el.href.split(/[?#]/)[0]])'):
                 if route=='work/' and raw in external:continue
                 if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
