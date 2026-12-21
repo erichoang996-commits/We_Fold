@@ -35,7 +35,7 @@ test('IndexNow prepares a public proof and ignores changes to the embedded marke
     return new Response(null, {status:202})
   })
   assert.deepEqual(result, {count:1,status:202})
-  assert.equal(requests[1], 'https://api.indexnow.org/indexnow')
+  assert.equal(requests[1], 'https://www.bing.com/indexnow')
   write('<meta name="robots" content="noindex,nofollow">', '{}')
   assert.throws(() => prepare(dir), /canonical/)
   map(home + '?ref=draft')

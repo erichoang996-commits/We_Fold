@@ -43,13 +43,17 @@ export async function notify(pages, previous, request = fetch) {
   if (urlList.length > 10000 || !pages[`https://${host}/`]) throw Error('Invalid IndexNow batch')
   const proof = await request(keyLocation, { redirect: 'error', signal: AbortSignal.timeout(15000) })
   if (proof.status !== 200 || (await proof.text()).trim() !== key)
-    throw Error('The live IndexNow verification file did not match')
-  const response = await request('https://api.indexnow.org/indexnow', {
+    throw Error('The live IndexNow verification file did not match (HTTP ' + proof.status + ')')
+  if (request === fetch) console.log('::notice::Verified ' + keyLocation + ' (HTTP 200). Submitting ' + urlList.length + ' URLs to Bing.')
+  const response = await request('https://www.bing.com/indexnow', {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host, key, keyLocation, urlList }),
   })
-  if (![200, 202].includes(response.status)) throw Error('IndexNow HTTP ' + response.status)
+  if (![200, 202].includes(response.status)) {
+    const detail = (await response.text()).replace(/<[^>]*>/g, ' ').replace(/[^a-zA-Z0-9. -]/g, ' ').replace(/ +/g, ' ').trim()
+    throw Error('Bing IndexNow HTTP ' + response.status + ' ' + detail.slice(0, 200))
+  }
   return { count: urlList.length, status: response.status }
 }
 
@@ -63,7 +67,11 @@ if (process.argv[1] === import.meta.filename) {
       env.GITHUB_REF === 'refs/heads/main' && env.KITAFOLD_INDEXNOW === 'true') {
     const pages = JSON.parse(env.INDEXNOW_PAGES)
     const previous = existsSync(cache) ? JSON.parse(readFileSync(cache, 'utf8')) : {}
-    const { count, status } = await notify(pages, previous)
+    const { count, status } = await notify(pages, previous).catch(error => {
+      const cause = error.cause?.code || error.cause?.message || ''
+      console.error('::error::' + error.message + ' ' + cause)
+      throw error
+    })
     if (count) {
       mkdirSync('.cache', { recursive: true })
       writeFileSync(cache, JSON.stringify(pages))
