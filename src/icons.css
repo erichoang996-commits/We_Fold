@@ -1,0 +1,74 @@
+.kf-icon {
+  display: block;
+  flex: none;
+  width: 1.23em;
+  height: 1.23em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+header .pill .kf-icon {
+  width: max(18px, 1.17em);
+  height: max(18px, 1.17em);
+}
+#nav .kf-icon {
+  display: none;
+}
+#nav.open a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  overflow-wrap: anywhere;
+}
+#nav.open .kf-icon {
+  display: block;
+  width: 0.92em;
+  height: 0.92em;
+  stroke-width: 1.5;
+  color: var(--green);
+}
+.hero-links b .kf-icon {
+  width: 0.86em;
+  height: 0.86em;
+}
+.hero-actions .kf-icon,
+.disciplines .kf-icon,
+.page-home :is(.specialty-links, .offerings) .kf-icon {
+  color: var(--green);
+}
+.price-section h2 .kf-icon,
+.extras-title .kf-icon,
+.page-services .goal-choices .kf-icon {
+  padding: 0.23em;
+  border-radius: 50%;
+  width: 1.48em;
+  height: 1.48em;
+  background: var(--green);
+  color: var(--ink);
+}
+.page-services .goal-choices [aria-pressed='false'] .kf-icon {
+  background: transparent;
+  color: inherit;
+}
+.extras-title, .quote-actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.quote-actions button {
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(a, button) > .kf-icon,
+  .hero-links .kf-icon {
+    transition: transform 0.35s var(--ease);
+  }
+  :is(a, button:enabled):is(:hover, :focus-visible) > .kf-icon,
+  .hero-links a:is(:hover, :focus-visible) .kf-icon {
+    transform: translateY(-0.09em) rotate(-6deg);
+  }
+}

@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs'
 import { serviceCopy, specialties } from './service-copy.mjs'
 
 // Keep the navigation short. Search titles can explain what people will find.
@@ -74,7 +75,7 @@ export function discover({lang,page,t,c,words,directory}) {
 
 export const serviceLinks = ({lang,link,arrow}, except) =>
   `<div class="specialty-links">${Object.keys(specialties).filter(key=>key!==except).map(key=>
-    `<a class="under" href="${link(key)}">${serviceCopy[lang][key].title}${arrow()}</a>`).join('')}</div>`
+    `<a class="under" href="${link(key)}">${icon(specialties[key].demo === 'business' ? 'web' : specialties[key].demo)}${serviceCopy[lang][key].title}${arrow()}</a>`).join('')}</div>`
 
 export function servicePage(tools, page, detail, words, price, marketNote) {
   const {link,arrow,t} = tools

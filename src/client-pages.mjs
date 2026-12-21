@@ -1,15 +1,16 @@
+import { icon } from './icons.mjs'
 // Render these blocks at build time. All quotes and currency controls use the main catalogue.
 export function clientPages({ analytics, t, c, price, link, arrow, root, contact, words, provider, home }) {
   const quick = (page, label, extra = '') =>
     `<a class="under" href="${link(page)}${extra}">${label}${arrow()}</a>`
   const select = (k) => quick('quote', t.quote, '?add=' + k)
-  const email = `<a class="under" href="mailto:${contact.email}">${contact.email}${arrow()}</a>`
+  const email = `<a class="under" href="mailto:${contact.email}">${icon('mail')}${contact.email}</a>`
   const links = `<div class="journey-links">${['process', 'faq', 'contact'].map((p) => quick(p, c[p + 'Title'])).join('')}${quick('consultation', words.consultation.title)}</div>`
   const goals = ['business', 'shop', 'landing', 'seo']
   const finder = `<section class="finder wrap" id="find" aria-labelledby="goal-heading">
       <div><h2 id="goal-heading">${c.goal}</h2>
         <div class="goal-choices" role="group" aria-labelledby="goal-heading">
-        ${goals.map((k, i) => `<button data-goal="${k}" aria-pressed="${i === 0}" aria-controls="goal-${k}">${c.targets[i]}</button>`).join('')}</div>
+        ${goals.map((k, i) => `<button data-goal="${k}" aria-pressed="${i === 0}" aria-controls="goal-${k}">${icon(k === 'business' ? 'contact' : k)}${c.targets[i]}</button>`).join('')}</div>
       </div>
       ${home ? `<div class="goal-visual art-business" aria-hidden="true"></div>` : ''}
       <div class="goal-result dark" aria-live="polite">
@@ -67,7 +68,7 @@ export function clientPages({ analytics, t, c, price, link, arrow, root, contact
     <div class="reach-photo"><img src="${root}assets/eric.webp" width="1672" height="941" alt="" fetchpriority="high"><span>Eric <i>·</i> KitaFold</span></div>
     <div class="reach-info">
       <h2>${t.contact}</h2>
-      <a class="pill lime" href="https://wa.me/${contact.whatsapp}" rel="noopener noreferrer" target="_blank">WhatsApp ${arrow()}</a>
+      <a class="pill lime" href="https://wa.me/${contact.whatsapp}" rel="noopener noreferrer" target="_blank">${icon('whatsapp')}WhatsApp</a>
       <p>+${contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')}</p>${email}
       <div class="reach-quote">${quick('consultation', words.consultation.title)}${quick('meeting', words.meeting.title)}</div>
       <div class="reach-quote">${quick('quote', t.quote)}${quick('process', c.processTitle)}</div>

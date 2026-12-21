@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs'
 // Repeated lettering is decorative. Only the first label is a heading.
 export function ribbon(label, arrow, heading = 'h2') {
   const letters = (hidden) => `<span${hidden ? ' aria-hidden="true"' : ''}>${label} ${arrow()}</span>`
@@ -35,13 +36,13 @@ export function homeSections({
           <p>${d.pitch}</p>
           <div class="hero-actions">
             ${btn('quote', t.quote, 'lime')}
-            <a class="under" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp ${arrow()}</a>
+            <a class="under" href="${wa}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a>
           </div>
         </div>
         <div class="hero-links">
-          <a href="${link('pricing')}#compare-plans"><b>${number(packages.length)}</b>${d.compare}</a>
-          <a href="${link('work')}"><b>${number(portfolioCount)}</b>${t.work}</a>
-          <a href="#projects"><b>${number(Object.keys(examples).length)}</b>${t.view}</a>
+          <a href="${link('pricing')}#compare-plans"><b>${icon('compare')}${number(packages.length)}</b>${d.compare}</a>
+          <a href="${link('work')}"><b>${icon('work')}${number(portfolioCount)}</b>${t.work}</a>
+          <a href="#projects"><b>${icon('lab')}${number(Object.keys(examples).length)}</b>${t.view}</a>
         </div>
       </div>
       <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${t.workTitle}">
@@ -74,7 +75,7 @@ export function homeSections({
         <small class="eyebrow">${t.studio} ${arrow()}</small>
         <h2>${t.studioTitle}</h2>
         <p>${t.studioIntro}</p>
-        <div class="disciplines">${['web', 'seo'].map((k) => `<a href="${link('quote')}?add=${k}">${t[k]} ${arrow()}</a>`).join('')}</div>
+        <div class="disciplines">${['web', 'seo'].map((k) => `<a href="${link('quote')}?add=${k}">${icon(k)}${t[k]} ${arrow()}</a>`).join('')}</div>
         <div class="bio-links">${btn('studio', t.moreAbout, 'outline')}
           <a class="under" href="${link('studio')}#kitafold">${d.caseTitle}${arrow()}</a>
         </div>

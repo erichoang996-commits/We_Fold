@@ -1,3 +1,4 @@
+import { icon } from './src/icons.mjs'
 import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
 import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
@@ -72,7 +73,7 @@ save(
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
 )
 copyFileSync('sculpture.js', dataDir + '/sculpture.js')
-save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css', 'src/analytics.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
+save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css', 'src/analytics.css', 'src/icons.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
 for (const file of [
   'LICENSE',
   'thai.woff2',
@@ -99,6 +100,9 @@ for (const file of [
   ...[0, 1, 2].map((i) => 'fold-' + i + '.webp'),
 ])
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
+// Use the same K artwork as the header, with contrast on light and dark tabs.
+const mark = readFileSync('assets/k.svg', 'utf8').replace('<svg ', '<svg x="11" y="13" width="42" height="38" ')
+save('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#a3ff19"/>${mark}</svg>`)
 const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
 save('features.js', bundle(['src/gallery.mjs', 'src/features.js']))
 save('connect.js', bundle(['src/inquiry.mjs', 'src/connect.js']))
@@ -147,18 +151,18 @@ for (const lang of langs)
     <nav id="nav">${[...primary, 'process', 'faq', 'contact']
       .map(
         (p) =>
-          `<a ${primary.includes(p) ? '' : 'class="secondary-nav"'} href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${clientRoutes.includes(p) ? c[p + 'Title'] : t[p]}</a>`,
+          `<a ${primary.includes(p) ? '' : 'class="secondary-nav"'} href="${link(p)}" ${p === page ? 'aria-current="page"' : ''}>${icon(p)}${clientRoutes.includes(p) ? c[p + 'Title'] : t[p]}</a>`,
       )
       .join(
         '',
-      )}${page === 'home' ? `<a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}</nav>
+      )}${page === 'home' ? `<a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a>` : ''}</nav>
     <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
     <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
       <div class="currency-panel"><div class="spread"><strong>${t.currency}</strong><button data-info aria-label="${t.info}">ⓘ</button></div>
       <input type="search" aria-label="${t.searchFx}" placeholder="${t.searchFx}" autocomplete="off" spellcheck="false">
       <div id="fx-list"></div><small class="market-status"></small></div>
     </details>
-    ${btn('quote', t.talk, 'lime')}<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
+    <a class="pill lime" aria-label="${t.talk}" href="${link('quote')}">${icon('quote')}${t.talk}</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
  </header>`
     const profile = `<section class="wrap intro profile">
       <div>
@@ -248,7 +252,7 @@ for (const lang of langs)
     const items = (home ? ['web', 'shop', 'landing', 'seo'] : coreServices)
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${twoDigits(i + 1)} ${arrow()}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
       )
       .join('')
     const serviceList = home
@@ -279,7 +283,7 @@ for (const lang of langs)
         .join('')
     const groupedRows = () =>
       sections.map(([name, keys]) =>
-        `<section class="price-section" data-price-group="${name}"><h2>${t[name]}</h2>${rows(keys, name)}</section>`
+        `<section class="price-section" data-price-group="${name}"><h2>${icon(name === 'compare' ? 'web' : name)}${t[name]}</h2>${rows(keys, name)}</section>`
       ).join('')
     const categoryFilters = () =>
       filters(['once', 'monthly', 'compare', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
@@ -328,11 +332,11 @@ for (const lang of langs)
       </div>
       <div id="extra-services">${step(2, t.chooseExtras)}
         ${jumpLinks([['animation-options', 'animationOptions'], ['monthly-options', 'monthly'], ['motion-support', 'motionSupport']])}
-        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${t.once}</h3>${rows(standardExtras)}
-        <h3 id="animation-options" class="extras-title">${t.animationOptions}</h3>${rows(motionExtras)}
-        <h3 id="monthly-options" class="extras-title">${t.monthly}</h3>${rows(['seo'])}
+        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${icon('addons')}${t.once}</h3>${rows(standardExtras)}
+        <h3 id="animation-options" class="extras-title">${icon('animationOptions')}${t.animationOptions}</h3>${rows(motionExtras)}
+        <h3 id="monthly-options" class="extras-title">${icon('monthly')}${t.monthly}</h3>${rows(['seo'])}
         <p class="plan-note">${t.careTerms}</p>${rows(standardCarePlans)}
-        <h3 id="motion-support" class="extras-title">${t.motionSupport}</h3>${rows(motionCarePlans)}</fieldset>
+        <h3 id="motion-support" class="extras-title">${icon('motionSupport')}${t.motionSupport}</h3>${rows(motionCarePlans)}</fieldset>
         <button class="under proceed" data-step="brief" disabled>${t.nextStep} · ${t.briefTitle} ${arrow('down')}</button>
       </div>
       <div id="brief">${step(3, t.briefTitle)}
@@ -350,9 +354,10 @@ for (const lang of langs)
       <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
         <div id="result" aria-live="polite"></div>
         <button class="pill lime" id="final">${t.review} ${arrow()}</button>
-        <button id="send" type="button" disabled class="pill">${t.send}${arrow()}</button>
+        <button id="send" type="button" disabled class="pill">${config.whatsapp ? icon('whatsapp') : ''}${t.send}${arrow()}</button>
         <small>${config.whatsapp ? t.manualBrief : config.inquiry || demo ? '' : t.chooser}</small>
-        <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
+        <div class="quote-actions">${['copy', 'pdf', 'print', 'save', 'history'].map(key =>
+          `<button id="${key === 'save' ? 'save-quote' : key}">${icon(key)}<span>${t[key]}</span></button>`).join('')}</div>
         <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
       </aside><pre id="print-quote"></pre></div>`
     const guide = page === 'home' || page === 'studio' ? growthGuide(lang, t, link, arrow) : ''
@@ -444,7 +449,7 @@ for (const lang of langs)
     }[page]
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
-    ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">WhatsApp ${arrow()}</a></div>` : ''}
+    ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${icon('mail')}${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">${icon('whatsapp')}WhatsApp</a></div>` : ''}
     <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}${analytics.settings}</div>
     <div class="footer-links connect-footer">${['consultation','meeting','partners','join','referral'].map((key) => `<a href="${link(key)}">${words[key].title} ${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>

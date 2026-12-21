@@ -67,4 +67,4 @@ function render(ready){
 onhashchange=draw
 render()
 </script></body></html>"""
-Path(sys.argv[1]).write_text(doc.replace('PREVIEW_ICON',assets['k.svg'][1]).replace('START_ROUTE',json.dumps(sys.argv[3] if len(sys.argv)>3 else 'index.html').replace('<',r'\u003c')).replace('DATA_HERE',data)+'\n<!--'+license+'-->')
+Path(sys.argv[1]).write_text(doc.replace('PREVIEW_ICON',assets['favicon.svg'][1]).replace('START_ROUTE',json.dumps(sys.argv[3] if len(sys.argv)>3 else 'index.html').replace('<',r'\u003c')).replace('DATA_HERE',data)+'\n<!--'+license+'-->')

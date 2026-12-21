@@ -1,6 +1,7 @@
 function installQuotation(fx) {
   const prefix = config.demo ? 'kf-demo-' : 'kf-'
   const note = $('#brief-note')
+  const copyLabel = $('#copy span') || $('#copy')
   // Resolve only catalogue entries. Never echo arbitrary query text into the brief.
   const stylePanel = $('#chosen-style')
   const findStyle = (key) => references.find((entry) => entry.cover === key + '.webp')
@@ -220,7 +221,7 @@ function installQuotation(fx) {
     showJump()
     $('#fallback').value = current.text
     $('#print-quote').textContent = current.text
-    $('#copy').textContent = t.copy
+    copyLabel.textContent = t.copy
     for (const id of ['copy', 'print', 'pdf', 'final', 'save-quote'])
       $('#' + id).disabled = !current.enabled
     $('#history').disabled = !saved.length
@@ -284,7 +285,7 @@ function installQuotation(fx) {
     const { text } = snapshot()
     try {
       await navigator.clipboard.writeText(text)
-      $('#copy').textContent = t.copied
+      copyLabel.textContent = t.copied
     } catch {
       $('#fallback').value = text
       $('#fallback').hidden = false

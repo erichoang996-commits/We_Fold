@@ -420,9 +420,6 @@ summary::-webkit-details-marker {
   }
 }
 @media (max-width: 365px) {
-  header .pill .arrow {
-    display: none;
-  }
   header .actions {
     gap: 0.45em;
   }
@@ -3376,11 +3373,6 @@ aside h2 {
     font-size: 0;
     padding: 0;
   }
-  header .pill .arrow {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-  }
   .langs summary i {
     display: none;
   }
@@ -3949,17 +3941,6 @@ footer .base {
   line-height: 1.35;
   color: #62645d;
 }
-.goal-choices button:before {
-  content: '';
-  border-radius: 50%;
-  width: 0.78em;
-  height: 0.78em;
-  flex-shrink: 0;
-  border: 1px solid #989c91;
-  transition:
-    background 0.25s,
-    border-color 0.25s;
-}
 .goal-choices button:after {
   content: '↗';
   margin-left: auto;
@@ -3971,10 +3952,6 @@ footer .base {
 }
 .goal-choices button[aria-pressed='true'] {
   font-weight: 640;
-}
-.goal-choices button[aria-pressed='true']:before {
-  background: var(--green);
-  border-color: #84cf13;
 }
 .goal-choices button:is([aria-pressed='true'], :hover):after {
   opacity: 1;

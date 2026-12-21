@@ -103,8 +103,11 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         text=subprocess.check_output(['pdftotext',str(file),'-']).decode()
         assert '516.14' in text and '108.00' in text and 'JPY' in text
         p.context.grant_permissions(['clipboard-write','clipboard-read'])
+        assert p.locator('.quote-actions .kf-icon:visible').count() == 5
         p.click('#copy')
         assert '516.14' in p.evaluate('navigator.clipboard.readText()')
+        assert p.is_visible('#copy .kf-icon')
+        assert p.inner_text('#copy span') == p.evaluate("JSON.parse(document.querySelector('#state').textContent).t.copied")
         def change_market(route):
             response=route.fetch()
             body=response.text().replace('"USD":"4.1725"','"USD":"4.25"').replace('"business":35926','"business":35000')

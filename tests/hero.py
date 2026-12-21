@@ -30,8 +30,11 @@ with sync_playwright() as pw:
             panel=page.locator(f'.{label} > div').first.bounding_box()
             assert panel['x'] >= 0 and panel['x']+panel['width'] <= width+1, panel
             page.keyboard.press('Escape')
+        assert page.locator('.hero-links .kf-icon:visible').count() == 3
+        assert not page.locator('.kf-icon:not([aria-hidden=true])').count()
         page.focus('#menu')
         page.keyboard.press('Enter')
+        assert page.locator('#nav .kf-icon:visible').count() == page.locator('#nav a').count()
         assert page.locator('#nav a').first.evaluate('a=>a===document.activeElement')
         page.keyboard.press('Escape')
         assert page.locator('#menu').evaluate('btn=>btn===document.activeElement')
