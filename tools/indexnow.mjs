@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path'
 
 const host = 'kitafold.com'
-const key = 'e8e8b918c7c846729f012e938f917745'
+const key = 'c1d2b96e56f14b58851c34fafe9de9b8'
 const keyLocation = `https://${host}/${key}.txt`
 const cache = '.cache/indexnow.json'
 
@@ -24,7 +24,11 @@ export function prepare(dir) {
     if (pages[url] || !html.includes(`<link rel="canonical" href="${url}">`) ||
         /<meta name="robots" content="[^"]*noindex/i.test(html)) throw Error('Invalid canonical page: ' + url)
     const stable = html.replace(/<script type="application\/json" id="state">.*?<\/script>/s, '')
-    pages[url] = createHash('sha256').update(stable).digest('hex')
+    // Verify a rotated proof with one homepage submission. Other unchanged
+    // URLs retain their fingerprints, including across the first rotation.
+    const fingerprint = createHash('sha256').update(stable)
+    if (url === `https://${host}/`) fingerprint.update(key)
+    pages[url] = fingerprint.digest('hex')
   }
   if (!pages[`https://${host}/`] || Object.keys(pages).length !== xml.split('<url>').length - 1)
     throw Error('Incomplete sitemap')

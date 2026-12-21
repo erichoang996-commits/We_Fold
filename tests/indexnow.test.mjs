@@ -1,12 +1,38 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { test } from 'node:test'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { prepare, notify } from '../tools/indexnow.mjs'
 
 const home = 'https://kitafold.com/'
 const unexpected = async () => assert.fail('No network call expected')
+
+test('rotating the key verifies the homepage once and preserves the rest of the cache', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'kf-key-'))
+  t.after(() => rmSync(dir, {recursive:true, force:true}))
+  const urls = [home, home + 'seo/']
+  const old = {}
+  writeFileSync(join(dir, 'sitemap.xml'), urls.map(url => `<url><loc>${url}</loc></url>`).join(''))
+  for (const url of urls) {
+    const html = `<link rel="canonical" href="${url}">`
+    const folder = join(dir, new URL(url).pathname)
+    mkdirSync(folder, {recursive:true})
+    writeFileSync(join(folder, 'index.html'), html)
+    old[url] = createHash('sha256').update(html).digest('hex')
+  }
+  const pages = prepare(dir)
+  const result = await notify(pages, old, async (url, options) => {
+    if (!options.method) return new Response(readFileSync(join(dir, new URL(url).pathname)))
+    const body = JSON.parse(options.body)
+    assert.deepEqual(body.urlList, [home])
+    assert.equal(readFileSync(join(dir, body.key + '.txt'), 'utf8'), body.key)
+    return new Response(null, {status:200})
+  })
+  assert.deepEqual(result, {count:1, status:200})
+  assert.deepEqual(await notify(prepare(dir), pages, unexpected), {count:0})
+})
 
 test('IndexNow prepares a public proof and ignores changes to the embedded market snapshot', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'kf-indexnow-'))
