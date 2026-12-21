@@ -69,8 +69,10 @@ function installSelfCheck(section, modal, detail) {
     }
     const report = text.join('\n\n')
     // Share only the topics in the optional WhatsApp draft. Keep the full plan local.
-    contact.href =
-      'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(questions.join('\n'))
+    contact.onclick = () => window.open(
+      'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(questions.join('\n')),
+      '_blank', 'noopener,noreferrer',
+    )
     const copy = plan.querySelector('[data-copy]')
     copy.onclick = async () => {
       try {

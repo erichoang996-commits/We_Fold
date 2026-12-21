@@ -5,6 +5,7 @@ from pathlib import Path
 from subprocess import run, check_output
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse, parse_qs
+from share_target import share_target
 from playwright.sync_api import sync_playwright, expect
 
 root = Path.cwd()
@@ -103,7 +104,7 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         data=submitted[-1]
         assert data['email']=='hello@example.com' and data['Website']=='business'
         assert data['One-time estimate']=='USD 516.14' and data['Monthly estimate']=='USD 108.00'
-        wa=urlparse(p.get_attribute('#review-wa','href'))
+        wa=urlparse(share_target(p, '#review-wa'))
         assert wa.netloc=='wa.me' and wa.path=='/601137952214'
         message=parse_qs(wa.query)['text'][0]
         assert message==data['Reference']+'\n'+data['Customer estimate and brief']

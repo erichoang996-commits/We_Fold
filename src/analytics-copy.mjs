@@ -1,3 +1,22 @@
+const measurementId = 'G-R8XEL5Q5TQ'
+
+// Publish one real loader in the page head. Block measurement before executing vendor code.
+export const googleTag = `<!-- KF analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || []
+    function gtag() { window.dataLayer.push(arguments) }
+    window['ga-disable-${measurementId}'] = true
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    })
+    gtag('set', { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+    gtag('js', new Date())
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2" referrerpolicy="no-referrer"
+    onerror="this.dataset.failed='true'"></script>
+  <!-- /KF analytics -->`
+
 // Render just the current language. Use the same privacy notice in the panel and on /privacy/.
 const words = {
   en: ['Analytics cookies', 'Allow', 'Decline',
@@ -51,7 +70,7 @@ export function analyticsCopy(lang, privacyUrl, privacyTitle) {
   return {
     settings: `<button type="button" id="analytics-settings" hidden aria-controls="analytics-choice" aria-expanded="false">${title}</button>`,
     privacy: `<div><h2>${title}</h2><p>${purpose} ${notice}</p></div>`,
-    panel: `<section hidden id="analytics-choice" data-ga="G-R8XEL5Q5TQ" aria-label="${title}">
+    panel: `<section hidden id="analytics-choice" data-ga="${measurementId}" aria-label="${title}">
       <p>${purpose} <a href="${privacyUrl}">${privacyTitle}</a></p>
       <div><button type="button" data-choice="no">${decline}</button>
       <button type="button" data-choice="yes">${allow}</button></div>

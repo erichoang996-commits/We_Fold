@@ -1,3 +1,4 @@
+from share_target import share_target
 from playwright.sync_api import sync_playwright
 from urllib.parse import unquote
 from pathlib import Path
@@ -87,14 +88,14 @@ with sync_playwright() as pw:
         p.click('[data-key=web] button:last-child')
         p.click('[data-key=seo] button:last-child')
         p.fill('#brief-note','Review & confirm 设计')
-        msg=unquote(p.get_attribute('#send','href'))
+        msg=unquote(share_target(p))
         assert '× 2' in msg and 'Monthly' in msg and 'Review & confirm 设计' in msg and 'USD' in msg
         p.click('.langs summary')
         p.click('.langs a[lang="zh-Hans"]')
         assert p.locator('html').get_attribute('lang')=='zh-Hans'
         assert p.input_value('[data-key=web] input')=='2'
         p.click('#reset')
-        assert not p.get_attribute('#send','href')
+        assert p.is_disabled('#send')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="services/"]')
         p.locator('#services summary').first.click()

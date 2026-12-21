@@ -71,7 +71,7 @@ export function selfCheck({ lang, d, t, link, arrow }) {
         <div class="plan-actions">
           <button class="pill lime" type="button" data-copy>${copy}</button>
           <button class="under" type="button" data-download>${download} ↓</button>
-          <a class="under" target="_blank" rel="noopener noreferrer" data-discuss="${message}">WhatsApp · Eric ${arrow()}</a>
+          <button type="button" class="under" data-discuss="${message}">WhatsApp · Eric ${arrow()}</button>
         </div>
         <textarea readonly hidden aria-label="${plan}"></textarea>
         <ol></ol>

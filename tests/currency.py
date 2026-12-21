@@ -1,4 +1,5 @@
 """Use offline fixtures via npm run demo, and npm start for the empty-config checks."""
+from share_target import share_target
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import unquote
@@ -54,7 +55,7 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         p.click('[data-key=seo] button:last-child')
         p.fill('#brief-note','网站预算 & dates')
         before=seo(p)
-        msg=unquote(p.get_attribute('#send','href'))
+        msg=unquote(share_target(p))
         for required in ('US$477.91','US$38.23','US$516.14','US$258.07','US$108.00','RM450.63','网站预算 & dates'):
             assert required in msg,required
         assert msg.count('US$258.07')==2 and msg.startswith('https://wa.me/')
@@ -115,7 +116,7 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         assert p.inner_text('.receipt')==old
         p.click('#close')
         p.click('#reset')
-        assert not p.get_attribute('#send','href')
+        assert p.is_disabled('#send')
         print(w,'quote, deposit, monthly, copy, PDF, print, links and frozen history OK',flush=True)
         p.close()
 

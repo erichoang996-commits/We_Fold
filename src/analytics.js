@@ -7,8 +7,10 @@
   const preference = 'kf-analytics-v1'
   const canonical = document.querySelector('link[rel=canonical]').href
   const title = document.title
-  let frame, tag, started = false, viewed = false
-  let queue = []
+  const loader = document.head.querySelector('script[src*="googletagmanager.com/gtm.js"]')
+  if (!loader || typeof window.gtag !== 'function') return
+  const disabled = 'ga-disable-' + id
+  let enabled = false, configured = false, started = false, fallback = false
 
   function remember() {
     try {
@@ -18,43 +20,46 @@
     return ''
   }
   function report(name, params = {}) {
-    if (!frame) return
-    if (tag) tag('event', name, params)
-    else if (queue.length < 30) queue.push([name, params])
+    if (enabled) window.gtag('event', name, { ...params, send_to: id })
   }
+  function directAnalytics() {
+    if (!enabled || fallback) return
+    fallback = true
+    const script = document.createElement('script')
+    script.async = true
+    script.referrerPolicy = 'no-referrer'
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+    document.head.append(script)
+  }
+  loader.addEventListener('error', directAnalytics, { once: true })
+
   function start() {
-    if (frame) return
-    // Enhanced measurement can auto-read outbound link URLs. WhatsApp and mailto:
-    // URLs on the site contain drafts. Keep Google's listeners in an empty document.
-    frame = document.createElement('iframe')
-    frame.hidden = true
-    frame.referrerPolicy = 'no-referrer'
-    frame.src = '/assets/measure.html'
-    frame.onload = () => {
-      if (!frame?.contentDocument || tag) return
-      const win = frame.contentWindow
-      if (typeof win.startMeasurement !== 'function') return
-      let source = ''
-      try {
-        const ref = new URL(document.referrer)
-        if (['https:', 'http:'].includes(ref.protocol)) source = ref.origin + '/'
-      } catch {}
-      const loader = document.getElementById('kf-gtm')?.content.querySelector('script')
-      win.startMeasurement(id, canonical, title, source, loader)
-      tag = win.gtag
-      if (!viewed) report('page_view')
-      viewed = true
-      for (const args of queue) report(...args)
-      queue = []
+    if (enabled) return
+    enabled = true
+    window[disabled] = false
+    window.gtag('consent', 'update', { analytics_storage: 'granted' })
+    if (configured) return
+    configured = true
+    let source = ''
+    try {
+      const ref = new URL(document.referrer)
+      if (['https:', 'http:'].includes(ref.protocol)) source = ref.origin + '/'
+    } catch {}
+    const options = {
+      page_location: canonical, page_title: title, page_referrer: source,
+      send_page_view: false, cookie_expires: 15552000, cookie_update: false,
     }
-    document.body.append(frame)
+    window.gtag('set', options)
+    window.gtag('config', id, options)
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+    report('page_view')
+    if (loader.dataset.failed) directAnalytics()
   }
   function stop() {
-    if (frame) {
-      frame.contentWindow['ga-disable-' + id] = true
-      frame.remove()
-      frame = tag = null
-      queue = []
+    if (enabled) {
+      enabled = false
+      window[disabled] = true
+      window.gtag('consent', 'update', { analytics_storage: 'denied' })
     }
     for (const name of ['_ga', '_ga_' + id.slice(2)]) {
       for (const scope of ['', '; Domain=kitafold.com']) {
@@ -92,7 +97,7 @@
   sync(remember())
 
   function service(key) {
-    if (!frame || !services.includes(key)) return
+    if (!enabled || !services.includes(key)) return
     if (!started) report('quote_start')
     started = true
     report('select_content', { content_type: 'service', content_id: key })
@@ -104,8 +109,8 @@
       service(e.target.closest('.qty').dataset.key)
   })
   document.addEventListener('click', e => {
-    if (e.target.closest('a[href^="https://wa.me/"]')) report('whatsapp_click')
-    if (e.target.closest('a[href^="mailto:"]')) report('email_click')
+    if (e.target.closest('a[href^="https://wa.me/"], #send, #review-wa, [data-discuss]')) report('whatsapp_click')
+    if (e.target.closest('a[href^="mailto:"], #backup-email')) report('email_click')
     if (e.target.closest('.qty button:last-child')) service(e.target.closest('.qty').dataset.key)
   })
   document.addEventListener('kf-whatsapp', () => report('whatsapp_click'))

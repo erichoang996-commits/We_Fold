@@ -3,6 +3,7 @@ from os import getenv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse, parse_qs
+from share_target import share_target
 from playwright.sync_api import sync_playwright, expect
 
 base = getenv('TEST_URL', 'http://127.0.0.1:3000/')
@@ -66,7 +67,7 @@ with sync_playwright() as pw, TemporaryDirectory() as temp:
     assert plan.locator('li').count()==2
     assert p.text_content('[data-issue=lead] [data-route=no] p') in plan.inner_text()
     assert p.text_content('[data-issue=lead] [data-route=yes] p') not in plan.inner_text()
-    wa=urlparse(plan.locator('[data-discuss]').get_attribute('href'))
+    wa=urlparse(share_target(p, '[data-discuss]'))
     text=parse_qs(wa.query)['text'][0]
     assert wa.netloc=='wa.me' and wa.path=='/601137952214'
     assert '没人询价' in text and '购物车' in text and 'keep my draft' not in text

@@ -2281,7 +2281,7 @@ dialog :is(input:not([type='radio']), select) {
 #send {
   width: 100%;
 }
-#send:not([href]) {
+#send:disabled {
   background: #d6d7d1;
   color: #62645e;
   pointer-events: none;
@@ -3653,7 +3653,7 @@ aside h2 {
   margin-top: 0.65em;
   border: 1px solid #aaaea5;
 }
-#send[href]:hover {
+#send:enabled:hover {
   background: var(--ink);
   color: white;
 }

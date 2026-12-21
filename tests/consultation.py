@@ -1,6 +1,7 @@
 """Exercise customer paths and language-specific layouts locally, without sending inquiries."""
 from os import getenv
 from urllib.parse import unquote
+from share_target import share_target
 from playwright.sync_api import sync_playwright
 
 base = getenv('TEST_URL', 'http://127.0.0.1:3000/')
@@ -73,12 +74,12 @@ with sync_playwright() as pw:
     assert tab.input_value('#brief-note')=='A'*600
     assert tab.input_value('[name=siteType]:checked')=='catalog'
     tab.goto(base+'zh-Hans/quote/?ref=unknown')
-    assert 'infinityasiatraveltours.biz' in unquote(tab.get_attribute('#send','href'))
+    assert 'infinityasiatraveltours.biz' in unquote(share_target(tab))
     tab.click('#chosen-style button')
     tab.reload()
     assert tab.is_hidden('#chosen-style')
     assert tab.input_value('#brief-note')=='A'*600
-    assert 'infinityasiatraveltours.biz' not in unquote(tab.get_attribute('#send','href'))
+    assert 'infinityasiatraveltours.biz' not in unquote(share_target(tab))
     print('Reference added, preserved across languages, unknown input ignored and removal saved',flush=True)
     browser.close()
 assert not errors,errors

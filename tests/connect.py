@@ -1,6 +1,7 @@
 """Run against a local build. Every outbound request is intercepted, including email."""
 from os import getenv
 from urllib.parse import urlsplit, unquote
+from share_target import share_target
 from playwright.sync_api import sync_playwright, expect
 import re
 
@@ -75,9 +76,9 @@ with sync_playwright() as pw:
                 assert via in t.inner_text('[data-via]') and 'via=' not in t.url
             if page in ('consultation','meeting'):assert sent['Referral']==via
         t.goto(base+'zh-Hans/quote/?add=business')
-        assert via in unquote(t.get_attribute('#send','href'))
+        assert via in unquote(share_target(t))
         t.click('[data-via] button')
-        assert via not in unquote(t.get_attribute('#send','href'))
+        assert via not in unquote(share_target(t))
         t.goto(base+lang+'meeting/?via=invalid')
         assert not t.is_visible('[data-via]')
         assert not errors,errors

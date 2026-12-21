@@ -12,7 +12,7 @@ import { specialties } from './src/service-copy.mjs'
 import { discover, searchMetadata, serviceLinks, servicePage } from './src/discovery.mjs'
 import { connectCopy, connectRoutes } from './src/connect-copy.mjs'
 import { connectionPanel } from './src/connect.mjs'
-import { analyticsCopy } from './src/analytics-copy.mjs'
+import { analyticsCopy, googleTag } from './src/analytics-copy.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
@@ -350,7 +350,7 @@ for (const lang of langs)
       <aside><div class="spread"><h2>${t.estimate}</h2><button id="reset">${t.reset}</button></div>
         <div id="result" aria-live="polite"></div>
         <button class="pill lime" id="final">${t.review} ${arrow()}</button>
-        <a id="send" target="_blank" rel="noopener noreferrer" class="pill">${t.send}${arrow()}</a>
+        <button id="send" type="button" disabled class="pill">${t.send}${arrow()}</button>
         <small>${config.whatsapp ? t.manualBrief : config.inquiry || demo ? '' : t.chooser}</small>
         <div class="quote-actions"><button id="copy">${t.copy}</button><button id="pdf">${t.pdf}</button><button id="print">${t.print}</button><button id="save-quote">${t.save}</button><button id="history">${t.history}</button></div>
         <textarea id="fallback" readonly hidden aria-label="${t.copy}"></textarea>
@@ -480,8 +480,7 @@ for (const lang of langs)
    )
    .join('\n')}`
     const data = {
-      // Inert until the visitor opts in. Only the empty measurement document executes the tag.
-      googleTag: demo ? '' : '<template id="kf-gtm"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"></script></template>',
+      googleTag: hosted && !demo ? googleTag : '',
       lang,
       meta,
       root,
@@ -521,7 +520,6 @@ for (const lang of langs)
       template.replace(/{{(\w+)}}/g, (_, key) => data[key]),
     )
   }
-copyFileSync('src/measure.html', dataDir + '/assets/measure.html')
 save('market.json', JSON.stringify(config.market))
 save(
   'sitemap.xml',

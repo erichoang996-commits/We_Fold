@@ -58,7 +58,7 @@ jobs:
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
               zh-Hans/{work,services,lab,pricing,quote,studio,process,faq,contact,privacy,partners,join,referral,consultation,meeting,web-design,ecommerce,seo}/index.html assets/{showcase.webp,eric.webp,playfair-display.woff2} market.json \
-              site.js quote.js assets/measure.html connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
+              site.js quote.js connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
             echo END
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
@@ -114,7 +114,9 @@ jobs:
           assert.ok(!config.demo && !page.includes('class="test-strip"'))
           assert.equal(config.whatsapp,'601137952214')
           assert.ok(page.includes('data-ga="G-R8XEL5Q5TQ"'))
-          assert.equal(page.split('</head>')[0].split('gtm.js?id=GTM-NRD95GT2').length, 2)
+          const head = page.split('</head>')[0]
+          assert.equal(head.split('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"').length, 2)
+          assert.ok(!head.includes('<template') && head.includes("gtag('consent', 'default'"))
           const sitemap = await fetch('https://kitafold.com/sitemap.xml?v=' + process.env.GITHUB_RUN_ID)
           assert.equal(sitemap.status, 200)
           const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
@@ -151,3 +153,20 @@ jobs:
             else console.log('::warning::Inbox activation not confirmed. HTTP '+res.status+'; browser verification indicated '+/captcha|challenge|verify you are human|just a moment/i.test(text))
           }catch(e){console.log('::warning::Unable to confirm inbox setup. '+e.name)}
           JS
+
+  verify-tag:
+    needs: publish
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the live tag and intercept test hits in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/check-tag"
+          "$RUNNER_TEMP/check-tag/bin/python" -m pip install --disable-pip-version-check playwright==1.56.0
+          "$RUNNER_TEMP/check-tag/bin/python" tests/live_tag.py

@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 from urllib.parse import urlparse, unquote
+from share_target import share_target
 from playwright.sync_api import sync_playwright
 from subprocess import check_output, run
 from tempfile import TemporaryDirectory
@@ -128,7 +129,7 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
         assert 'RM' in bill() and 'US$666.00' in bill()
         p.reload()
         assert p.input_value('#language-pages')=='10' and 'US$666.00' in bill()
-        assert '每种语言的页数 10' in unquote(p.get_attribute('#send','href'))
+        assert '每种语言的页数 10' in unquote(share_target(p))
         assert '每种语言的页数 10' in p.text_content('#print-quote')
         check()
         p.select_option('#language-pages','11')

@@ -224,11 +224,7 @@ function installQuotation(fx) {
     for (const id of ['copy', 'print', 'pdf', 'final', 'save-quote'])
       $('#' + id).disabled = !current.enabled
     $('#history').disabled = !saved.length
-    if (current.enabled)
-      $('#send').href = message(
-        (submitted?.key === fingerprint(current) ? submitted.id : current.id) + '\n' + current.text,
-      )
-    else $('#send').removeAttribute('href')
+    $('#send').disabled = !current.enabled
     $$('.qty').forEach((div) => {
       const n = selection[div.dataset.key] || 0
       const input = div.querySelector('input')
@@ -364,11 +360,15 @@ function installQuotation(fx) {
     historyDialog()
   }
   $('#history').onclick = historyDialog
+  // Never put a customer's draft in a link that automatic click tracking can read.
+  function share(receipt) {
+    window.open(message(receipt.id + '\n' + receipt.text), '_blank', 'noopener,noreferrer')
+    save(receipt)
+  }
   $('#send').onclick = () => {
     const receipt = snapshot()
     if (submitted?.key === fingerprint(receipt)) receipt.id = submitted.id
-    $('#send').href = message(receipt.id + '\n' + receipt.text)
-    save(receipt)
+    share(receipt)
   }
   // A click opens a review. No personal data is sent until the customer explicitly confirms.
   const provider = inquiryProvider(config.inquiry)
@@ -420,27 +420,28 @@ function installQuotation(fx) {
     const box = document.createElement('input')
     box.type = 'checkbox'
     consent.append(box, document.createTextNode(t.privacyBrief.replace('{provider}', provider)))
-    const wa = document.createElement('a')
+    const wa = document.createElement('button')
     wa.id = 'review-wa'
     wa.className = 'pill ink'
     wa.textContent = t.send + ' ↗'
-    wa.target = '_blank'
-    wa.rel = 'noopener noreferrer'
-    wa.href = message(receipt.id + '\n' + receipt.text)
-    wa.onclick = () => save(receipt)
-    const backup = document.createElement('a')
+    wa.type = 'button'
+    wa.onclick = () => share(receipt)
+    const backup = document.createElement('button')
+    backup.type = 'button'
+    backup.id = 'backup-email'
     backup.hidden = true
     const mailbox = config.inquiry?.split('/').at(-1)
     if (provider === 'FormSubmit' && mailbox.includes('@')) {
       backup.className = 'under'
       backup.textContent = mailbox + ' ↗'
-      backup.href =
+      const emailDraft =
         'mailto:' +
         mailbox +
         '?subject=' +
         encodeURIComponent('KitaFold · ' + receipt.id) +
         '&body=' +
         encodeURIComponent(receipt.text)
+      backup.onclick = () => window.open(emailDraft, '_self')
     }
     const hint = document.createElement('small')
     hint.textContent = config.whatsapp ? t.manualBrief : t.chooser
@@ -488,11 +489,10 @@ function installQuotation(fx) {
               sessionStorage.setItem(prefix + 'submitted', JSON.stringify(submitted))
             } catch {}
             save(receipt)
-            $('#send').href = wa.href
             success()
             wa.focus()
           } catch {
-            if (backup.href) backup.hidden = false
+            if (backup.onclick) backup.hidden = false
             status.textContent = t.failedBrief
             send.textContent = t.submitBrief
             send.disabled = box.disabled = false

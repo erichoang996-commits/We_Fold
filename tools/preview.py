@@ -1,8 +1,8 @@
 """Pack the built site into one self-contained review file, without publishing."""
-import base64,json,mimetypes,sys
+import base64,json,mimetypes,re,sys
 from pathlib import Path
 root=Path(sys.argv[2]) if len(sys.argv)>2 else Path('dist')
-pages={p.relative_to(root).as_posix():p.read_text() for p in root.rglob('index.html')}
+pages={p.relative_to(root).as_posix():re.sub(r'<!-- KF analytics -->.*?<!-- /KF analytics -->', '', p.read_text(), flags=re.S) for p in root.rglob('index.html')}
 assets={}
 for path in [*root.glob('*.js'),*root.glob('*.css'),*(root/'assets').rglob('*')]:
     if path.is_file() and path.name!='LICENSE':
