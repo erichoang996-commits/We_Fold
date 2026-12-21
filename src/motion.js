@@ -101,11 +101,13 @@ function installPointer(preference) {
       const dy = (toY - rect.top - rect.height / 2) * 0.2
       button.style.translate = dx + 'px ' + dy + 'px'
     }
-    const mode = target.closest('.works .project,.refs button,.website-cover')
-      ? 'project'
-      : target.closest('a,button,summary')
-        ? 'link'
-        : 'dot'
+    const mode = target.closest('#wall-stage')
+      ? 'wall'
+      : target.closest('.works .project,.refs button,.website-cover')
+        ? 'project'
+        : target.closest('a,button,summary')
+          ? 'link'
+          : 'dot'
     if (dot.dataset.mode !== mode) dot.dataset.mode = mode
   }
   function follow(now) {

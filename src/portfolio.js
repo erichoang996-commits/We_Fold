@@ -10,6 +10,8 @@
     row,
     keywords: normalize(row.textContent + ' ' + row.querySelector('a').href),
   }))
+  const groups = document.querySelectorAll('[data-wall-filter]')
+  const refreshWall = installArtwork(entries)
   let selected = 'all'
   function update() {
     const words = normalize(search.value).split(/\s+/)
@@ -22,6 +24,8 @@
     }
     count.textContent = String(total).padStart(2, '0')
     empty.hidden = total > 0
+    for (const group of groups) group.setAttribute('aria-pressed', group.dataset.wallFilter === selected)
+    refreshWall()
   }
   function select(id) {
     selected = id
@@ -29,6 +33,11 @@
     update()
   }
   for (const button of filters) button.addEventListener('click', () => select(button.dataset.sector))
+  for (const group of groups)
+    group.addEventListener('click', () => {
+      search.value = ''
+      select(group.dataset.wallFilter)
+    })
   search.addEventListener('input', update)
   empty.querySelector('button').addEventListener('click', () => {
     search.value = ''
@@ -36,4 +45,364 @@
     search.focus()
   })
   update()
+}
+
+// The catalogue is the source for both views. Each slot gives the centre and
+// resting crop as percentages of the canvas. Portrait screens transpose it.
+function installArtwork(entries) {
+  const wall = document.querySelector('.work-wall')
+  const board = wall.querySelector('#wall-stage')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const slots = [
+    [22, 65, 12, 14],
+    [35, 28, 13, 19],
+    [88, 46, 10, 21],
+    [49, 49, 15, 16],
+    [94, 14, 11, 18],
+    [68, 12, 14, 14],
+    [10, 29, 13, 15],
+    [36, 82, 15, 16],
+    [63, 75, 12, 20],
+    [81, 89, 13, 16],
+    [24, 11, 10, 17],
+    [6, 80, 11, 15],
+    [72, 51, 13, 14],
+    [92, 69, 14, 14],
+    [35, 55, 9, 19],
+    [50, 89, 10, 15],
+    [50, 15, 14, 15],
+    [19, 89, 11, 14],
+    [7, 50, 10, 18],
+    [23, 39, 10, 17],
+    [81, 25, 11, 18],
+    [62, 34, 10, 17],
+  ]
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+  let width,
+    height,
+    visible = [],
+    active,
+    layer = 30,
+    ready = false,
+    frame = 0,
+    last = 0
+  let x = 0,
+    y = 0,
+    toX = 0,
+    toY = 0,
+    drag,
+    touchInput = false,
+    mouse,
+    blockClick = false
+  const tiles = entries.map(({ row }, index) => {
+    const link = row.querySelector('a').cloneNode(false)
+    const source = row.querySelector('img')
+    const paper = document.createElement('span')
+    paper.className =
+      'wall-print' + (source.parentElement.classList.contains('logo-cover') ? ' logo-cover' : '')
+    const caption = document.createElement('span')
+    caption.className = 'wall-caption'
+    caption.dataset.visit = board.dataset.visit
+    for (const part of ['bdi', 'small', '.arrow'])
+      caption.append(row.querySelector(part).cloneNode(true))
+    paper.append(caption)
+    link.append(paper)
+    link.className = 'wall-piece'
+    link.hidden = true
+    link.draggable = false
+    board.append(link)
+    const tile = {
+      link,
+      source,
+      paper,
+      row,
+      index,
+      ratio: source.getAttribute('width') / source.getAttribute('height'),
+    }
+    link.onfocus = () => {
+      if (!link.matches(':focus-visible')) return
+      if (!ready) refresh(false)
+      resetPan()
+      paint()
+      show(tile)
+    }
+    link.onblur = () => {
+      if (active === tile) show(null)
+    }
+    link.onclick = (e) => {
+      if (blockClick && e.detail) {
+        e.preventDefault()
+        return
+      }
+      if (
+        e.detail &&
+        e.pointerType !== 'mouse' &&
+        (e.pointerType === 'touch' || touchInput) &&
+        active !== tile
+      ) {
+        e.preventDefault()
+        if (!ready) refresh(false)
+        show(tile, true)
+      }
+    }
+    return tile
+  })
+
+  // Hit-test the small, moving prints, not the large images that temporarily
+  // cover them. Keep the current preview until the next print slides underneath.
+  function followPointer() {
+    if (!mouse || !ready || drag) return
+    let hit = null
+    for (const tile of visible) {
+      const dx = Math.abs(mouse.x - tile.cx)
+      const dy = Math.abs(mouse.y - tile.cy)
+      if (dx < tile.w / 2 && dy < tile.h / 2) {
+        if (!hit || +tile.link.style.zIndex > +hit.link.style.zIndex) hit = tile
+      }
+    }
+    if (!hit && active && active.link.matches(':hover')) return
+    show(hit)
+  }
+  function placePreview(tile) {
+    const dx = clamp(tile.cx, tile.full / 2 + 4, width - tile.full / 2 - 4) - tile.cx
+    const dy =
+      clamp(tile.cy, tile.full / tile.ratio / 2 + 4, height - tile.full / tile.ratio / 2 - 4) - tile.cy
+    tile.paper.style.setProperty('--shift-x', dx + 'px')
+    tile.paper.style.setProperty('--shift-y', dy + 'px')
+  }
+  function show(tile, touch = false) {
+    if (!ready || active === tile) return
+    active?.link.classList.remove('is-front', 'is-touch')
+    active = tile
+    if (!tile) return
+    placePreview(tile)
+    tile.link.style.zIndex = ++layer
+    tile.link.classList.add('is-front')
+    if (touch) tile.link.classList.add('is-touch')
+  }
+
+  function layout() {
+    width = board.clientWidth
+    height = board.clientHeight
+    if (!width || !height) return
+    const vertical = height > width * 1.15
+    const count = visible.length
+    for (const [i, tile] of visible.entries()) {
+      const [u, v, w, h] = slots[tile.index % slots.length]
+      let cx = vertical ? v : u,
+        cy = vertical ? u : v
+      let pixelW = (width * (vertical ? h : w)) / 100
+      let pixelH = (height * (vertical ? w : h)) / 100
+      // Small selections get their own balanced staggered composition.
+      if (count <= 9) {
+        const columns = Math.ceil(Math.sqrt((count * width) / height))
+        const rows = Math.ceil(count / columns)
+        const line = Math.floor(i / columns)
+        const across = Math.min(count - line * columns, columns)
+        cx = 50 + (100 * ((i % columns) - (across - 1) / 2)) / columns
+        cy = (100 * (line + 0.5 + (i % 2 ? 0.06 : -0.04))) / rows
+        pixelW = (width * 0.7) / columns
+        pixelH = (height * 0.68) / rows
+      }
+      const full = Math.min(
+        width * (vertical ? 0.9 : width < 950 ? 0.57 : 0.39),
+        height * 0.79 * tile.ratio,
+        720,
+      )
+      const thumbH = Math.min(
+        full / tile.ratio,
+        Math.max(pixelW / tile.ratio, Math.min(pixelH, pixelW * 1.28)),
+      )
+      const thumbW = Math.min(thumbH * tile.ratio, pixelW)
+      const scale = (thumbH * tile.ratio) / full
+      Object.assign(tile, {
+        full,
+        scale,
+        w: thumbW,
+        h: thumbH,
+        x: cx * 0.01 * width,
+        y: cy * 0.01 * height,
+      })
+      Object.assign(tile.link.style, { width: thumbW + 'px', height: thumbH + 'px' })
+      tile.paper.style.setProperty('--full', full + 'px')
+      tile.paper.style.setProperty('--scale', scale)
+      tile.paper.style.setProperty('--cut', Math.max(0, 50 * (1 - thumbW / (thumbH * tile.ratio))) + '%')
+    }
+    // Use a single repeat distance so dragging cannot change the arrangement.
+    wrapWidth = Math.max(0, ...visible.map((tile) => tile.w))
+    wrapHeight = Math.max(0, ...visible.map((tile) => tile.h))
+    paint()
+  }
+  let wrapWidth = 0,
+    wrapHeight = 0
+  function wrap(value, size, span) {
+    const period = size + span
+    return value - Math.floor((value + span / 2) / period) * period
+  }
+  function paint() {
+    for (const tile of visible) {
+      tile.cx = wrap(tile.x + x, width, wrapWidth)
+      tile.cy = wrap(tile.y + y, height, wrapHeight)
+      tile.link.style.transform = `translate3d(${tile.cx - tile.w / 2}px,${tile.cy - tile.h / 2}px,0)`
+    }
+    followPointer()
+    if (active) placePreview(active)
+  }
+  function glide(now) {
+    const ease = 1 - Math.exp(-Math.min(75, now - last) / 175)
+    last = now
+    x += (toX - x) * ease
+    y += (toY - y) * ease
+    frame = 0
+    if (Math.hypot(toX - x, toY - y) > 0.25) frame = requestAnimationFrame(glide)
+    else {
+      x = toX
+      y = toY
+    }
+    paint()
+  }
+  function move(dx, dy) {
+    if (reduced.matches) return followPointer()
+    if (!ready) return
+    toX = dx
+    toY = dy
+    if (!frame) {
+      last = performance.now()
+      frame = requestAnimationFrame(glide)
+    }
+  }
+  function resetPan() {
+    mouse = null
+    cancelAnimationFrame(frame)
+    x = y = toX = toY = frame = 0
+  }
+  function scatter(replay = false) {
+    show(null)
+    resetPan()
+    paint()
+    for (const tile of tiles) tile.link.getAnimations().forEach((a) => a.cancel())
+    if (reduced.matches || !visible.length) return
+    ready = false
+    board.classList.add('scattering')
+    const flights = visible.map((tile, i) => {
+      const { link, index, w, h, scale } = tile
+      const hero = index === 3
+      link.style.zIndex = hero ? tiles.length + 1 : 1 + i
+      const startX = width / 2 - w / 2 + (hero ? 0 : Math.sin(index * 7) * w * 0.22)
+      const startY = height / 2 - h / 2 + (hero ? 0 : Math.cos(index * 5) * h * 0.29)
+      const pile = `translate3d(${startX}px,${startY}px,0) scale(${Math.min(1 / scale, hero ? 1.26 : 1.08)})`
+      const ease = 'cubic-bezier(.19,.8,.2,1)'
+      const delay = 0.36 + (0.19 * ((index * 13) % 23)) / 23
+      const stacked = { transform: pile, opacity: 1, easing: ease }
+      const frames = [
+        ...(replay
+          ? [
+              { transform: link.style.transform, opacity: 1, easing: ease },
+              { ...stacked, offset: 0.23 },
+            ]
+          : [{ ...stacked, offset: 0 }]),
+        { ...stacked, offset: replay ? 0.35 + delay * 0.4 : delay },
+        { transform: link.style.transform, opacity: 1 },
+      ]
+      return link.animate(frames, { duration: replay ? 1550 : 1480 }).finished
+    })
+    Promise.all(flights).then(
+      () => {
+        ready = true
+        board.classList.remove('scattering')
+        layout()
+      },
+      () => {},
+    )
+  }
+  function refresh(animate) {
+    show(null)
+    board.classList.remove('scattering')
+    const hasResults = tiles.some((tile) => !tile.row.hidden)
+    for (const tile of tiles) tile.link.getAnimations().forEach((a) => a.cancel())
+    for (const tile of tiles) tile.link.hidden = hasResults && tile.row.hidden
+    visible = tiles.filter((t) => !t.link.hidden)
+    ready = true
+    resetPan()
+    layout()
+    if (animate) scatter()
+  }
+
+  board.onpointerdown = (e) => {
+    blockClick = false
+    if (!e.isPrimary) return
+    mouse = null
+    cancelAnimationFrame(frame)
+    frame = 0
+    const touch = e.pointerType !== 'mouse'
+    touchInput = touch
+    drag = { touch, left: e.clientX, x, link: e.target.closest('a') }
+    if (touch && !drag.link) show(null)
+  }
+  board.onpointermove = (e) => {
+    if (!e.isPrimary) return
+    if (drag?.touch && e.buttons) {
+      const dx = e.clientX - drag.left
+      if (Math.abs(dx) > 7) {
+        blockClick = true
+        show(null)
+      }
+      if (blockClick) move(drag.x + dx, y)
+    } else if (e.pointerType === 'mouse' && !e.buttons) {
+      drag = null
+      const box = board.getBoundingClientRect()
+      mouse = { x: e.clientX - box.left, y: e.clientY - box.top }
+      const speed = visible.length <= 9 ? 0.14 : 0.49
+      move((width / 2 - mouse.x) * speed, (height / 2 - mouse.y) * speed)
+    }
+  }
+  board.onpointerup = () => {
+    drag = null
+  }
+  board.onpointercancel = () => {
+    drag = null
+    show(null)
+  }
+  board.onpointerleave = (e) => {
+    if (e.pointerType === 'mouse') {
+      mouse = null
+      drag = null
+      show(null)
+      move(0, 0)
+    }
+  }
+  board.onkeydown = (e) => {
+    if (e.key === 'Escape') {
+      show(null)
+      mouse = null
+      e.target.blur()
+    }
+  }
+  wall.querySelector('.wall-replay').onclick = () => scatter(true)
+  wall.hidden = false
+  new ResizeObserver(() => {
+    if (ready) layout()
+  }).observe(board)
+  reduced.addEventListener('change', () => {
+    if (visible.length) refresh(false)
+  })
+  let initialized = false
+  // Links to the interactive demos need not fetch the whole exhibition.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    for (const tile of tiles) {
+      const image = tile.source.cloneNode()
+      if (tile.index === 3) image.fetchPriority = 'high'
+      image.loading = 'eager'
+      image.draggable = false
+      tile.paper.prepend(image)
+    }
+    initialized = true
+    refresh(true)
+  })
+  observer.observe(board)
+  return () => {
+    if (initialized) refresh(false)
+  }
 }

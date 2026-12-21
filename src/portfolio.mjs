@@ -113,10 +113,38 @@ const wording = {
   'pt-BR':
     'Portfólio web e demos|Veja referências por setor e experimente quatro demos interativas. Os sites externos abrem em uma nova aba.|Buscar nome ou site|Nenhum resultado|Mostrar tudo|Varejo|Estilo de vida|Empresas|Turismo e transporte|Restaurantes|Saúde|Referência',
 }
+const galleryControls = {
+  en: ['Catalogue', 'Replay', 'Tap again to visit'],
+  'zh-Hans': ['作品目录', '重新播放', '再点一次打开网站'],
+  'zh-HK': ['作品目錄', '重新播放', '再按一下開啟網站'],
+  'zh-TW': ['作品目錄', '重新播放', '再點一下開啟網站'],
+  ms: ['Katalog', 'Ulang tayang', 'Ketik lagi untuk melawat'],
+  ja: ['一覧', '再生し直す', 'もう一度タップして開く'],
+  ko: ['목록', '다시 재생', '다시 탭하여 방문'],
+  id: ['Katalog', 'Putar ulang', 'Ketuk lagi untuk membuka'],
+  vi: ['Danh mục', 'Phát lại', 'Chạm lần nữa để mở'],
+  th: ['แค็ตตาล็อก', 'เล่นซ้ำ', 'แตะอีกครั้งเพื่อเปิด'],
+  km: ['បញ្ជី', 'ចាក់ឡើងវិញ', 'ចុចម្ដងទៀតដើម្បីបើក'],
+  es: ['Catálogo', 'Repetir', 'Toca de nuevo para abrir'],
+  fr: ['Catalogue', 'Rejouer', 'Touchez à nouveau pour ouvrir'],
+  de: ['Katalog', 'Wiederholen', 'Zum Öffnen erneut tippen'],
+  'pt-BR': ['Catálogo', 'Repetir', 'Toque de novo para abrir'],
+}
 const sectors = ['retail', 'lifestyle', 'business', 'travel', 'food', 'health']
-const fields = ['heading', 'description', 'search', 'empty', 'reset', ...sectors, 'reference']
+const fields = [
+  'heading',
+  'description',
+  'search',
+  'empty',
+  'reset',
+  ...sectors,
+  'reference',
+  'catalogue',
+  'replay',
+  'visit',
+]
 export function portfolioLabels(lang) {
-  const values = wording[lang].split('|')
+  const values = [...wording[lang].split('|'), ...galleryControls[lang]]
   if (values.length !== fields.length) throw Error('Incomplete portfolio translation ' + lang)
   return Object.fromEntries(fields.map((field, i) => [field, values[i]]))
 }
@@ -152,7 +180,27 @@ export function portfolioSection({ labels, t, arrow, root }) {
     </li>`,
     )
     .join('')
-  return `<section id="portfolio" aria-labelledby="portfolio-title">
+  const demos = portfolio.filter((entry) => entry.demo).length
+  const group = (id, label, n) =>
+    `<button type="button" data-wall-filter="${id}" aria-pressed="${id === 'all'}" aria-controls="wall-stage website-list">${label}<sup>${n}</sup></button>`
+  return `<section class="work-wall" aria-label="${t.work}" hidden>
+    <div id="wall-stage" data-visit="${labels.visit}"></div>
+    <div class="wall-bar">
+      <a href="#portfolio" aria-label="${labels.catalogue}">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
+        <span>${labels.catalogue}</span></a>
+      <div role="group" aria-label="${t.work}">
+        ${group('all', t.all, portfolio.length)}
+        ${group('demo', 'DEMO', demos)}
+        ${group('reference', labels.reference, portfolio.length - demos)}
+      </div>
+      <button type="button" class="wall-replay" aria-label="${labels.replay}">
+        <svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 2v6h6M2 8a8 8 0 1 1 1 7"/></svg>
+        <span>${labels.replay}</span>
+      </button>
+    </div>
+  </section>
+  <section id="portfolio" aria-labelledby="portfolio-title">
     <div class="wrap">
       <div class="intro work-head">
         <h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
