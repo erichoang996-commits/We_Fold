@@ -1,5 +1,6 @@
 """Run after npm start with Python Playwright and system Chromium."""
 from pathlib import Path
+from subprocess import check_output
 from playwright.sync_api import sync_playwright
 import json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
@@ -8,6 +9,10 @@ languages=['en','zh-Hans','ms','ja','ko','id','zh-HK','zh-TW','vi','th','km','es
 routes=['','work/','services/','lab/','pricing/','studio/','quote/','process/','faq/','contact/','privacy/']
 urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
 assert len(set(urls))==len(languages)*len(routes)
+portfolio=json.loads(check_output(['node','--input-type=module','-e',
+    "import {portfolio} from './src/portfolio.mjs';console.log(JSON.stringify(portfolio))"]))
+external=[e['url'] for e in portfolio]
+assert len(set(external))==24
 titles,descriptions=set(),set()
 errors=[]
 with sync_playwright() as p:
@@ -41,7 +46,16 @@ with sync_playwright() as p:
                 assert url in urls and url=='https://kitafold.com/'+('' if code in ['x-default','en'] else code+'/')+route
             titles.add(t.title())
             descriptions.add(t.locator('meta[name=description]').get_attribute('content'))
-            for href in t.locator('a[href]').evaluate_all('els=>els.map(el=>el.href.split(/[?#]/)[0])'):
+            if route=='work/':
+                links=t.locator('.website a[target="_blank"][rel~="noopener"][rel~="noreferrer"]')
+                assert links.evaluate_all('els=>els.map(el=>el.getAttribute("href"))')==external
+                assert t.locator('.website[data-kind=demo]').count()==7
+                assert t.locator('.website[data-kind=reference]').count()==17
+                images=t.locator('.website img').evaluate_all('els=>els.map(el=>el.src)')
+                assert images==[site+'assets/portfolio/'+e['cover'] for e in portfolio]
+                assert all((root/'assets/portfolio'/e['cover']).is_file() for e in portfolio)
+            for raw,href in t.locator('a[href]').evaluate_all('els=>els.map(el=>[el.getAttribute("href"),el.href.split(/[?#]/)[0]])'):
+                if route=='work/' and raw in external:continue
                 if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
                     assert route in ('','contact/','privacy/'), (path,href)
                     continue
@@ -51,7 +65,7 @@ with sync_playwright() as p:
                 results=t.evaluate("""()=>{
                   const issues=[]
                   if(document.body.scrollWidth>innerWidth+1)issues.push(document.body.scrollWidth)
-                  for(const el of document.querySelectorAll('header,.hero h1 span,.cta,footer .spread,.row,.project,.feature,.goal-result,.client-body,.footer-links')){
+                  for(const el of document.querySelectorAll('header,.hero h1 span,.cta,footer .spread,.row,.project,.feature,.goal-result,.client-body,.footer-links,.website,.work-toolbar,.hero-links a')){
                     if(el.getBoundingClientRect().right>innerWidth+1)issues.push(el.className)
                   }
                   const nav=document.querySelector('nav')

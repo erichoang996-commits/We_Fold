@@ -3,6 +3,7 @@ import { copy, locales } from './src/text.mjs'
 import { languageMenu } from './src/languages.mjs'
 import { cover, experiments } from './src/gallery.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
+import { portfolio, portfolioLabels, portfolioSection } from './src/portfolio.mjs'
 import { homeSections, ribbon } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
 import { clientPages } from './src/client-pages.mjs'
@@ -47,8 +48,10 @@ const arrow = (dir = 'up') =>
 const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
-cpSync('assets/flags', dataDir + '/assets/flags', { recursive: true })
-copyFileSync('src/home.css', dataDir + '/home.css')
+for (const folder of ['flags', 'portfolio'])
+  cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
+for (const file of ['home.css', 'portfolio.css', 'portfolio.js'])
+  copyFileSync('src/' + file, dataDir + '/' + file)
 save(
   'home.js',
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
@@ -109,8 +112,10 @@ for (const lang of langs)
     const btn = (p, label = t[p], type = 'ink', dir = 'up') =>
       `<a class="pill ${type}" aria-label="${label}" href="${link(p)}">${label} ${arrow(dir)}</a>`
     const c = customerCopy[lang]
-    const title = (c[page + 'Title'] || t[page + 'Title']) + ' — KitaFold'
-    const desc = c[page + 'Intro'] || t[page === 'home' ? 'intro' : page + 'Intro']
+    const directory = page === 'work' ? portfolioLabels(lang) : null
+    const title = (directory?.heading || c[page + 'Title'] || t[page + 'Title']) + ' — KitaFold'
+    const desc =
+      directory?.description || c[page + 'Intro'] || t[page === 'home' ? 'intro' : page + 'Intro']
     urls.push(url)
     mkdirSync(dataDir + '/' + dir, { recursive: true })
     const logo = `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
@@ -154,7 +159,18 @@ for (const lang of langs)
       `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
     const home = page === 'home'
     const front =
-      home && homeSections({ t, root, link, arrow, btn, contact: businessContact, packages, examples })
+      home &&
+      homeSections({
+        t,
+        root,
+        link,
+        arrow,
+        btn,
+        contact: businessContact,
+        packages,
+        examples,
+        portfolioCount: portfolio.length,
+      })
     function gallery() {
       if (!home && page !== 'work') return ''
       const buttons = Object.entries(examples).map(
@@ -165,7 +181,8 @@ for (const lang of langs)
         </button>`,
       )
       if (home) return front.gallery(buttons)
-      return `<section id="projects" class="tryout"><div class="wrap block">
+      return `<section id="projects" aria-labelledby="demos-title" class="tryout"><div class="wrap block">
+      <div class="demo-heading"><h2 id="demos-title">${t.workTitle}</h2><p>${t.workIntro}</p></div>
       <div class="sample-selector">${buttons.join('')}
       <label class="demo-filter" title="${t.demoFilter}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
         <select aria-label="${t.demoFilter}">${['all', ...new Set(Object.values(examples))].map((key) => `<option value="${key}">${key === 'seo' ? 'SEO' : t[key]}</option>`).join('')}</select></label>
@@ -339,7 +356,7 @@ for (const lang of langs)
           guide +
           ribbon('KitaFold', arrow, 'div')
         : '',
-      work: page === 'work' ? gallery() : '',
+      work: directory ? portfolioSection({ labels: directory, t, arrow, root }) + gallery() : '',
       services: client.finder + serviceList + types,
       process: client.process,
       faq: client.faq,
@@ -396,9 +413,10 @@ for (const lang of langs)
       content,
       footer,
       close: t.close,
-      intro: page === 'home' ? '' : intro,
-      sculpture:
-        page === 'home'
+      intro: home || directory ? '' : intro,
+      sculpture: directory
+        ? `<link rel="stylesheet" href="${root}portfolio.css"><script defer src="${root}portfolio.js"></script>`
+        : page === 'home'
           ? `<link rel="stylesheet" href="${root}home.css"><script defer src="${root}home.js"></script>`
           : page === 'studio'
             ? `<script defer src="${root}sculpture.js"></script>`

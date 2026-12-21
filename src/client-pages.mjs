@@ -31,7 +31,7 @@ export function clientPages({ t, c, price, link, arrow, root, contact, provider,
       .map(
         ([heading, description], i) => `<li>
       <span>0${i + 1}</span><div><h2>${heading}</h2><p>${description}</p>
-        ${[quick('contact', c.contactTitle), quick('quote', t.quote), quick('work', t.view), quick('pricing', c.careLink, '#monthly')][i]}</div>
+        ${[quick('contact', c.contactTitle), quick('quote', t.quote), quick('work', t.view, '#projects'), quick('pricing', c.careLink, '#monthly')][i]}</div>
       </li>`,
       )
       .join('')}</ol>

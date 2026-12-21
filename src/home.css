@@ -573,11 +573,13 @@
   }
   .hero-links {
     margin-top: 4.3svh;
-    gap: 1.8em;
+    gap: min(4vw, 1.3em);
   }
   .hero-links a {
     font-size: clamp(13px, 3.3vw, 19px);
-    max-width: 31vw;
+    max-width: 30vw;
+    min-width: 0;
+    overflow-wrap: anywhere;
     gap: 0.2em;
   }
   .hero-foot .scroll {

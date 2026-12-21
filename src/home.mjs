@@ -5,7 +5,7 @@ export function ribbon(label, arrow, heading = 'h2') {
   return `<div class="ribbon"><${heading}>${letters(false)}${letters(true)}${pair}</${heading}><div aria-hidden="true">${pair + pair}</div></div>`
 }
 
-export function homeSections({ t, root, link, arrow, btn, contact, packages, examples }) {
+export function homeSections({ t, root, link, arrow, btn, contact, packages, examples, portfolioCount }) {
   const number = (n) => String(n).padStart(2, '0')
   const wa = `https://wa.me/${contact.whatsapp}`
   const phone = '+' + contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')
@@ -23,6 +23,7 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
         <p>${t.role.replace('，', '，<br>')}</p>
         <div class="hero-links">
           <a href="${link('services')}#types"><b>${number(packages.length)}</b>${t.compare}</a>
+          <a href="${link('work')}"><b>${number(portfolioCount)}</b>${t.work}</a>
           <a href="#projects"><b>${number(Object.keys(examples).length)}</b>${t.view}</a>
         </div>
       </div>
@@ -73,7 +74,7 @@ export function homeSections({ t, root, link, arrow, btn, contact, packages, exa
         <button class="fold-pause pause" hidden data-play="${t.play}" data-pause="${t.pause}" aria-label="${t.pause}"></button>
       </div>
     </div>`
-  const work = `<div class="all-work"><a href="${link('work')}">${t.tryDemos} ${diagonal}</a></div>`
+  const work = `<div class="all-work"><a href="${link('work')}#projects">${t.tryDemos} ${diagonal}</a></div>`
   const mockup = (key, art) =>
     `<a class="print ${art}" href="${link('work')}#demo-${key}" aria-label="${t[key]} · ${t[key + 'Action']}">${arrow()}</a>`
   const gallery = (buttons) => `<section id="projects" class="dark ruled">

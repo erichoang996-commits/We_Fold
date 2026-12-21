@@ -1,7 +1,7 @@
 // Each row contains the same key in Hong Kong and Taiwan Traditional Chinese.
 export const traditional = `
 home|首頁|首頁
-work|示範|範例
+work|作品集|作品集
 services|服務|服務
 pricing|收費|價格
 lab|實驗室|實驗室
@@ -115,7 +115,7 @@ journal|網站增長指南|網站成長指南
 // Vietnamese, Thai and Khmer.
 export const southeastAsia = `
 home|Trang chủ|หน้าแรก|ទំព័រដើម
-work|Mẫu|ตัวอย่าง|គំរូ
+work|Dự án|ผลงาน|ស្នាដៃ
 services|Dịch vụ|บริการ|សេវាកម្ម
 pricing|Bảng giá|ราคา|តម្លៃ
 lab|Thử nghiệm|ทดลองใช้|សាកល្បង
@@ -229,7 +229,7 @@ journal|Cẩm nang phát triển web|คู่มือพัฒนาเว็�
 // Spanish, French, German and Brazilian Portuguese.
 export const international = `
 home|Inicio|Accueil|Startseite|Início
-work|Demos|Démos|Demos|Demos
+work|Trabajos|Portfolio|Projekte|Portfólio
 services|Servicios|Services|Leistungen|Serviços
 pricing|Precios|Tarifs|Preise|Preços
 lab|Laboratorio|Labo|Labor|Laboratório

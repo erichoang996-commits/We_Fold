@@ -101,7 +101,7 @@ function installPointer(preference) {
       const dy = (toY - rect.top - rect.height / 2) * 0.2
       button.style.translate = dx + 'px ' + dy + 'px'
     }
-    const mode = target.closest('.works .project,.refs button')
+    const mode = target.closest('.works .project,.refs button,.website-cover')
       ? 'project'
       : target.closest('a,button,summary')
         ? 'link'

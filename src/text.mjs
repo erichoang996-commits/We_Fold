@@ -20,7 +20,7 @@ function add(rows, languages = Object.keys(locales)) {
 }
 add(`
 home|Home|首页|Utama|ホーム|홈|Beranda
-work|Demos|示例|Demo|制作例|예시|Demo
+work|Work|作品集|Portfolio|作品集|포트폴리오|Karya
 services|Services|服务|Servis|サービス|서비스|Layanan
 pricing|Pricing|价格|Harga|料金|가격|Harga
 lab|Playground|实验室|Interaktif|体験ラボ|실험실|Eksperimen

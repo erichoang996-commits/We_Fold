@@ -99,6 +99,8 @@ function installTryout() {
   }
   filter.onchange = applyFilter
   function fromLink() {
+    // Keep the current demo and filter when moving between sections on the work page.
+    if (stage.querySelector('.example') && !location.hash.startsWith('#demo-')) return
     filter.value = 'all'
     choices.forEach((button) => (button.hidden = false))
     const target = choices.find((button) => location.hash === '#demo-' + button.dataset.demo)
@@ -109,6 +111,8 @@ function installTryout() {
         'business',
       )
     } else select(target || choices[0], false)
+    if (target || location.hash === '#demo-business')
+      $('#projects').scrollIntoView({ behavior: 'instant' })
   }
   fromLink()
   window.addEventListener('hashchange', fromLink)

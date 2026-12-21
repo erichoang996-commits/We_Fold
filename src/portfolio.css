@@ -1,0 +1,328 @@
+/* Work index. Only loaded on the work route. */
+#portfolio {
+  background: #060606;
+  color: #fafaf8;
+  --line: #323232;
+  padding: clamp(18px, 3.8vw, 74px) 0 clamp(56px, 7vw, 140px);
+}
+.page-work .work-head {
+  padding: 0;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2em 5vw;
+}
+.page-work #portfolio h1 {
+  font-size: clamp(48px, 6.2vw, 118px);
+  line-height: 1.02;
+  font-weight: 680;
+  letter-spacing: -0.07em;
+}
+.page-work #portfolio h1:lang(zh) {
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+  font-size: clamp(38px, 6.8vw, 128px);
+}
+.page-work #portfolio h1:is(:lang(th), :lang(km)) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.work-head p {
+  color: #c8c8c8;
+  max-width: 38em;
+}
+.work-head .under {
+  color: var(--green);
+  font-size: 0.97em;
+  display: inline-flex;
+  margin-top: 1em;
+  min-height: 32px;
+  white-space: normal;
+  gap: 0.72em;
+}
+.work-head .under .arrow {
+  flex: none;
+}
+.work-toolbar,
+.sectors,
+.find-website {
+  display: flex;
+  align-items: center;
+}
+.work-toolbar {
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.1em 0;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(24px, 3vw, 66px);
+}
+@media (scripting: none) {
+  .work-toolbar {
+    display: none;
+  }
+}
+.sectors {
+  flex-wrap: wrap;
+  gap: 0.25em clamp(12px, 1.4vw, 34px);
+}
+.sectors button,
+.find-website input {
+  min-height: 44px;
+  font-size: clamp(14px, 1.06vw, 21px);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.sectors button {
+  color: #b9b9b9;
+  position: relative;
+  transition: color 0.24s;
+}
+.sectors button:is(:hover, [aria-pressed='true']) {
+  color: var(--green);
+}
+.sectors button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  height: 2px;
+  background: currentColor;
+  left: 0;
+  right: 0;
+}
+.find-website {
+  gap: 0.7em;
+  border-bottom: 1px solid #505050;
+  color: #ccc;
+  flex: 0 0 min(26%, 22em);
+}
+.find-website:focus-within {
+  border-color: var(--green);
+  color: var(--green);
+}
+.find-website svg {
+  width: 1.22em;
+  flex: none;
+}
+.find-website input {
+  color: white;
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  color-scheme: dark;
+}
+.find-website input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+
+.find-website output {
+  white-space: nowrap;
+  color: #bbb;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85em;
+}
+.find-website b {
+  font-weight: 590;
+  color: var(--green);
+}
+#website-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 76px) clamp(22px, 2.8vw, 52px);
+  margin: 0.8em 0 0;
+  list-style: none;
+  padding: 0;
+}
+.website a {
+  display: grid;
+  gap: 1.1em;
+  transition: color 0.3s;
+}
+.website-cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #161616;
+  position: relative;
+  border-radius: clamp(8px, 0.85vw, 16px);
+}
+.website-cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #ffffff1c;
+}
+.website-cover img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.75s var(--ease);
+}
+.logo-cover img {
+  width: 76%;
+}
+.logo-cover {
+  aspect-ratio: 1200/833;
+  background: #1b1916;
+}
+.website-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45em 0.7em;
+  align-items: center;
+}
+.website-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em 0.85em;
+  color: #bcbcbc;
+  letter-spacing: 0;
+  font-size: clamp(13px, 0.96vw, 18px);
+}
+.website-no {
+  font-variant-numeric: tabular-nums;
+  color: #909090;
+  border-right: 1px solid #565656;
+  padding-right: 0.85em;
+}
+.website-meta small {
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.website-meta small + span {
+  border-left: 1px solid #565656;
+  padding-left: 0.85em;
+}
+.website[data-kind='demo'] small {
+  font-size: 0.84em;
+  letter-spacing: 0.04em;
+  font-weight: 680;
+  color: var(--green);
+}
+.website-info bdi {
+  font-size: clamp(20px, 1.94vw, 38px);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+  grid-column: 1;
+}
+.website-info .arrow {
+  grid-area: 1/2/3/3;
+  width: 1.8em;
+  height: 1.8em;
+  stroke-width: 1.5;
+  transition: transform 0.4s var(--ease);
+}
+.website a:is(:hover, :focus-visible) {
+  color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .website a:is(:hover, :focus-visible) img {
+    transform: scale(1.035);
+  }
+  .website a:is(:hover, :focus-visible) .arrow {
+    transform: rotate(45deg);
+  }
+}
+#portfolio :is(button, a):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.work-empty {
+  padding: 3em 0;
+  border-top: 1px solid var(--line);
+}
+.work-empty p {
+  font-size: 1.65em;
+  margin-bottom: 1.3em;
+}
+.work-empty button:hover {
+  background: var(--green);
+  color: #111;
+}
+.page-work #projects {
+  scroll-margin-top: clamp(75px, 7.25vw, 128px);
+}
+.page-work #projects .block {
+  padding-top: clamp(40px, 5vw, 100px);
+}
+.demo-heading {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 4vw;
+  margin-bottom: clamp(26px, 3.2vw, 60px);
+}
+.demo-heading h2 {
+  font-size: clamp(44px, 4.75vw, 90px);
+  overflow-wrap: anywhere;
+}
+.demo-heading p {
+  font-size: clamp(16px, 1.16vw, 21px);
+  line-height: 1.52;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1100px) {
+  .work-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+  .find-website {
+    flex: auto;
+  }
+  .find-website input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .page-work .work-head,
+  .demo-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em;
+  }
+  .page-work #portfolio h1 {
+    font-size: clamp(38px, 10vw, 72px);
+  }
+  .page-work #portfolio h1:lang(zh) {
+    font-size: clamp(42px, 10vw, 64px);
+  }
+  .page-work .work-head p {
+    font-size: 15px;
+  }
+  .work-head .under {
+    margin-top: 0.55em;
+  }
+  .work-toolbar {
+    margin-top: 1em;
+    padding: 0.65em 0 1em;
+  }
+  .sectors {
+    gap: 0 1.1em;
+  }
+  .sectors button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .website a {
+    gap: 0.88em;
+  }
+  .website-info bdi {
+    font-size: clamp(19px, 4.9vw, 23px);
+  }
+  .website-info .arrow {
+    width: 1.42em;
+    height: 1.42em;
+  }
+  .demo-heading h2 {
+    font-size: clamp(32px, 8.8vw, 54px);
+  }
+}
+@media (max-width: 700px) {
+  #website-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
