@@ -135,6 +135,9 @@ test('public pages have clean links, distinct metadata and reciprocal language a
   assert.match(read('robots.txt'), /Allow: \/\nSitemap: https:\/\/kitafold.com\/sitemap.xml/)
   const urls = new Set([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]))
   const names = new Set(), summaries = new Set()
+  const logo = readFileSync(join(base, 'assets/kitafold-share.png'))
+  assert.equal(logo.toString('hex', 0, 8), '89504e470d0a1a0a')
+  assert.deepEqual([logo.readUInt32BE(16), logo.readUInt32BE(20)], [1200, 1200])
   for (const url of urls) {
     const { pathname } = new URL(url)
     const html = read(pathname + 'index.html')
@@ -154,6 +157,20 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     assert.equal(graph.url, url)
     assert.equal(graph.inLanguage, lang)
     assert.equal(graph.author.name, 'Eric')
+    assert.equal(graph.author.image, 'https://kitafold.com/assets/eric.webp')
+    const branded = ['', 'studio/', 'contact/', 'consultation/', 'meeting/'].includes(slug)
+    const image = 'https://kitafold.com/assets/' + (branded ? 'kitafold-share.png' : 'fold-0.webp')
+    assert.equal(graph.image, image)
+    for (const tag of ['og:image', 'twitter:image']) {
+      assert.equal(head.split(`"${tag}"`).length, 2)
+      assert.ok(head.includes(`"${tag}" content="${image}"`), url)
+      if (branded) assert.ok(head.includes(`"${tag}:alt" content="KitaFold"`), url)
+    }
+    if (branded) {
+      assert.ok(head.includes('"og:image:type" content="image/png"'))
+      assert.ok(head.includes('"og:image:width" content="1200"'))
+      assert.ok(head.includes('"og:image:height" content="1200"'))
+    }
     assert.equal(graph.isPartOf.name, 'KitaFold')
     names.add(graph.name)
     summaries.add(graph.description)

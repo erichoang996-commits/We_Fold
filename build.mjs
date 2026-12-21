@@ -80,6 +80,7 @@ for (const file of [
   'khmer.woff2',
   'inter-vietnamese.woff2',
   'k.svg',
+  'kitafold-share.png',
   'eric.webp',
   'eric-small.webp',
   'eric-avatar.webp',
