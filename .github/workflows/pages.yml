@@ -50,7 +50,7 @@ jobs:
           KITAFOLD_CONFIG_JSON: ${{ secrets.KITAFOLD_CONFIG_JSON }}
         run: npm run build
       - name: Prepare public IndexNow proof and page fingerprints
-        if: steps.rates.outputs.skip != 'true' && github.ref == 'refs/heads/main' && vars.KITAFOLD_INDEXNOW == 'true'
+        if: steps.rates.outputs.skip != 'true' && github.ref == 'refs/heads/main' && github.repository == 'erichoang996-commits/We_Fold'
         id: indexnow
         run: node tools/indexnow.mjs prepare
       - name: Record checksums
@@ -63,7 +63,7 @@ jobs:
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
               zh-Hans/{work,services,lab,pricing,quote,studio,process,faq,contact,privacy,partners,join,referral,consultation,meeting,web-design,ecommerce,seo}/index.html assets/{showcase.webp,eric.webp,playfair-display.woff2} market.json \
-              site.js quote.js connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
+              site.js quote.js connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml robots.txt assets/favicon.svg
             echo END
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
@@ -129,6 +129,14 @@ jobs:
           assert.ok(urls.length >= 285 && urls.includes('https://kitafold.com/zh-Hans/seo/'))
           console.log('::notice::Verified ' + urls.length + ' sitemap URLs, GTM container and GA4 measurement ID.')
           assert.ok(config.inquiry && page.includes('id="brief-form"'))
+          assert.ok(page.includes('class="kf-icon"') && page.includes('assets/favicon.svg'))
+          const publicMap = await fetch('https://kitafold.com/sitemap.xml', { headers: {'Cache-Control':'no-cache'} })
+          const publicRobots = await fetch('https://kitafold.com/robots.txt')
+          assert.equal(publicMap.status, 200)
+          assert.equal(publicRobots.status, 200)
+          assert.match(await publicRobots.text(), /^Sitemap: https:\/\/kitafold\.com\/sitemap\.xml$/m)
+          assert.deepEqual([...(await publicMap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), urls)
+          console.log('::notice::Live robots.txt and public sitemap.xml verified with ' + urls.length + ' URLs. Icon assets present.')
           if(config.market){
             assert.equal(config.taxBps,800)
             assert.equal(Object.keys(config.prices).length,50)
@@ -178,7 +186,7 @@ jobs:
 
   indexnow:
     needs: [build, publish]
-    if: github.ref == 'refs/heads/main' && vars.KITAFOLD_INDEXNOW == 'true' && needs.build.outputs.indexnow != ''
+    if: github.ref == 'refs/heads/main' && github.repository == 'erichoang996-commits/We_Fold' && needs.build.outputs.indexnow != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -193,7 +201,7 @@ jobs:
       - name: Notify IndexNow after verifying the deployed site
         id: notify
         env:
-          KITAFOLD_INDEXNOW: ${{ vars.KITAFOLD_INDEXNOW }}
+          KITAFOLD_INDEXNOW: 'true'
           INDEXNOW_PAGES: ${{ needs.build.outputs.indexnow }}
         run: node tools/indexnow.mjs notify
       - uses: actions/cache/save@v4

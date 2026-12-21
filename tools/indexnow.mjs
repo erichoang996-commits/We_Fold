@@ -1,11 +1,11 @@
-// Opt in with the KITAFOLD_INDEXNOW repository variable. The key is public
+// Enabled by the KitaFold production workflow. The key is public
 // by design: IndexNow checks for this exact text at the website root.
 import { createHash } from 'node:crypto'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const host = 'kitafold.com'
-const key = 'fda74f60fc0ca97ede2c8104336a8d49'
+const key = 'e8e8b918c7c846729f012e938f917745'
 const keyLocation = `https://${host}/${key}.txt`
 const cache = '.cache/indexnow.json'
 
