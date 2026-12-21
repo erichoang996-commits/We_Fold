@@ -26,7 +26,7 @@ function installQuotation(fx) {
   }
   function pageCount() {
     if (manualCoverage) return manualCoverage
-    const base = siteType === 'business' ? 5 : 1
+    const base = { business: 5, motionSite: 5, interactiveSite: 8, premiumSite: 12 }[siteType] || 1
     return Math.min(languageLimit + 1, base + (selection.pages || 0) + (selection.simplePage || 0))
   }
   coverage.onchange = () => {

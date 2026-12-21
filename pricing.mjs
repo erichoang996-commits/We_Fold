@@ -13,7 +13,32 @@ export const inactiveServices = [
   'ai',
   'saas',
 ]
-export const packages = [
+export const motionSites = ['motionSite', 'interactiveSite', 'premiumSite', 'immersiveSite']
+export const systemSites = [
+  'cmsSite',
+  'memberSite',
+  'bookingSystem',
+  'storeSystem',
+  'crmSystem',
+  'saasPlatform',
+]
+export const motionExtras = [
+  'textReveal',
+  'buttonMotion',
+  'imageReveal',
+  'customCursor',
+  'smoothScroll',
+  'parallax',
+  'pageTransition',
+  'projectGallery',
+  'brandIntro',
+  'logoMotion',
+  'soundEffects',
+  'scrollTimeline',
+  'productViewer',
+]
+export const motionCarePlans = ['motionCare', 'interactiveCare', 'premiumCare', 'immersiveCare']
+export const standardSites = [
   'landing',
   'personal',
   'portfolio',
@@ -23,8 +48,10 @@ export const packages = [
   'shop',
   'industry',
 ]
-export const carePlans = ['maintenance', 'standardCare', 'shopCare']
-export const oneTimeExtras = [
+export const packages = [...standardSites, ...motionSites, ...systemSites]
+export const standardCarePlans = ['maintenance', 'standardCare', 'shopCare']
+export const carePlans = [...standardCarePlans, ...motionCarePlans]
+export const standardExtras = [
   'simplePage',
   'pages',
   'languages',
@@ -36,10 +63,15 @@ export const oneTimeExtras = [
   'localeSeo',
   'productBatch',
 ]
+export const oneTimeExtras = [...standardExtras, ...motionExtras]
 export const extras = [...oneTimeExtras, ...carePlans]
 export const monthly = ['seo', ...carePlans]
 export const services = ['web', ...packages, ...oneTimeExtras, ...monthly]
 export const startingPrices = [
+  ...motionSites,
+  ...systemSites,
+  ...motionExtras,
+  'immersiveCare',
   'web',
   'landing',
   'scheduling',

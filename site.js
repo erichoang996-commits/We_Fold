@@ -205,18 +205,21 @@ $$('[data-filter]').forEach(
     (filter.onclick = () => {
       $$('[data-filter]').forEach((el) => el.setAttribute('aria-pressed', el === filter))
       const planNote = $('[data-plan-note]')
-      if (planNote) planNote.hidden = ['once', 'compare'].includes(filter.dataset.filter)
+      if (planNote) planNote.hidden = !['all', 'addons', 'monthly', 'motionSupport'].includes(filter.dataset.filter)
       $$('[data-kind]').forEach((el) => {
         el.hidden =
           filter.dataset.filter !== 'all' &&
           el.dataset.kind !== filter.dataset.filter &&
-          el.dataset.category !== filter.dataset.filter
+          el.dataset.category !== filter.dataset.filter &&
+          el.dataset.section !== filter.dataset.filter
         if (!el.hidden && !reduced)
           el.animate([{ opacity: 0.3, transform: 'translateY(12px)' }, {}], {
             duration: 420,
             easing: 'ease-out',
           })
       })
+      for (const group of $$('[data-price-group]'))
+        group.hidden = !group.querySelector('[data-kind]:not([hidden])')
     }),
 )
 const modal = $('dialog'),

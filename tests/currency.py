@@ -80,8 +80,8 @@ with sync_playwright() as pl, tempfile.TemporaryDirectory() as tmp:
         old=p.inner_text('.receipt')
         p.click('#close')
         choose(p,'JPY')
-        assert p.locator('.site-choice').count()==10
-        assert p.locator('.extras-list .row').count()==14
+        assert p.locator('.site-choice').count()==20
+        assert p.locator('.extras-list .row').count()==31
         p.fill('#customer','Demo customer')
         p.fill('#reply','demo@example.com')
         check_width(p)

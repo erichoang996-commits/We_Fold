@@ -1,0 +1,57 @@
+.price-section {
+  margin-top: 2.8em;
+}
+.price-section > h2 {
+  display: flex;
+  gap: 0.48em;
+  align-items: center;
+  margin-bottom: 0.65em;
+  font-size: clamp(1.5rem, 2.6vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.price-section > h2::before {
+  content: '';
+  width: 0.46em;
+  height: 0.46em;
+  flex: none;
+  background: #a3ff19;
+  border: 1px solid #5f840f;
+  border-radius: 50%;
+}
+.catalogue-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.4em;
+  margin: 1em 0;
+}
+.catalogue-jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-size: max(15px, 0.85em);
+  font-weight: 550;
+  min-height: 42px;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+.catalogue-jumps a:hover {
+  text-decoration-color: #71ac19;
+}
+.catalogue-jumps .arrow {
+  width: 1em;
+  height: 1em;
+}
+.site-choice input, .extras-title, .row h3 {
+  scroll-margin-top: 7rem;
+}
+.site-choice, .filters button, .plan-pair article {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .row[data-kind] .cost {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

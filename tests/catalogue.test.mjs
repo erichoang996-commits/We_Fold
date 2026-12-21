@@ -6,6 +6,9 @@ import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { sampleMarket } from './example.mjs'
 import { catalogue } from '../src/contact.mjs'
+import { catalogueText } from '../src/catalogue-text.mjs'
+import { calculate, carePlans, motionCarePlans, packages, startingPrices } from '../pricing.mjs'
+import { storefront } from '../tools/finance.mjs'
 import { locales } from '../src/text.mjs'
 
 // A new page must be reachable in every language, including deep links from the finder and FAQ.
@@ -73,11 +76,41 @@ test('isolated configured build exposes only USD offers with no private cost dat
         html,
         /710\.52|1499\.01|costMyr|costUsd|"margin"|undefined|data-key="(brand|film|app|saas|ai|graphic|care|retainer|creative)"/,
       )
-      if (page === 'services') assert.equal((html.match(/class="round" href=/g) || []).length, 21)
+      if (page === 'services')
+        assert.equal((html.match(/class="round" href=/g) || []).length, Object.keys(catalogue).length - 2)
+      if (page === 'pricing') {
+        const t = catalogueText(lang)
+        assert.equal((html.match(/data-kind="/g) || []).length, 50)
+        for (const key of Object.keys(catalogue)) {
+          assert.ok(html.includes('/quote/index.html?add=' + key + '"'), lang + '/' + key)
+          if (t[key]) {
+            assert.ok(html.includes('id="service-' + key + '">' + t[key] + '</h3>'))
+            assert.ok(html.includes('<small>' + t[key + 'D'] + '</small>'))
+          }
+        }
+      }
     }
   }
   assert.throws(
     () => execFileSync(process.execPath, ['build.mjs', '--demo'], { cwd, env, stdio: 'pipe' }),
     /Test rates are disabled/,
   )
+})
+
+test('motion and system quotes separate the initial deposit and one care subscription', () => {
+  const config = storefront({}, sampleMarket).output
+  assert.equal(packages.length, 18)
+  assert.equal(carePlans.length, 7)
+  assert.deepEqual(motionCarePlans.filter((key) => startingPrices.includes(key)), ['immersiveCare'])
+  const { groups: [once, recurring] } = calculate(
+    { interactiveSite: 1, logoMotion: 1, interactiveCare: 1 },
+    config,
+  )
+  assert.deepEqual(
+    [once.subtotal, once.tax, once.usd, once.deposit, once.balance],
+    [72222, 5778, 78000, 39000, 39000],
+  )
+  assert.deepEqual([recurring.usd, recurring.deposit], [7119, null])
+  for (const plan of motionCarePlans)
+    assert.throws(() => calculate({ maintenance: 1, [plan]: 1 }, config), /one maintenance plan/)
 })

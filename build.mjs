@@ -13,13 +13,19 @@ import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
 import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
+import { catalogueText } from './src/catalogue-text.mjs'
 import { billingText } from './src/billing-text.mjs'
 import {
   services,
   coreServices,
   extras,
-  oneTimeExtras,
-  carePlans,
+  standardSites,
+  standardExtras,
+  standardCarePlans,
+  motionSites,
+  motionExtras,
+  motionCarePlans,
+  systemSites,
   languageLimit,
   languagePageLabel,
   monthly,
@@ -59,7 +65,8 @@ save(
   'home.js',
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
 )
-for (const file of ['style.css', 'sculpture.js']) copyFileSync(file, dataDir + '/' + file)
+copyFileSync('sculpture.js', dataDir + '/sculpture.js')
+save('style.css', readFileSync('style.css', 'utf8') + '\n' + readFileSync('src/pricing.css', 'utf8'))
 for (const file of [
   'LICENSE',
   'thai.woff2',
@@ -108,6 +115,7 @@ for (const lang of langs)
       root = '../'.repeat(dir.split('/').length - 1) || './'
     const d = consultation(lang)
     const t = { ...copy[lang], ...billingText(lang) }
+    if (['pricing', 'services', 'quote'].includes(page)) Object.assign(t, catalogueText(lang))
     if (['home', 'work', 'studio', 'lab', 'services'].includes(page)) Object.assign(t, demoLabels(lang))
     if (page === 'lab') Object.assign(t, featureCopy(lang))
     for (const key of inactiveServices) {
@@ -238,34 +246,54 @@ for (const lang of langs)
       `<div class="qty" data-key="${k}"><button aria-label="${t.remove} ${t[k]}">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="${t.quantity} ${t[k]}"><button aria-label="${t.add} ${t[k]}">+</button></div>`
     const coverage = `<label class="language-coverage">${t.languageScope}
       <select id="language-pages">${Array.from({ length: languageLimit + 1 }, (_, i) => `<option value="${i + 1}">${languagePageLabel(i + 1)}</option>`).join('')}</select></label>`
-    const rows = (keys) =>
+    const sections = [
+      ['compare', standardSites],
+      ['motionWeb', motionSites],
+      ['webSystems', systemSites],
+      ['addons', standardExtras],
+      ['animationOptions', motionExtras],
+      ['monthly', page === 'pricing' ? ['seo', ...standardCarePlans] : standardCarePlans],
+      ['motionSupport', motionCarePlans],
+    ]
+    const rows = (keys, group = '') =>
       keys
         .map((k) => {
           const kind = monthly.includes(k) ? 'monthly' : 'once'
           const category = packages.includes(k) ? 'compare' : extras.includes(k) ? 'addons' : ''
           const desc = t[k + 'D'] || t[category || kind]
-          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}"><div><h3 id="service-${k}">${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
+          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
+    const groupedRows = () =>
+      sections.map(([name, keys]) =>
+        `<section class="price-section" data-price-group="${name}"><h2>${t[name]}</h2>${rows(keys, name)}</section>`
+      ).join('')
+    const categoryFilters = () =>
+      filters(['once', 'monthly', 'compare', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
     const types = `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
       <a class="under compare-link" href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a>
-      ${rows(packages)}<h2 class="more-services">${t.addons}</h2>${rows(extras)}
-      <p class="plan-note">${t.careTerms}</p></section>`
+      ${categoryFilters()}${groupedRows()}
+      <p class="plan-note" data-plan-note>${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
         ? comparePlans({ ...guideTools, packages, price }) +
           marketNote +
-          filters(['once', 'monthly', 'compare', 'addons']) +
-          rows(services) +
+          categoryFilters() +
+          rows(['web']) +
+          groupedRows() +
           `<p class="plan-note" data-plan-note>${t.careTerms}</p>`
         : ''
     const pricing = `<section class="wrap block">${listing}</section>`
+    const jumpLinks = (targets) =>
+      `<div class="catalogue-jumps">${targets.map(([id, name]) =>
+        `<a href="#${id}">${t[name]} ${arrow('down')}</a>`
+      ).join('')}</div>`
     const siteChoices = [...packages, 'web', 'existing']
       .map((k) => {
         const title = k === 'web' ? t.customSite : k === 'existing' ? t.existingSite : t[k]
         return `<div class="site-choice">
-        <label><input type="radio" name="siteType" value="${k}"><span>${title}</span></label>
+        <label><input type="radio" id="pick-${k}" name="siteType" value="${k}"><span>${title}</span></label>
         <p>${t[k + 'D']}</p>
         ${k === 'existing' ? '' : price(k)}
       </div>`
@@ -281,14 +309,18 @@ for (const lang of langs)
       <div id="website-type">${step(1, t.chooseSite)}
         <p class="scope-note">${d.scope} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
         ${marketNote}
+        ${jumpLinks([['pick-motionSite', 'motionWeb'], ['pick-cmsSite', 'webSystems'], ['pick-existing', 'existingSite']])}
         <div class="site-grid" role="radiogroup" aria-label="${t.chooseSite}">${siteChoices}</div>
         ${siteQuantity}
         <button class="under proceed" data-step="extra-services" disabled>${t.nextStep} · ${t.chooseExtras} ${arrow('down')}</button>
       </div>
       <div id="extra-services">${step(2, t.chooseExtras)}
-        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${t.once}</h3>${rows(oneTimeExtras)}
-        <h3 class="extras-title">${t.monthly}</h3>${rows(['seo'])}
-        <p class="plan-note">${t.careTerms}</p>${rows(carePlans)}</fieldset>
+        ${jumpLinks([['animation-options', 'animationOptions'], ['monthly-options', 'monthly'], ['motion-support', 'motionSupport']])}
+        <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${t.once}</h3>${rows(standardExtras)}
+        <h3 id="animation-options" class="extras-title">${t.animationOptions}</h3>${rows(motionExtras)}
+        <h3 id="monthly-options" class="extras-title">${t.monthly}</h3>${rows(['seo'])}
+        <p class="plan-note">${t.careTerms}</p>${rows(standardCarePlans)}
+        <h3 id="motion-support" class="extras-title">${t.motionSupport}</h3>${rows(motionCarePlans)}</fieldset>
         <button class="under proceed" data-step="brief" disabled>${t.nextStep} · ${t.briefTitle} ${arrow('down')}</button>
       </div>
       <div id="brief">${step(3, t.briefTitle)}

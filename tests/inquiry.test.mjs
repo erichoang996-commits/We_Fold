@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { storefront } from '../tools/finance.mjs'
 import { sampleMarket } from './example.mjs'
-import { services, calculate, unitQuote } from '../pricing.mjs'
+import { services, calculate, unitQuote, carePlans } from '../pricing.mjs'
 import { businessContact } from '../src/contact.mjs'
 import { deliverInquiry, inquiryProvider, inquiryFields, contactType } from '../src/inquiry.mjs'
 
@@ -47,6 +47,33 @@ test('approved gross USD rates cover every quote item and already include tax', 
     features: 26919,
     seo: 10800,
     maintenance: 2397,
+    motionSite: 40190,
+    interactiveSite: 68762,
+    premiumSite: 116381,
+    immersiveSite: 211619,
+    textReveal: 2095,
+    buttonMotion: 2095,
+    imageReveal: 3048,
+    customCursor: 4476,
+    smoothScroll: 4476,
+    parallax: 6857,
+    pageTransition: 9238,
+    projectGallery: 11619,
+    brandIntro: 16381,
+    logoMotion: 9238,
+    soundEffects: 4476,
+    scrollTimeline: 16381,
+    productViewer: 30667,
+    motionCare: 3548,
+    interactiveCare: 7119,
+    premiumCare: 11881,
+    immersiveCare: 21405,
+    cmsSite: 56857,
+    memberSite: 92571,
+    bookingSystem: 116381,
+    storeSystem: 140190,
+    crmSystem: 164000,
+    saasPlatform: 235429,
   }
   assert.deepEqual(config.prices, gross)
   for (const k of services) {
@@ -61,7 +88,7 @@ test('approved gross USD rates cover every quote item and already include tax', 
   )
   assert.deepEqual([groups[1].usd, groups[1].deposit], [10800, null])
   const all = calculate(
-    { ...Object.fromEntries(services.map((k) => [k, 3])), standardCare: 0, shopCare: 0 },
+    Object.fromEntries(services.map((k) => [k, carePlans.includes(k) && k !== 'maintenance' ? 0 : 3])),
     config,
   )
   for (const g of all.groups) {
