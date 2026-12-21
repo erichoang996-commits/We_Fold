@@ -22,6 +22,7 @@ jobs:
     outputs:
       artifact: ${{ steps.prepare.outputs.artifact }}
       checksums: ${{ steps.prepare.outputs.checksums }}
+      indexnow: ${{ steps.indexnow.outputs.pages }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -48,6 +49,10 @@ jobs:
           KITAFOLD_INQUIRY_URL: ${{ vars.KITAFOLD_INQUIRY_URL }}
           KITAFOLD_CONFIG_JSON: ${{ secrets.KITAFOLD_CONFIG_JSON }}
         run: npm run build
+      - name: Prepare public IndexNow proof and page fingerprints
+        if: steps.rates.outputs.skip != 'true' && github.ref == 'refs/heads/main' && vars.KITAFOLD_INDEXNOW == 'true'
+        id: indexnow
+        run: node tools/indexnow.mjs prepare
       - name: Record checksums
         if: steps.rates.outputs.skip != 'true'
         id: prepare
@@ -170,3 +175,29 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/check-tag"
           "$RUNNER_TEMP/check-tag/bin/python" -m pip install --disable-pip-version-check playwright==1.56.0
           "$RUNNER_TEMP/check-tag/bin/python" tests/live_tag.py
+
+  indexnow:
+    needs: [build, publish]
+    if: github.ref == 'refs/heads/main' && vars.KITAFOLD_INDEXNOW == 'true' && needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow after verifying the deployed site
+        id: notify
+        env:
+          KITAFOLD_INDEXNOW: ${{ vars.KITAFOLD_INDEXNOW }}
+          INDEXNOW_PAGES: ${{ needs.build.outputs.indexnow }}
+        run: node tools/indexnow.mjs notify
+      - uses: actions/cache/save@v4
+        if: steps.notify.outputs.cache == 'true'
+        with:
+          path: .cache/indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
