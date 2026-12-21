@@ -102,7 +102,9 @@ with sync_playwright() as pw:
         assert p.locator('#services details[open]').count()==1
         p.click('#services .spread a.pill')
         p.click('[data-filter=monthly]')
-        assert p.locator('.row:visible').count()==4
+        monthly = p.locator('.row:visible [data-price]').evaluate_all('els => els.map(e => e.dataset.price)')
+        assert monthly == ['seo','maintenance','standardCare','shopCare',
+                           'motionCare','interactiveCare','premiumCare','immersiveCare'], monthly
         p.click('header .logo')
         p.click('.hero-foot .scroll')
         p.wait_for_url('**/*#projects')

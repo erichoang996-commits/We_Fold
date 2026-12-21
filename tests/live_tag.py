@@ -46,8 +46,10 @@ def check(browser):
     page.click('[data-choice=yes]')
     page.wait_for_timeout(7000)
     views = events.count((STREAM, 'page_view'))
-    print(f'::notice::Chrome on kitafold.com. GTM HTTP {statuses.get(CONTAINER, "n/a")}, '
-          f'Google tag HTTP {statuses.get(STREAM, "n/a")}, GA4 page views intercepted after opt-in {views}.')
+    print(f'::notice::Chrome on kitafold.com. GTM HTTP {statuses.get(CONTAINER, "n/a")}. '
+          f'No collection before consent. Intercepted {views} page_view for {STREAM} after consent.')
+    if statuses.get(CONTAINER) != 200:
+        print(f'::warning::Check GTM availability. GA4 fallback status {statuses.get(STREAM, "n/a")}.')
     assert views == 1, 'Expected one GA4 page_view for the configured data stream'
     context.close()
 

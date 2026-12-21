@@ -337,6 +337,7 @@
 }
 .hero-links {
   display: flex;
+  align-items: flex-start;
   gap: clamp(24px, 4vw, 85px);
   margin-top: clamp(20px, 4.1svh, 72px);
   animation: rise 0.8s 0.37s var(--ease) backwards;
