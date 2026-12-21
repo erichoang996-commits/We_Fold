@@ -58,7 +58,7 @@ jobs:
             echo 'checksums<<END'
             sha256sum index.html {zh-Hans,vi,th,km,zh-HK,zh-TW,work}/index.html \
               zh-Hans/{work,services,lab,pricing,quote,studio,process,faq,contact,privacy,partners,join,referral,consultation,meeting,web-design,ecommerce,seo}/index.html assets/{showcase.webp,eric.webp,playfair-display.woff2} market.json \
-              site.js quote.js connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
+              site.js quote.js assets/measure.html connect.js connect.css style.css home.css features.css features.js sculpture.js home.js portfolio.css portfolio.js assets/portfolio/*.webp assets/thumbs/*.webp assets/{hero,eric-small,eric-avatar,editorial,chrome-0,chrome-1,chrome-2}.webp assets/anim0.mp4 assets/opening.m4a assets/flags/{vn,th,kh,hk,tw}.svg sitemap.xml
             echo END
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
@@ -113,6 +113,13 @@ jobs:
           const {config} = JSON.parse(page.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
           assert.ok(!config.demo && !page.includes('class="test-strip"'))
           assert.equal(config.whatsapp,'601137952214')
+          assert.ok(page.includes('data-ga="G-R8XEL5Q5TQ"'))
+          const sitemap = await fetch('https://kitafold.com/sitemap.xml?v=' + process.env.GITHUB_RUN_ID)
+          assert.equal(sitemap.status, 200)
+          const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+          assert.equal(new Set(urls).size, urls.length)
+          assert.ok(urls.length >= 285 && urls.includes('https://kitafold.com/zh-Hans/seo/'))
+          console.log('::notice::Verified ' + urls.length + ' sitemap URLs and the consent-gated GA4 measurement ID.')
           assert.ok(config.inquiry && page.includes('id="brief-form"'))
           if(config.market){
             assert.equal(config.taxBps,800)

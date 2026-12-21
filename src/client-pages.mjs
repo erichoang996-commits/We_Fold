@@ -1,5 +1,5 @@
 // Render these blocks at build time. All quotes and currency controls use the main catalogue.
-export function clientPages({ t, c, price, link, arrow, root, contact, words, provider, home }) {
+export function clientPages({ analytics, t, c, price, link, arrow, root, contact, words, provider, home }) {
   const quick = (page, label, extra = '') =>
     `<a class="under" href="${link(page)}${extra}">${label}${arrow()}</a>`
   const select = (k) => quick('quote', t.quote, '?add=' + k)
@@ -74,6 +74,7 @@ export function clientPages({ t, c, price, link, arrow, root, contact, words, pr
     </div></section>`
   const privacy = `<section class="wrap client-body data-notice">
      ${c.privacy.map(([label, body], i) => `<div><h2>${label}</h2><p>${body.replace('{provider}', provider)}</p></div>`).join('')}
+     ${analytics.privacy}
      <div><h2>${words.code}</h2><p>${words.notice}</p></div>
      <div><h2>${c.contactTitle}</h2><div><p>${c.requests}</p>${email}</div></div></section>`
   return { finder, links, process, faq, contact: contactPage, privacy }

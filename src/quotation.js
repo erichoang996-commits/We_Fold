@@ -482,6 +482,7 @@ function installQuotation(fx) {
           status.textContent = ''
           try {
             await deliverInquiry(config.inquiry, receipt)
+            document.dispatchEvent(new Event('kf-lead'))
             submitted = { id: receipt.id, key }
             try {
               sessionStorage.setItem(prefix + 'submitted', JSON.stringify(submitted))

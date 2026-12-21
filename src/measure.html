@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>KitaFold</title>
+<script>
+  // The parent starts this empty document only after consent. A direct visit does nothing.
+  window.dataLayer = []
+  function gtag() { window.dataLayer.push(arguments) }
+  function startMeasurement(id, url, title, source) {
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied',
+    })
+    gtag('js', new Date())
+    gtag('config', id, {
+      page_location: url, page_title: title, page_referrer: source,
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_expires: 15552000, cookie_update: false,
+    })
+    const script = document.createElement('script')
+    script.async = true
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+    document.head.append(script)
+  }
+</script>

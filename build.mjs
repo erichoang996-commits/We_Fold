@@ -12,6 +12,7 @@ import { specialties } from './src/service-copy.mjs'
 import { discover, searchMetadata, serviceLinks, servicePage } from './src/discovery.mjs'
 import { connectCopy, connectRoutes } from './src/connect-copy.mjs'
 import { connectionPanel } from './src/connect.mjs'
+import { analyticsCopy } from './src/analytics-copy.mjs'
 import { clientPages } from './src/client-pages.mjs'
 import { customerCopy } from './src/customer-copy.mjs'
 import { inquiryProvider } from './src/inquiry.mjs'
@@ -71,7 +72,7 @@ save(
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
 )
 copyFileSync('sculpture.js', dataDir + '/sculpture.js')
-save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
+save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css', 'src/analytics.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
 for (const file of [
   'LICENSE',
   'thai.woff2',
@@ -112,6 +113,7 @@ save(
     'src/language-menu.js',
     'src/currency.js',
     'src/self-check.js',
+    'src/analytics.js',
     'site.js',
   ]),
 )
@@ -229,7 +231,9 @@ for (const lang of langs)
       }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
     }
     const guideTools = { lang, d, t, link, arrow }
+    const analytics = demo ? { settings: '', privacy: '', panel: '' } : analyticsCopy(lang, link('privacy'), c.privacyTitle)
     const client = clientPages({
+      analytics,
       t,
       c,
       price,
@@ -441,10 +445,10 @@ for (const lang of langs)
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
     ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">WhatsApp ${arrow()}</a></div>` : ''}
-    <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}</div>
+    <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}${analytics.settings}</div>
     <div class="footer-links connect-footer">${['consultation','meeting','partners','join','referral'].map((key) => `<a href="${link(key)}">${words[key].title} ${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
- </div></footer>`
+ </div></footer>${analytics.panel}`
     const offers = (
       detail ? specialties[page].items :
       ['pricing', 'quote', 'services'].includes(page)
@@ -515,6 +519,7 @@ for (const lang of langs)
       template.replace(/{{(\w+)}}/g, (_, key) => data[key]),
     )
   }
+copyFileSync('src/measure.html', dataDir + '/assets/measure.html')
 save('market.json', JSON.stringify(config.market))
 save(
   'sitemap.xml',

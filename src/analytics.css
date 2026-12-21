@@ -1,0 +1,45 @@
+#analytics-settings:hover { color: var(--green); }
+#analytics-choice {
+  position: fixed;
+  z-index: 4;
+  inset: auto auto max(16px, env(safe-area-inset-bottom)) clamp(12px, 2.2vw, 40px);
+  width: min(405px, calc(100% - 24px));
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 18px 20px;
+  color: white;
+  background: var(--ink);
+  border: 1px solid #555650;
+  border-radius: 18px;
+  box-shadow: 0 6px 21px #0002;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+#analytics-choice a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#analytics-choice div { display: flex; gap: 10px; margin-top: 14px; }
+#analytics-choice button {
+  flex: 1;
+  min-height: 44px;
+  text-align: center;
+  border-radius: 30px;
+  font-weight: 550;
+  border: 1px solid #999;
+}
+#analytics-choice button[aria-pressed=true] { border-color: var(--green); }
+#analytics-choice button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--green);
+}
+[data-opening] #analytics-choice,
+body:has(#nav.open, .langs[open], .currency[open]) #analytics-choice { display: none; }
+@media (min-width: 1300px) and (min-height: 780px) {
+  .page-home #analytics-choice { left: 44%; }
+}
+@media print {
+  #analytics-choice { display: none; }
+}

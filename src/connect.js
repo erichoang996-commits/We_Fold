@@ -122,6 +122,7 @@ function installConnection() {
   chat.onclick = () => {
     if (!canSend()) return
     window.open('https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(message.message), '_blank', 'noopener,noreferrer')
+    document.dispatchEvent(new Event('kf-whatsapp'))
     tell(t.manualBrief)
     showInvite()
   }
@@ -132,6 +133,7 @@ function installConnection() {
     tell(t.submitting)
     try {
       await deliverContact(config.inquiry, message)
+      if (kind === 'consultation' || kind === 'meeting') document.dispatchEvent(new Event('kf-lead'))
       done = true
       review.hidden = true
       tell(words.sent + ' ' + reference)
