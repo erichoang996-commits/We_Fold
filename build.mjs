@@ -4,7 +4,7 @@ import { languageMenu } from './src/languages.mjs'
 import { featurePage, featureCopy } from './src/features.mjs'
 import { examples, sampleArt, demoLabels } from './src/showcase.mjs'
 import { openingPrint, portfolio, portfolioLabels, portfolioSection } from './src/portfolio.mjs'
-import { homeSections, ribbon } from './src/home.mjs'
+import { homeSections, ribbon, homeOpening } from './src/home.mjs'
 import { growthGuide } from './src/guides.mjs'
 import { consultation, comparePlans, siteCase } from './src/consultation.mjs'
 import { selfCheck } from './src/self-check.mjs'
@@ -37,6 +37,7 @@ if (!demo) {
 }
 const dataDir = demo ? 'demo-dist' : 'dist'
 const template = readFileSync('index.html', 'utf8')
+const openingScript = readFileSync('src/opening.js', 'utf8')
 const primary = ['work', 'services', 'lab', 'pricing', 'studio']
 const clientRoutes = ['process', 'faq', 'contact', 'privacy']
 const pages = ['home', ...primary, 'quote', ...clientRoutes]
@@ -75,6 +76,7 @@ for (const file of [
   'poster.webp',
   'showcase.webp',
   'inter-latin-wght-normal.woff2',
+  'opening.m4a',
   'fold.mp4',
   'mobile.mp4',
   'fold-small.webp',
@@ -433,6 +435,7 @@ for (const lang of langs)
       meta,
       root,
       page,
+      opening: home ? homeOpening(t, lang, root) + `<script>${openingScript}</script>` : '',
       header: header + (demo ? `<div class="test-strip">${t.demo}</div>` : ''),
       content,
       footer,

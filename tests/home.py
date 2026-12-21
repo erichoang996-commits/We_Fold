@@ -28,6 +28,7 @@ with sync_playwright() as pw:
         p.on('pageerror', lambda error: errors.append(str(error)))
         p.on('response', lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
         p.goto(base + path)
+        p.locator('#intro').wait_for(state='hidden', timeout=24000)
         p.evaluate('document.fonts.ready')
         if not touch:
             assert p.locator('.hello a').get_attribute('href') == 'https://wa.me/601137952214'

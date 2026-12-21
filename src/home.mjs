@@ -107,3 +107,60 @@ export function homeSections({
       <h2>${t.servicesTitle}</h2><p>${t.servicesIntro}</p>${btn('services', t.services, 'outline')}</div>`
   return { hero, intro, gallery, serviceIntro }
 }
+
+// Keep the visible names brief. Translations and screen-reader text come from
+// the same service catalogue as the quote builder.
+const openingServices = [
+  ['web', 'Web design'],
+  ['landing', 'Landing pages'],
+  ['shop', 'Online stores'],
+  ['scheduling', 'Online booking'],
+  ['maintenance', 'Website care'],
+  ['seo', 'SEO'],
+]
+const soundLabels = {
+  en: ['Sound', 'Tap for sound'],
+  'zh-Hans': ['声音', '轻点开启声音'],
+  'zh-HK': ['聲音', '輕觸開啟聲音'],
+  'zh-TW': ['聲音', '輕觸開啟聲音'],
+  ms: ['Bunyi', 'Ketik untuk bunyi'],
+  vi: ['Âm thanh', 'Chạm để bật âm thanh'],
+  th: ['เสียง', 'แตะเพื่อเปิดเสียง'],
+  km: ['សំឡេង', 'ប៉ះដើម្បីបើកសំឡេង'],
+  ja: ['音声', 'タップして音声をオン'],
+  ko: ['소리', '탭하여 소리 켜기'],
+  id: ['Suara', 'Ketuk untuk menyalakan suara'],
+  es: ['Sonido', 'Toca para activar el sonido'],
+  fr: ['Son', 'Touchez pour activer le son'],
+  de: ['Ton', 'Tippen für Ton'],
+  'pt-BR': ['Som', 'Toque para ativar o som'],
+}
+export function homeOpening(t, lang, root) {
+  const [sound, prompt] = soundLabels[lang] || soundLabels.en
+  const services = openingServices.map(([key]) => t[key])
+  const names = openingServices.map(([, name]) => `<span>${name}</span>`).join('')
+  const captions = lang === 'en' ? '' : services.map((name) => `<span>${name}</span>`).join('')
+  return `<div id="intro" hidden role="group" aria-label="KitaFold · ${services.join(' · ')}">
+    <audio preload="none" data-src="${root}assets/opening.m4a"></audio>
+    <button type="button" class="opening-audio" aria-pressed="false" aria-label="${sound}" hidden>
+      <span>${prompt}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <div class="opening-type" aria-hidden="true" lang="en">
+      <div class="opening-pair">
+        <div class="opening-action"><span><span>we</span> do</span><i></i></div>
+        <div class="opening-reel"><div class="opening-roll">${names}</div></div>
+        <div class="opening-captions" lang="${lang}">${captions}</div>
+      </div>
+      <div class="opening-follow"></div>
+      <div class="opening-beat"><b>us</b><span>now</span></div>
+      <div class="opening-tag"><b>#</b>kita<b>fold</b></div>
+      <div class="opening-signature"><div class="opening-brand"><img src="${root}assets/k.svg" alt="">KitaFold</div></div>
+    </div>
+    <div class="opening-summary" aria-hidden="true">${services.map((name) => `<div>${name}</div>`).join('')}</div>
+  </div>`
+}

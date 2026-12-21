@@ -9,6 +9,8 @@
 - `index.html` 是模板。入口、页面和元数据来自 `build.mjs`，导航及文案来自 `src/text.mjs` 与 `src/regions.mjs`。15 个站内语言及地区版本共 165 页，均有独立网址。
 - `style.css` 负责排版、响应式布局和动态效果。标志在 `assets/k.svg`，荧光绿为 `#a3ff19`。
 - `src/motion.js` 负责桌面鼠标跟随、滚轮缓动、标题进场、作品悬停预览及首页服务区的自动展开。触屏沿用原生滚动，开启系统减少动态效果后可手动展开服务。页面过渡采用 View Transition API，旧版浏览器沿用正常跳转。
+- 首页在当前标签页第一次访问时播放约 18.7 秒的服务介绍。开场逻辑在 `src/opening.js`，服务和提示在 `src/home.mjs`。直接加载 `/#intro` 或 `/zh-Hans/#intro` 可重播。指向具体内容的链接直接到达对应区块。系统开启减少动态效果时会短暂显示静态服务清单。
+- `assets/opening.m4a` 从提供的录屏直接提取。进入动态开场时尝试有声播放，浏览器要求手势时可点画面开声。右下角按钮只控制声音。可运行 `python tests/opening.py` 和 `python tests/opening_audio.py` 检查两种自动播放策略及画面同步。
 - 首页以 Eric 的个人照片为背景。`assets/eric.webp` 是在用户提供的照片基础上用 AI 扩展的横向版本，人物和场景细节可能与原照略有不同。首页快捷联系方式由 `src/contact.mjs` 提供。首页和个人介绍页共用可拖动的网站改版对比和 `src/guides.mjs` 中的五篇本地化网站增长指南。
 - 个人介绍页使用 `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
 - 首页展示区和 `/work/` 使用 `src/showcase.mjs`、`src/showcase-ui.js` 和 `assets/showcase.webp`。四项互动均为设计示例，图片由 AI 生成。首页弹窗和示例页使用同一套交互。切换示例时，品牌名、购物袋、模拟报名和搜索预览只在当前页内存中保留。参赛体验票可在本地下载。分享 /work/#demo-shop 等链接只会定位到示例，获取报价时仅传入已有服务的编号。

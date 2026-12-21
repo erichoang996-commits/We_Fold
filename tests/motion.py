@@ -11,6 +11,7 @@ def load(browser, **options):
     tab.on('pageerror', lambda error: errors.append(str(error)))
     tab.set_default_timeout(5500)
     tab.goto(site)
+    tab.locator('#intro').wait_for(state='hidden', timeout=24000)
     tab.wait_for_function("!!document.querySelector('.pointer')")
     return tab
 

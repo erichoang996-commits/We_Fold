@@ -22,6 +22,7 @@ function installWheel(preference) {
   function wheel(e) {
     if (
       preference.matches ||
+      document.documentElement.hasAttribute('data-opening') ||
       e.defaultPrevented ||
       !e.cancelable ||
       !e.deltaY ||

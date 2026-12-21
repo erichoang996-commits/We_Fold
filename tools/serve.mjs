@@ -8,6 +8,7 @@ const mime = {
   '.css': 'text/css',
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
+  '.m4a': 'audio/mp4',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml',
@@ -42,7 +43,7 @@ createServer((req, res) => {
       Vary: 'Accept-Encoding',
       'Accept-Ranges': 'bytes',
       'X-Robots-Tag': 'noindex, nofollow',
-      'Cache-Control': /woff2|webp|mp4/.test(path) ? 'public,max-age=3600' : 'no-cache',
+      'Cache-Control': /woff2|webp|mp4|m4a/.test(path) ? 'public,max-age=3600' : 'no-cache',
     })
     if (req.method === 'HEAD') return res.end()
     const stream = createReadStream(path, { start, end })
