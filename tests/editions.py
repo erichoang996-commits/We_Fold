@@ -50,10 +50,12 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
         def visible_prices():
             return p.locator('.row:visible [data-price]').evaluate_all('els=>els.map(e=>e.dataset.price)')
         p.click('.specialty-links a[href$="#website-care"]')
+        p.wait_for_selector('#website-care[aria-pressed=true]')
         assert visible_prices()==['maintenance','standardCare','shopCare','motionCare','interactiveCare','premiumCare','immersiveCare']
         p.click('[data-filter=seo]')
         assert set(visible_prices())=={'audit','tracking','localProfile','localeSeo','seo'}
         p.click('.specialty-links a[href$="#customer-support"]')
+        p.wait_for_selector('#customer-support[aria-pressed=true]')
         assert visible_prices()==['supportSystem','supportSetup']
         p.click('.row [data-package=supportSetup] summary')
         assert '第三方' in p.inner_text('.row [data-package=supportSetup]')

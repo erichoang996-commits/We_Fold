@@ -172,7 +172,7 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     assert.equal(graph.inLanguage, lang)
     assert.equal(graph.author.name, 'Eric')
     assert.equal(graph.author.image, 'https://kitafold.com/assets/eric.webp')
-    const branded = ['', 'studio/', 'contact/', 'consultation/', 'meeting/'].includes(slug)
+    const branded = ['', 'studio/', 'contact/', 'consultation/', 'meeting/', 'pricing/'].includes(slug)
     const image = 'https://kitafold.com/assets/' + (branded ? 'kitafold-share.png' : 'fold-0.webp')
     assert.equal(graph.image, image)
     for (const tag of ['og:image', 'twitter:image']) {
@@ -196,6 +196,31 @@ test('public pages have clean links, distinct metadata and reciprocal language a
       const target = 'https://kitafold.com/' + (['en','x-default'].includes(code) ? '' : code + '/') + slug
       assert.ok(urls.has(target), target)
       assert.equal(links.get(code), target)
+    }
+    if (slug === 'pricing/') {
+      const stateOf = html => JSON.parse(html.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
+      const {share, t} = stateOf(html)
+      assert.equal(share.items.all.url, url + '#catalogue')
+      assert.equal(Object.keys(share.items).length, Object.keys(catalogue).length + 11)
+      const viewed = new Set()
+      for (const [id, item] of Object.entries(share.items)) {
+        if (id === 'all') continue
+        const [key, n] = id.split('-')
+        assert.ok(html.includes(`data-share="${key}"`))
+        assert.ok(item.url.startsWith(url) && !viewed.has(item.url) && !urls.has(item.url))
+        viewed.add(item.url)
+        const card = read(new URL(item.url).pathname + 'index.html')
+        assert.doesNotMatch(card, /undefined|\[object Object\]|PRIVATE-NOTE/)
+        assert.ok(card.includes(`<h1>${t[key]}</h1>`))
+        assert.ok(card.includes(`<link rel="canonical" href="${url}">`))
+        assert.ok(card.includes('name="robots" content="noindex,follow"'))
+        assert.ok(card.includes(`property="og:url" content="${item.url}"`))
+        assert.ok(card.includes('property="og:image" content="https://kitafold.com/assets/kitafold-share.png"'))
+        assert.ok(card.replaceAll('&amp;', '&').includes(`<title>${t[key]} · ${item.price} · ${item.period} · KitaFold · Eric</title>`))
+        assert.ok(card.includes('/quote/?add=' + key + (key === 'languages' ? '&amp;langPages=' + (n || 1) : '') + '"'))
+        assert.deepEqual(stateOf(card).share.items, {[key]: item})
+        assert.ok(item.summary && item.period && item.price)
+      }
     }
     if (['seo/', 'web-design/', 'ecommerce/'].includes(slug)) {
       assert.equal(graph.about['@type'], 'Service')

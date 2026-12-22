@@ -1,3 +1,4 @@
+import { sharing, writeCards } from './src/share-pages.mjs'
 import { icon } from './src/icons.mjs'
 import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
 import { copy, locales } from './src/text.mjs'
@@ -73,6 +74,10 @@ save(
   'home.js',
   ['src/kinetic-fold.js', 'src/home.js'].map((file) => readFileSync(file, 'utf8')).join('\n'),
 )
+// uqr 0.1.2 (MIT), bundled locally to keep the destination out of external QR services.
+save('share-qr.js', '/*\n' + readFileSync('src/vendor/uqr.LICENSE','utf8') + '*/\n' + readFileSync('src/vendor/uqr.mjs','utf8'))
+copyFileSync('src/share.js',dataDir + '/share.js')
+copyFileSync('src/share.css',dataDir + '/share.css')
 copyFileSync('sculpture.js', dataDir + '/sculpture.js')
 save('style.css', ['style.css', 'src/pricing.css', 'src/discovery.css', 'src/analytics.css', 'src/icons.css'].map(file => readFileSync(file, 'utf8')).join('\n'))
 for (const file of [
@@ -148,8 +153,9 @@ for (const lang of langs)
     d.pitch = pitch
     urls.push(url)
     mkdirSync(dataDir + '/' + dir, { recursive: true })
-    const logo = `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
-    const header = `<header class="wrap">${logo}
+    const brand = (root,link) => `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
+    const logo = brand(root, link)
+    const makeHeader = (root, link, localized, english, quoteURL) => `<header class="wrap">${brand(root, link)}
     <nav id="nav">${[...primary, 'process', 'faq', 'contact']
       .map(
         (p) =>
@@ -158,14 +164,15 @@ for (const lang of langs)
       .join(
         '',
       )}${page === 'home' ? `<a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a>` : ''}</nav>
-    <div class="actions">${languageMenu(lang, root, (locale) => link(page, locale), canonical('en', page))}
+    <div class="actions">${languageMenu(lang, root, localized, english)}
     <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
       <div class="currency-panel"><div class="spread"><strong>${t.currency}</strong><button data-info aria-label="${t.info}">ⓘ</button></div>
       <input type="search" aria-label="${t.searchFx}" placeholder="${t.searchFx}" autocomplete="off" spellcheck="false">
       <div id="fx-list"></div><small class="market-status"></small></div>
     </details>
-    <a class="pill lime" aria-label="${t.talk}" href="${link('quote')}">${icon('quote')}${t.talk}</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
+    <a class="pill lime" aria-label="${t.talk}" href="${quoteURL}">${icon('quote')}${t.talk}</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${t.menu}"><b></b><b></b></button></div>
  </header>`
+    const header = makeHeader(root, link, locale=>link(page, locale), canonical('en',page), link('quote'))
     const profile = `<section class="wrap intro profile">
       <div>
         <h1>${t.studioTitle}</h1>
@@ -228,8 +235,8 @@ for (const lang of langs)
       </div></section>`
     }
     const marketNote = `<div class="market-note"><button data-info>USD · ${t.info} ⓘ</button><small class="market-status"></small></div>`
-    const price = (k) => {
-      const unit = unitQuote(k, config)
+    const price = (k, pageCount = 1) => {
+      const unit = unitQuote(k, config, pageCount)
       return `<div class="cost" data-price="${k}">${
         unit.usd == null
           ? t.onRequest
@@ -238,7 +245,10 @@ for (const lang of langs)
       }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
     }
     const scope = makeScope(lang, t)
-    const guideTools = { lang, d, t, link, arrow, scope }
+    const shareData = (['services','pricing'].includes(page) || detail) && !demo
+      ? sharing({ t, lang, scope, config, canonical, keys: specialties[page]?.items }) : null
+    const share = key => shareData?.button(key) || ''
+    const guideTools = { lang, d, t, link, arrow, scope, share }
     const analytics = demo ? { settings: '', privacy: '', panel: '' } : analyticsCopy(lang, link('privacy'), c.privacyTitle)
     const client = clientPages({
       analytics,
@@ -286,7 +296,7 @@ for (const lang of langs)
             : ['supportSetup','supportSystem'].includes(k) ? 'supportFilter'
             : monthly.includes(k) ? 'careFilter' : ''
           return `<div class="row" data-focus="${focus}" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3>${scope.render(k) || `<small>${desc}</small>`}${k === 'languages' ? coverage : ''}</div>${price(k)}
-      ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
+      ${page !== 'quote' ? `<div class="offer-actions">${share(k)}<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a></div>` : quantity(k)}</div>`
         })
         .join('')
     const groupedRows = () =>
@@ -295,13 +305,14 @@ for (const lang of langs)
       ).join('')
     const categoryFilters = () =>
       filters(['compare', 'seo', 'careFilter', 'supportFilter', 'once', 'monthly', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
+    const catalogueBar = `<div class="catalogue-bar" id="catalogue"><span>KitaFold / Eric</span>${share('all')}</div>`
     const types = `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
       <a class="under compare-link" href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a>
-      <p class="scope-note">${scope.w.policy}</p>${categoryFilters()}${rows(['web'])}${groupedRows()}
+      ${catalogueBar}<p class="scope-note">${scope.w.policy}</p>${categoryFilters()}${rows(['web'])}${groupedRows()}
       <p class="plan-note" data-plan-note>${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
-        ? comparePlans({ ...guideTools, packages: [...packages, 'web'], price }) +
+        ? catalogueBar + comparePlans({ ...guideTools, packages: [...packages, 'web'], price }) +
           `<p class="scope-note">${scope.w.policy}</p>` +
           marketNote +
           categoryFilters() +
@@ -505,7 +516,9 @@ for (const lang of langs)
       footer,
       close: t.close,
       intro: home || directory || connect || detail ? '' : intro,
-      sculpture: connect
+      sculpture: shareData
+        ? `<link rel="stylesheet" href="${root}share.css"><script defer src="${root}share.js"></script>`
+        : connect
         ? `<link rel="stylesheet" href="${root}connect.css"><script defer src="${root}connect.js"></script>`
         : directory
         ? `<link rel="stylesheet" href="${root}portfolio.css"><script defer src="${root}portfolio.js"></script>`
@@ -523,6 +536,7 @@ for (const lang of langs)
         root,
         config,
         quote: link('quote'),
+        share: shareData ? { words:shareData.words, items:shareData.items } : undefined,
         quoteScopes: page === 'quote' ? scope.receipts() : undefined,
         lang,
         connect: connect ? { words, goal: c.goal, consultURL: canonical(lang, 'consultation') } : undefined,
@@ -534,6 +548,17 @@ for (const lang of langs)
       dir + 'index.html',
       template.replace(/{{(\w+)}}/g, (_, key) => data[key]),
     )
+    if (page === 'pricing' && shareData) {
+      writeCards({
+        sharing:shareData, template, data, domain, canonical, hosted, makeHeader, price, scope, t, config,
+        analytics: analyticsCopy(lang, '../' + link('privacy'), c.privacyTitle), arrow,
+        write(route, html) {
+          const dir = path(lang, route)
+          mkdirSync(dataDir + '/' + dir, {recursive:true})
+          save(dir+'index.html', html)
+        },
+      })
+    }
   }
 save('market.json', JSON.stringify(config.market))
 save(

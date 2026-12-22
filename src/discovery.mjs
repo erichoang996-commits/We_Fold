@@ -87,7 +87,7 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
   const choices = items.map(key => `<article class="row">
     <div><h3 id="service-${key}">${t[key]}</h3>${tools.scope.render(key) || `<small>${t[key+'D']}</small>`}</div>
     ${price(key)}
-    <a class="round" href="${link('quote')}?add=${key}" aria-label="${t.quote} · ${t[key]}">${arrow()}</a>
+    <div class="offer-actions">${tools.share(key)}<a class="round" href="${link('quote')}?add=${key}" aria-label="${t.quote} · ${t[key]}">${arrow()}</a></div>
     </article>`).join('')
   return `${crumb}<section class="wrap specialty">
     <div class="service-lead"><h1>${detail.title}</h1><p>${detail.intro}</p>
@@ -103,7 +103,7 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const locales = { en:'en_MY','zh-Hans':'zh_CN','zh-HK':'zh_HK','zh-TW':'zh_TW',ms:'ms_MY',ja:'ja_JP',ko:'ko_KR',id:'id_ID',vi:'vi_VN',th:'th_TH',km:'km_KH',es:'es_ES',fr:'fr_FR',de:'de_DE','pt-BR':'pt_BR' }
 export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo}) {
-  const useLogo = ['home','studio','contact','consultation','meeting'].includes(page)
+  const useLogo = ['home','studio','contact','consultation','meeting','pricing','offer'].includes(page)
   const image = domain + 'assets/' + (useLogo ? 'kitafold-share.png' : 'fold-0.webp')
   const author = { '@type':'Person', '@id':domain+'#eric',name:'Eric',url:canonical(lang,'studio'),
     image:domain+'assets/eric.webp',jobTitle:t.role,brand:{'@type':'Brand',name:'KitaFold',url:domain} }
@@ -122,7 +122,7 @@ export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers
   }
   const tags = [
     ['name','description',desc],
-    ['name','robots',demo?'noindex,nofollow':'max-image-preview:large'],
+    ['name','robots',demo?'noindex,nofollow':page==='offer'?'noindex,follow':'max-image-preview:large'],
     ['property','og:site_name','KitaFold'], ['property','og:locale',locales[lang]],
     ['property','og:title',title], ['property','og:description',desc],
     ['property','og:type','website'], ['property','og:url',url], ['property','og:image',image],

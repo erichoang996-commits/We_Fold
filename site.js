@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
-const { t, root, config, quote, lang, references, quoteScopes } = JSON.parse($('#state').textContent)
+const { t, root, config, quote, lang, references, quoteScopes, share } = JSON.parse($('#state').textContent)
 const asset = (file) => window.kfOffline?.files[file] || root + 'assets/' + file
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const menu = $('#menu')
@@ -248,6 +248,7 @@ function openDemo(button) {
 }
 $$('.project[data-demo],.demos [data-demo]').forEach((btn) => (btn.onclick = () => openDemo(btn)))
 const fx = installCurrency()
+if (share && typeof installSharing === 'function') installSharing(share)
 if ($('#feature-switch')) installFeatures()
 else if ($('#live-example')) installTryout()
 // Keep only a non-personal referral ID in this tab. Show it before it can be submitted.

@@ -48,7 +48,7 @@ function installCurrency() {
   const coverageCost = $('[data-price=languages]')
   const coverageLink = coverageCost?.parentElement.querySelector('a.round')
   function currentUnit(key) {
-    return unitQuote(key, config, Number(coverage?.value || 1))
+    return unitQuote(key, config, Number(coverage?.value || share?.pages || 1))
   }
   const fx = {
     code: 'USD',

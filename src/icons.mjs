@@ -1,6 +1,7 @@
 // Build-time, 24-unit line drawings. Keep the visible, translated label as the
 // accessible name. No icon font, client-side loader or external sprite.
 const paths = {
+  share: 'M8 11 16 6M8 13l8 5M5.5 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM18.5 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM18.5 22a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z',
   work: 'M3 4h7v8H3zM14 4h7v4h-7zM3 16h7v4H3zM14 12h7v8h-7z',
   services: 'm12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
   lab: 'M8 3V1m-4 3L2.5 2.5M3 8H1m6-1 14 5.5-6 2.5-2.5 6Z',
