@@ -74,16 +74,18 @@ export function discover({lang,page,t,c,words,directory}) {
   return { title, desc, detail, pitch:copy.pitch }
 }
 
-export const serviceLinks = ({lang,link,arrow}, except) =>
+export const serviceLinks = ({lang,link,arrow,scope}, except) =>
   `<div class="specialty-links">${Object.keys(specialties).filter(key=>key!==except).map(key=>
-    `<a class="under" href="${link(key)}">${icon(specialties[key].demo === 'business' ? 'web' : specialties[key].demo)}${serviceCopy[lang][key].title}${arrow()}</a>`).join('')}</div>`
+    `<a class="under" href="${link(key)}">${icon(specialties[key].demo === 'business' ? 'web' : specialties[key].demo)}${serviceCopy[lang][key].title}${arrow()}</a>`).join('')}
+    <a class="under" href="${link('pricing')}#website-care">${icon('monthly')}${scope.w.care}${arrow()}</a>
+    <a class="under" href="${link('pricing')}#customer-support">${icon('motionSupport')}${scope.w.support}${arrow()}</a></div>`
 
 export function servicePage(tools, page, detail, words, price, marketNote) {
   const {link,arrow,t} = tools
   const {demo,items} = specialties[page]
   const crumb = `<div class="wrap service-path"><a href="${link('home')}">${t.home}</a> / <a href="${link('services')}">${t.services}</a> / ${detail.title}</div>`
   const choices = items.map(key => `<article class="row">
-    <div><h3 id="service-${key}">${t[key]}</h3><small>${t[key+'D']}</small></div>
+    <div><h3 id="service-${key}">${t[key]}</h3>${tools.scope.render(key) || `<small>${t[key+'D']}</small>`}</div>
     ${price(key)}
     <a class="round" href="${link('quote')}?add=${key}" aria-label="${t.quote} · ${t[key]}">${arrow()}</a>
     </article>`).join('')

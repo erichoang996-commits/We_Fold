@@ -74,6 +74,8 @@ test('approved gross USD rates cover every quote item and already include tax', 
     storeSystem: 140190,
     crmSystem: 164000,
     saasPlatform: 235429,
+    supportSetup: 9900,
+    supportSystem: 92571,
   }
   assert.deepEqual(config.prices, gross)
   for (const k of services) {

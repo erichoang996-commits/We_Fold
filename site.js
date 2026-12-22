@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
-const { t, root, config, quote, lang, references } = JSON.parse($('#state').textContent)
+const { t, root, config, quote, lang, references, quoteScopes } = JSON.parse($('#state').textContent)
 const asset = (file) => window.kfOffline?.files[file] || root + 'assets/' + file
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const menu = $('#menu')
@@ -181,9 +181,9 @@ if (comparePlans) {
 
 function openLinkedTool() {
   if (comparePlans && location.hash === '#compare-plans') comparePlans.open = true
+  const target = document.getElementById(location.hash.slice(1))
+  if (target?.matches('[data-filter]')) target.click()
 }
-openLinkedTool()
-addEventListener('hashchange', openLinkedTool)
 
 const goals = $$('[data-goal]')
 goals.forEach((choice) => {
@@ -203,14 +203,18 @@ goals.forEach((choice) => {
 $$('[data-filter]').forEach(
   (filter) =>
     (filter.onclick = () => {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target?.matches('[data-filter]') && target !== filter && !window.kfOffline && location.protocol !== 'file:')
+        history.replaceState(null, '', location.pathname + location.search)
       $$('[data-filter]').forEach((el) => el.setAttribute('aria-pressed', el === filter))
       const planNote = $('[data-plan-note]')
-      if (planNote) planNote.hidden = !['all', 'addons', 'monthly', 'motionSupport'].includes(filter.dataset.filter)
+      if (planNote) planNote.hidden = !['all', 'addons', 'monthly', 'motionSupport', 'careFilter'].includes(filter.dataset.filter)
       $$('[data-kind]').forEach((el) => {
         el.hidden =
           filter.dataset.filter !== 'all' &&
           el.dataset.kind !== filter.dataset.filter &&
           el.dataset.category !== filter.dataset.filter &&
+          el.dataset.focus !== filter.dataset.filter &&
           el.dataset.section !== filter.dataset.filter
         if (!el.hidden && !reduced)
           el.animate([{ opacity: 0.3, transform: 'translateY(12px)' }, {}], {
@@ -222,6 +226,8 @@ $$('[data-filter]').forEach(
         group.hidden = !group.querySelector('[data-kind]:not([hidden])')
     }),
 )
+openLinkedTool()
+addEventListener('hashchange', openLinkedTool)
 const modal = $('dialog'),
   detail = $('#detail')
 $('#close').onclick = () => modal.close()
@@ -270,4 +276,4 @@ if (referralQuery.has('via') && !window.kfOffline && location.protocol !== 'file
   history.replaceState(null, '', location.pathname + (referralQuery.size ? '?' + referralQuery : '') + location.hash)
 }
 if ($('#connect-form')) installConnection()
-if ($('#result')) installQuotation(fx)
+if ($('#result')) installQuotation(fx, quoteScopes)

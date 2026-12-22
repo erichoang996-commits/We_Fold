@@ -1,4 +1,4 @@
-function installQuotation(fx) {
+function installQuotation(fx, scopes = {}) {
   const prefix = config.demo ? 'kf-demo-' : 'kf-'
   const note = $('#brief-note')
   const copyLabel = $('#copy span') || $('#copy')
@@ -28,7 +28,7 @@ function installQuotation(fx) {
   }
   function pageCount() {
     if (manualCoverage) return manualCoverage
-    const base = { business: 5, motionSite: 5, interactiveSite: 8, premiumSite: 12 }[siteType] || 1
+    const base = scopes[siteType]?.count || 1
     return Math.min(languageLimit + 1, base + (selection.pages || 0) + (selection.simplePage || 0))
   }
   coverage.onchange = () => {
@@ -136,6 +136,11 @@ function installQuotation(fx) {
           'line',
           line.from,
         )
+        const scope = scopes[line.key]
+        if (scope) {
+          parts.push(scope.facts, scope.features)
+          html += `<div class="bill-scope">${scope.facts}</div>`
+        }
       }
       if (g.usd != null) {
         row(t.subtotal, g.subtotal, 'subtotal', g.from)

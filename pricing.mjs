@@ -21,6 +21,7 @@ export const systemSites = [
   'storeSystem',
   'crmSystem',
   'saasPlatform',
+  'supportSystem',
 ]
 export const motionExtras = [
   'textReveal',
@@ -56,6 +57,7 @@ export const standardExtras = [
   'pages',
   'languages',
   'scheduling',
+  'supportSetup',
   'features',
   'audit',
   'localProfile',
@@ -75,6 +77,7 @@ export const startingPrices = [
   'web',
   'landing',
   'scheduling',
+  'supportSetup',
   'features',
   'audit',
   'localProfile',

@@ -9,6 +9,7 @@ import { catalogue } from '../src/contact.mjs'
 import { catalogueText } from '../src/catalogue-text.mjs'
 import { calculate, carePlans, motionCarePlans, packages, startingPrices } from '../pricing.mjs'
 import { storefront } from '../tools/finance.mjs'
+import { makeScope } from '../src/package-scope.mjs'
 import { locales } from '../src/text.mjs'
 
 // A new page must be reachable in every language, including deep links from the finder and FAQ.
@@ -67,8 +68,19 @@ test('isolated configured build exposes only USD offers with no private cost dat
       const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
       const offers = graph.mainEntity.itemListElement
       assert.equal(offers.length, { '': 5, process: 1, faq: 3 }[page] ?? Object.keys(catalogue).length)
-      if (page === 'quote')
+      if (page === 'quote') {
         assert.deepEqual(offers.map((o) => o.price).sort(), Object.values(catalogue).sort())
+        const { quoteScopes } = JSON.parse(html.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
+        assert.deepEqual(Object.fromEntries([...packages, 'web'].map(k => [k, quoteScopes[k].count])), {
+          landing: 1, personal: 1, portfolio: 3, business: 5, corporate: 3, catalog: 3, shop: 4, industry: 4,
+          motionSite: 5, interactiveSite: 8, premiumSite: 12, immersiveSite: 5, cmsSite: 4, memberSite: 5,
+          bookingSystem: 5, storeSystem: 6, crmSystem: 4, saasPlatform: 5, supportSystem: 5, web: 5,
+        })
+        for (const k of [...packages, 'web', 'seo', ...carePlans, 'supportSetup']) {
+          assert.ok(quoteScopes[k].facts && quoteScopes[k].features, lang + '/' + k)
+          assert.ok(html.includes('data-package="' + k + '"'), lang + '/' + k)
+        }
+      }
       for (const offer of offers) assert.equal(offer.priceCurrency, 'USD')
       if (!['faq', 'process'].includes(page)) assert.ok(offers.some((o) => o.price === '108.00'))
       if (page) assert.ok(offers.some((o) => o.price === '388.00'))
@@ -77,15 +89,17 @@ test('isolated configured build exposes only USD offers with no private cost dat
         /710\.52|1499\.01|costMyr|costUsd|"margin"|undefined|data-key="(brand|film|app|saas|ai|graphic|care|retainer|creative)"/,
       )
       if (page === 'services')
-        assert.equal((html.match(/class="round" href=/g) || []).length, Object.keys(catalogue).length - 2)
+        assert.equal((html.match(/class="round" href=/g) || []).length, Object.keys(catalogue).length)
       if (page === 'pricing') {
         const t = catalogueText(lang)
-        assert.equal((html.match(/data-kind="/g) || []).length, 50)
+        const scope = makeScope(lang, t)
+        assert.equal((html.match(/data-kind="/g) || []).length, 52)
         for (const key of Object.keys(catalogue)) {
           assert.ok(html.includes('/quote/index.html?add=' + key + '"'), lang + '/' + key)
           if (t[key]) {
             assert.ok(html.includes('id="service-' + key + '">' + t[key] + '</h3>'))
-            assert.ok(html.includes('<small>' + t[key + 'D'] + '</small>'))
+            const expected = scope.render(key) ? '<div class="scope-work">' + scope.feature(key) + '</div>' : '<small>' + t[key+'D'] + '</small>'
+            assert.ok(html.includes(expected), lang + '/' + key)
           }
         }
       }
@@ -99,7 +113,7 @@ test('isolated configured build exposes only USD offers with no private cost dat
 
 test('motion and system quotes separate the initial deposit and one care subscription', () => {
   const config = storefront({}, sampleMarket).output
-  assert.equal(packages.length, 18)
+  assert.equal(packages.length, 19)
   assert.equal(carePlans.length, 7)
   assert.deepEqual(motionCarePlans.filter((key) => startingPrices.includes(key)), ['immersiveCare'])
   const { groups: [once, recurring] } = calculate(

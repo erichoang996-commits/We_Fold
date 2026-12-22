@@ -59,4 +59,6 @@ export const catalogue = {
   storeSystem: '1401.90',
   crmSystem: '1640.00',
   saasPlatform: '2354.29',
+  supportSystem: '925.71',
+  supportSetup: '99.00',
 }

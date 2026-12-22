@@ -20,6 +20,7 @@ import { inquiryProvider } from './src/inquiry.mjs'
 import { businessContact } from './src/contact.mjs'
 import { load } from './tools/finance.mjs'
 import { catalogueText } from './src/catalogue-text.mjs'
+import { makeScope } from './src/package-scope.mjs'
 import { billingText } from './src/billing-text.mjs'
 import {
   services,
@@ -184,8 +185,9 @@ for (const lang of langs)
     </div>
    </div>
  </section>`
+    const filterIds = { careFilter: 'website-care', supportFilter: 'customer-support' }
     const filters = (keys) =>
-      `<div class="filters">${['all', ...keys].map((k, i) => `<button data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
+      `<div class="filters">${['all', ...keys].map((k, i) => `<button${filterIds[k] ? ` id="${filterIds[k]}"` : ''} data-filter="${k}" aria-pressed="${i === 0}">${k === 'seo' ? 'SEO' : t[k]}</button>`).join('')}</div>`
     const home = page === 'home'
     const front =
       home &&
@@ -235,10 +237,12 @@ for (const lang of langs)
       <span class="reference"></span>`
       }<small>${t[unit.recurring ? 'monthly' : 'once']}${unit.taxable && unit.usd != null ? ' · ' + t.includes.replace('{tax}', config.taxBps / 100 + '%') : ''} <button data-info="${k}" aria-label="${t.info} · ${t[k]}">ⓘ</button></small></div>`
     }
-    const guideTools = { lang, d, t, link, arrow }
+    const scope = makeScope(lang, t)
+    const guideTools = { lang, d, t, link, arrow, scope }
     const analytics = demo ? { settings: '', privacy: '', panel: '' } : analyticsCopy(lang, link('privacy'), c.privacyTitle)
     const client = clientPages({
       analytics,
+      scope,
       t,
       c,
       price,
@@ -253,7 +257,7 @@ for (const lang of langs)
     const items = (home ? ['web', 'shop', 'landing', 'seo'] : coreServices)
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body"><p>${t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body">${scope.overview(k)}<p>${k === 'seo' ? scope.w.seoWork : t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
       )
       .join('')
     const serviceList = home
@@ -269,16 +273,19 @@ for (const lang of langs)
       ['webSystems', systemSites],
       ['addons', standardExtras],
       ['animationOptions', motionExtras],
-      ['monthly', page === 'pricing' ? ['seo', ...standardCarePlans] : standardCarePlans],
+      ['monthly', ['seo', ...standardCarePlans]],
       ['motionSupport', motionCarePlans],
     ]
     const rows = (keys, group = '') =>
       keys
         .map((k) => {
           const kind = monthly.includes(k) ? 'monthly' : 'once'
-          const category = packages.includes(k) ? 'compare' : extras.includes(k) ? 'addons' : ''
+          const category = packages.includes(k) || k === 'web' ? 'compare' : extras.includes(k) ? 'addons' : ''
           const desc = t[k + 'D'] || t[category || kind]
-          return `<div class="row" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3><small>${desc}</small>${k === 'languages' ? coverage : ''}</div>${price(k)}
+          const focus = ['seo', 'audit', 'tracking', 'localeSeo', 'localProfile'].includes(k) ? 'seo'
+            : ['supportSetup','supportSystem'].includes(k) ? 'supportFilter'
+            : monthly.includes(k) ? 'careFilter' : ''
+          return `<div class="row" data-focus="${focus}" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3>${scope.render(k) || `<small>${desc}</small>`}${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a>` : quantity(k)}</div>`
         })
         .join('')
@@ -287,14 +294,15 @@ for (const lang of langs)
         `<section class="price-section" data-price-group="${name}"><h2>${icon(name === 'compare' ? 'web' : name)}${t[name]}</h2>${rows(keys, name)}</section>`
       ).join('')
     const categoryFilters = () =>
-      filters(['once', 'monthly', 'compare', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
+      filters(['compare', 'seo', 'careFilter', 'supportFilter', 'once', 'monthly', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
     const types = `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
       <a class="under compare-link" href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a>
-      ${categoryFilters()}${groupedRows()}
+      <p class="scope-note">${scope.w.policy}</p>${categoryFilters()}${rows(['web'])}${groupedRows()}
       <p class="plan-note" data-plan-note>${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
-        ? comparePlans({ ...guideTools, packages, price }) +
+        ? comparePlans({ ...guideTools, packages: [...packages, 'web'], price }) +
+          `<p class="scope-note">${scope.w.policy}</p>` +
           marketNote +
           categoryFilters() +
           rows(['web']) +
@@ -311,7 +319,7 @@ for (const lang of langs)
         const title = k === 'web' ? t.customSite : k === 'existing' ? t.existingSite : t[k]
         return `<div class="site-choice">
         <label><input type="radio" id="pick-${k}" name="siteType" value="${k}"><span>${title}</span></label>
-        <p>${t[k + 'D']}</p>
+        ${scope.render(k) || `<p>${t[k + 'D']}</p>`}
         ${k === 'existing' ? '' : price(k)}
       </div>`
       })
@@ -324,15 +332,15 @@ for (const lang of langs)
     const step = (n, label) => `<h2 class="step-title"><span>0${n}</span>${label}</h2>`
     const quote = `<div class="wrap block calculator"><section class="build-steps">
       <div id="website-type">${step(1, t.chooseSite)}
-        <p class="scope-note">${d.scope} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
+        <p class="scope-note">${scope.w.policy} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
         ${marketNote}
-        ${jumpLinks([['pick-motionSite', 'motionWeb'], ['pick-cmsSite', 'webSystems'], ['pick-existing', 'existingSite']])}
+        ${jumpLinks([['pick-motionSite', 'motionWeb'], ['pick-cmsSite', 'webSystems'], ['pick-supportSystem', 'supportSystem'], ['pick-existing', 'existingSite']])}
         <div class="site-grid" role="radiogroup" aria-label="${t.chooseSite}">${siteChoices}</div>
         ${siteQuantity}
         <button class="under proceed" data-step="extra-services" disabled>${t.nextStep} · ${t.chooseExtras} ${arrow('down')}</button>
       </div>
       <div id="extra-services">${step(2, t.chooseExtras)}
-        ${jumpLinks([['animation-options', 'animationOptions'], ['monthly-options', 'monthly'], ['motion-support', 'motionSupport']])}
+        ${jumpLinks([['service-supportSetup', 'supportSetup'], ['animation-options', 'animationOptions'], ['monthly-options', 'monthly'], ['motion-support', 'motionSupport']])}
         <fieldset class="extras-list" disabled aria-label="${t.chooseExtras}"><h3 class="extras-title">${icon('addons')}${t.once}</h3>${rows(standardExtras)}
         <h3 id="animation-options" class="extras-title">${icon('animationOptions')}${t.animationOptions}</h3>${rows(motionExtras)}
         <h3 id="monthly-options" class="extras-title">${icon('monthly')}${t.monthly}</h3>${rows(['seo'])}
@@ -471,7 +479,7 @@ for (const lang of langs)
       .map((k) => ({
         '@type': 'Offer',
         name: t[k],
-        itemOffered: { '@type': 'Service', name: t[k], provider: { '@id': domain + '#eric' } },
+        itemOffered: { '@type': 'Service', name: t[k], description: scope.description(k), provider: { '@id': domain + '#eric' } },
         priceCurrency: 'USD',
         price: (unitQuote(k, config).usd / 100).toFixed(2),
       }))
@@ -515,6 +523,7 @@ for (const lang of langs)
         root,
         config,
         quote: link('quote'),
+        quoteScopes: page === 'quote' ? scope.receipts() : undefined,
         lang,
         connect: connect ? { words, goal: c.goal, consultURL: canonical(lang, 'consultation') } : undefined,
         references:

@@ -139,7 +139,8 @@ jobs:
           console.log('::notice::Live robots.txt and public sitemap.xml verified with ' + urls.length + ' URLs. Icon assets present.')
           if(config.market){
             assert.equal(config.taxBps,800)
-            assert.equal(Object.keys(config.prices).length,50)
+            assert.equal(Object.keys(config.prices).length,52)
+            assert.deepEqual([config.prices.supportSetup,config.prices.supportSystem],[9900,92571])
             assert.deepEqual([...config.included].sort(),Object.keys(config.prices).sort())
             assert.deepEqual(['motionSite','textReveal','motionCare','saasPlatform'].map(k=>config.prices[k]),[40190,2095,3548,235429])
             assert.equal(config.prices.business+config.prices.pages,51614)

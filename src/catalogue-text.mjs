@@ -1,7 +1,8 @@
 // Each line is a name and its scope, in the order of the catalogue groups below.
+import { packageCopy } from './package-copy.mjs'
 import { motionSites, motionExtras, motionCarePlans, systemSites } from '../pricing.mjs'
 
-const keys = [...motionSites, ...motionExtras, ...motionCarePlans, ...systemSites]
+const keys = [...motionSites, ...motionExtras, ...motionCarePlans, ...systemSites.filter(k => k !== 'supportSystem')]
 const sections = ['motionWeb', 'animationOptions', 'motionSupport', 'webSystems']
 const copy = {}
 
@@ -23,7 +24,8 @@ function add(lang, text) {
 export function catalogueText(lang) {
   const entries = copy[lang === 'zh-HK' || lang === 'zh-TW' ? 'zh-Hant' : lang]
   if (!entries) throw Error('Missing catalogue for ' + lang)
-  return entries
+  const {supportSystem, supportSystemD, supportSetup, supportSetupD, care, support} = packageCopy(lang)
+  return { ...entries, supportSystem, supportSystemD, supportSetup, supportSetupD, careFilter: care, supportFilter: support }
 }
 
 add('en', `

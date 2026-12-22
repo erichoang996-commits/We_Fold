@@ -46,6 +46,35 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
         p.click('.currency summary')
         p.click('[data-currency="USD"]')
         assert 'RM' not in pair.first.inner_text()
+        # Visitors can open the care and support groups directly, then quote either service.
+        def visible_prices():
+            return p.locator('.row:visible [data-price]').evaluate_all('els=>els.map(e=>e.dataset.price)')
+        p.click('.specialty-links a[href$="#website-care"]')
+        assert visible_prices()==['maintenance','standardCare','shopCare','motionCare','interactiveCare','premiumCare','immersiveCare']
+        p.click('[data-filter=seo]')
+        assert set(visible_prices())=={'audit','tracking','localProfile','localeSeo','seo'}
+        p.click('.specialty-links a[href$="#customer-support"]')
+        assert visible_prices()==['supportSystem','supportSetup']
+        p.click('.row [data-package=supportSetup] summary')
+        assert '第三方' in p.inner_text('.row [data-package=supportSetup]')
+        p.click('.row a[href$="add=supportSetup"]')
+        assert p.input_value('[name=siteType]:checked')=='existing'
+        assert 'US$99.00' in p.inner_text('#result') and 'US$49.50' in p.inner_text('#result')
+        p.click('.site-choice [data-package=supportSystem] summary')
+        assert p.input_value('[name=siteType]:checked')=='existing'
+        assert '工单详情' in p.inner_text('[data-package=supportSystem]')
+        p.click('#reset')
+        p.goto(site+'zh-Hans/pricing/#customer-support')
+        assert visible_prices()==['supportSystem','supportSetup']
+        p.click('.row a[href$="add=supportSystem"]')
+        assert p.input_value('[name=siteType]:checked')=='supportSystem'
+        assert p.input_value('#language-pages')=='5'
+        p.click('[data-key=seo] button:last-child')
+        p.click('[data-key=motionCare] button:last-child')
+        for fragment in ['US$925.71','US$462.86','US$462.85','US$143.48','5 个核心界面','跟踪 10 个关键词','每月 45 分钟']:
+            assert fragment in p.inner_text('#result') and fragment in p.text_content('#print-quote')
+            assert fragment in unquote(share_target(p))
+        p.click('#reset')
         # Client-facing paths, with real catalogue prices and isolated currency data.
         p.goto(site+'zh-Hans/services/#find')
         for key,price in [('business','388.00'),('shop','186.36'),('landing','62.12'),('seo','108.00')]:

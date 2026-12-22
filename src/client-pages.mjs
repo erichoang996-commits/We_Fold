@@ -1,6 +1,6 @@
 import { icon } from './icons.mjs'
 // Render these blocks at build time. All quotes and currency controls use the main catalogue.
-export function clientPages({ analytics, t, c, price, link, arrow, root, contact, words, provider, home }) {
+export function clientPages({ analytics, scope, t, c, price, link, arrow, root, contact, words, provider, home }) {
   const quick = (page, label, extra = '') =>
     `<a class="under" href="${link(page)}${extra}">${label}${arrow()}</a>`
   const select = (k) => quick('quote', t.quote, '?add=' + k)
@@ -17,7 +17,7 @@ export function clientPages({ analytics, t, c, price, link, arrow, root, contact
         ${goals
           .map(
             (k, i) => `<div id="goal-${k}" data-suggestion="${k}" ${i ? 'hidden' : ''}>
-         <h3>${t[k]}</h3><p>${t[k + 'D']}</p>${price(k)}
+         <h3>${t[k]}</h3>${scope.overview(k)}<p>${scope.feature(k)}</p>${price(k)}
          <div class="goal-actions"><a class="pill lime" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a>
          ${quick('work', t.tryIt, '#demo-' + k)}</div>
         </div>`,

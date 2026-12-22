@@ -2,7 +2,7 @@
 export const specialties = {
   'web-design': { demo: 'business', items: ['business', 'motionSite', 'interactiveSite', 'web'] },
   ecommerce: { demo: 'shop', items: ['catalog', 'shop', 'storeSystem', 'shopCare'] },
-  seo: { demo: 'seo', items: ['audit', 'localProfile', 'localeSeo', 'seo', 'tracking'] },
+  seo: { demo: 'seo', items: ['seo', 'audit', 'localProfile', 'localeSeo', 'tracking'] },
 }
 export const serviceCopy = {}
 function add(lang, block) {

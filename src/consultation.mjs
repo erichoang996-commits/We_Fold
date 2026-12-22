@@ -186,17 +186,16 @@ export function consultation(lang) {
 }
 
 // Prices and descriptions come from the same functions as the main list.
-export function comparePlans({ d, packages, t, link, arrow, price }) {
+export function comparePlans({ d, scope, packages, t, link, arrow, price }) {
   const options = (key) =>
     packages.map((k) => `<option value="${k}" ${k === key ? 'selected' : ''}>${t[k]}</option>`).join('')
   return `<details class="plan-compare" id="compare-plans">
     <summary>${d.compare}<span aria-hidden="true">+</span></summary>
-    <p>${d.scope}</p>
     <div class="choose-pair">${['business', 'shop'].map((key, i) => `<label><span>0${i + 1}</span><select aria-label="${t.chooseSite} ${i + 1}">${options(key)}</select></label>`).join('')}</div>
     <div class="plan-pair" aria-live="polite">${packages
       .map(
         (k) => `<article data-offer="${k}" hidden><h3>${t[k]}</h3>
-       ${price(k)}<p>${t[k + 'D']}</p>
+       ${price(k)}${scope.render(k, true)}
        <a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a>
     </article>`,
       )
