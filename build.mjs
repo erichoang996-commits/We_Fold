@@ -11,6 +11,7 @@ import { growthGuide } from './src/guides.mjs'
 import { consultation, comparePlans, siteCase } from './src/consultation.mjs'
 import { selfCheck } from './src/self-check.mjs'
 import { specialties } from './src/service-copy.mjs'
+import { serviceGuide, paymentExample, guideLink } from './src/buyer-guide.mjs'
 import { discover, searchMetadata, serviceLinks, servicePage } from './src/discovery.mjs'
 import { connectCopy, connectRoutes } from './src/connect-copy.mjs'
 import { connectionPanel } from './src/connect.mjs'
@@ -149,9 +150,9 @@ for (const lang of langs)
     const words = connectCopy(lang)
     const connect = connectRoutes.includes(page)
     const directory = page === 'work' ? portfolioLabels(lang) : null
-    const { title, desc, detail, pitch } = discover({ lang, page, t, c, words, directory })
+    const { title, desc, detail, pitch } = discover({ lang, page, t, c, words, directory, config })
     d.pitch = pitch
-    urls.push(url)
+    urls.push({ url, page })
     mkdirSync(dataDir + '/' + dir, { recursive: true })
     const brand = (root,link) => `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
     const logo = brand(root, link)
@@ -267,7 +268,8 @@ for (const lang of langs)
     const items = (home ? ['web', 'shop', 'landing', 'seo'] : coreServices)
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body">${scope.overview(k)}<p>${k === 'seo' ? scope.w.seoWork : t[k + 'D']}</p>${price(k)}<a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a></div></details>`,
+          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body">${scope.overview(k)}<p>${k === 'seo' ? scope.w.seoWork : t[k + 'D']}</p>${price(k)}
+          <div class="service-next"><a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a>${guideLink(guideTools,k)}</div></div></details>`,
       )
       .join('')
     const serviceList = home
@@ -295,7 +297,10 @@ for (const lang of langs)
           const focus = ['seo', 'audit', 'tracking', 'localeSeo', 'localProfile'].includes(k) ? 'seo'
             : ['supportSetup','supportSystem'].includes(k) ? 'supportFilter'
             : monthly.includes(k) ? 'careFilter' : ''
-          return `<div class="row" data-focus="${focus}" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3>${scope.render(k) || `<small>${desc}</small>`}${k === 'languages' ? coverage : ''}</div>${price(k)}
+          const info = page === 'services'
+            ? `<a class="package-link" href="${link('pricing')}#service-${k}">${scope.w.details} ${arrow()}</a>`
+            : scope.render(k) || `<small>${desc}</small>`
+          return `<div class="row" data-focus="${focus}" ${k === 'languages' ? 'id="languages"' : k === 'seo' ? 'id="monthly"' : ''} data-kind="${kind}" data-category="${category}" data-section="${group}"><div><h3 id="service-${k}">${t[k]}</h3>${info}${k === 'languages' ? coverage : ''}</div>${price(k)}
       ${page !== 'quote' ? `<div class="offer-actions">${share(k)}<a class="round" href="${link('quote')}?add=${k}" aria-label="${t.add} ${t[k]}">${arrow()}</a></div>` : quantity(k)}</div>`
         })
         .join('')
@@ -306,9 +311,9 @@ for (const lang of langs)
     const categoryFilters = () =>
       filters(['compare', 'seo', 'careFilter', 'supportFilter', 'once', 'monthly', 'addons', 'motionWeb', 'animationOptions', 'motionSupport', 'webSystems'])
     const catalogueBar = `<div class="catalogue-bar" id="catalogue"><span>KitaFold / Eric</span>${share('all')}</div>`
-    const types = `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
+    const types = page === 'services' && `<section class="wrap block site-types" id="types"><h2>${t.chooseSite}</h2>
       <a class="under compare-link" href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a>
-      ${catalogueBar}<p class="scope-note">${scope.w.policy}</p>${categoryFilters()}${rows(['web'])}${groupedRows()}
+      ${catalogueBar}<p class="scope-note">${scope.w.policy}</p>${categoryFilters()}<div class="service-directory">${rows(['web'])}${sections.map(([group, keys]) => rows(keys, group)).join('')}</div>
       <p class="plan-note" data-plan-note>${t.careTerms}</p></section>`
     const listing =
       page === 'pricing'
@@ -341,7 +346,8 @@ for (const lang of langs)
       )
       .join('')
     const step = (n, label) => `<h2 class="step-title"><span>0${n}</span>${label}</h2>`
-    const quote = `<div class="wrap block calculator"><section class="build-steps">
+    const quote = (page === 'quote' ? `<div class="wrap">${paymentExample(guideTools, config, price)}</div>` : '') +
+      `<div class="wrap block calculator"><section class="build-steps">
       <div id="website-type">${step(1, t.chooseSite)}
         <p class="scope-note">${scope.w.policy} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
         ${marketNote}
@@ -450,7 +456,9 @@ for (const lang of langs)
       work: directory
         ? portfolioSection({ labels: directory, t, arrow, root, d, link }) + gallery()
         : '',
-      services: serviceLinks(guideTools) + client.finder + selfCheck(guideTools) + serviceList + types,
+      services: page === 'services'
+        ? serviceGuide(guideTools, c.targets) + client.finder + selfCheck(guideTools) + serviceList + types
+        : '',
       process: client.process,
       faq: client.faq,
       contact: client.contact,
@@ -561,8 +569,15 @@ for (const lang of langs)
     }
   }
 save('market.json', JSON.stringify(config.market))
+// Record substantive editorial revisions only. A currency refresh must not
+// change the modification date of every page on the site.
+const revised = new Set(['home', 'services', 'quote', 'web-design', 'ecommerce', 'seo'])
+const entries = urls.map(({ url, page }) => {
+  const modified = revised.has(page) ? '<lastmod>2026-12-26</lastmod>' : ''
+  return `<url><loc>${url}</loc>${modified}</url>`
+})
 save(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`,
+  `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.join('')}</urlset>`,
 )
 save('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + domain + 'sitemap.xml\n')

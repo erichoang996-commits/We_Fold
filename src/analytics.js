@@ -7,6 +7,13 @@
   const preference = 'kf-analytics-v1'
   const canonical = document.querySelector('link[rel=canonical]').href
   const title = document.title
+  // Only recognize our published campaign labels. Never forward a raw query,
+  // referral ID, preselected service URL or user-entered data to Analytics.
+  const campaign = new URLSearchParams(location.search)
+  const channel = campaign.get('utm_source')
+  const guideCampaign = campaign.get('utm_campaign') === 'kitafold_guides' &&
+    campaign.get('utm_medium') === 'social' &&
+    ['facebook', 'instagram', 'linkedin', 'whatsapp', 'wechat', 'xiaohongshu', 'zalo', 'line', 'tiktok'].includes(channel)
   const loader = document.head.querySelector('script[src*="googletagmanager.com/gtm.js"]')
   if (!loader || typeof window.gtag !== 'function') return
   const disabled = 'ga-disable-' + id
@@ -47,6 +54,7 @@
     } catch {}
     const options = {
       page_location: canonical, page_title: title, page_referrer: source,
+      ...(guideCampaign ? { campaign_name: 'kitafold_guides', campaign_source: channel, campaign_medium: 'social' } : {}),
       send_page_view: false, cookie_expires: 15552000, cookie_update: false,
     }
     window.gtag('set', options)
@@ -109,6 +117,11 @@
       service(e.target.closest('.qty').dataset.key)
   })
   document.addEventListener('click', e => {
+    const guide = e.target.closest('[data-guide]')?.dataset.guide
+    const estimate = e.target.closest('[data-estimate]')?.dataset.estimate
+    if (['web-design', 'ecommerce', 'seo'].includes(guide))
+      report('service_guide_click', { content_id: guide })
+    if (services.includes(estimate)) report('guide_quote_click', { content_id: estimate })
     if (e.target.closest('a[href^="https://wa.me/"], #send, #review-wa, [data-discuss]')) report('whatsapp_click')
     if (e.target.closest('a[href^="mailto:"], #backup-email')) report('email_click')
     if (e.target.closest('.qty button:last-child')) service(e.target.closest('.qty').dataset.key)

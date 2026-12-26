@@ -53,3 +53,85 @@
   .specialty-links {gap:.45em 1.5em;}
 }
 :lang(zh) .service-lead h1 {word-break: keep-all; text-wrap: pretty; letter-spacing: -.03em;}
+
+/* Buying questions and examples share the service pages' editorial grid. */
+.topic-index, .buying-guide ol {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.6vw,30px);
+  overflow-wrap:anywhere;
+}
+.topic-entry, .buying-guide ol > li {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1em;
+  border:1px solid var(--rule);
+  border-radius:clamp(16px,1.7vw,32px);
+  padding:clamp(20px,2.2vw,44px);
+}
+.topic-index {margin-top:clamp(28px,3vw,64px)}
+.topic-entry {background:var(--ink);color:white}
+.topic-entry > span, .topic-more, .package-link, .guide-plan {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+}
+.topic-entry > span:first-child {color:var(--green)}
+.topic-entry h2 {
+  margin:.55em 0;
+  font-size:clamp(24px,2.45vw,48px);
+  line-height:1.21;
+  letter-spacing:-.035em;
+}
+.topic-entry > span:last-child {margin-top:auto;font-size:.9em}
+.topic-entry .arrow, .package-link .arrow {flex:none}
+.topic-entry:is(:hover,:focus-visible) {color:var(--green)}
+.topic-more {grid-column:1/-1;gap:.7em 1.6em;flex-wrap:wrap}
+.topic-more .under, .buying-guide .under, .payment-example .under {
+  white-space:normal;
+  line-height:1.4;
+  min-height:44px;
+  max-width:100%;
+}
+.package-link {font-size:.86em;min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+.service-directory .row {padding-block:1em}
+.page-pricing h3[id^="service-"], #guide, .page-services #types {scroll-margin-top:6rem}
+.buying-guide {grid-column:1/-1}
+.buying-guide h2 {font-size:clamp(30px,3.6vw,68px);line-height:1.14;margin:0 0 .8em}
+.buying-guide ol {margin:0;padding:0;list-style:none}
+.buying-guide ol > li {gap:.68em}
+.buying-guide h3, .payment-example h3 {font-size:clamp(20px,1.6vw,34px);line-height:1.2}
+.buying-guide ol > li p {line-height:1.55;font-size:max(16px,.96em)}
+.guide-index {background:var(--green);font-weight:650;border-radius:2em;padding:.31em .78em;font-size:.87em}
+.guide-rate {margin-top:auto;width:100%;padding-top:1em}
+.guide-rate .under {margin-top:.7em}
+.guide-plan {gap:1em 2em;flex-wrap:wrap;justify-content:space-between;padding:1.5em 0;border-bottom:1px solid var(--rule)}
+.guide-plan .scope-facts {margin-top:.55em}
+.payment-example {border-block:1px solid var(--rule);margin-block:1.75em 2em;overflow-wrap:anywhere}
+.payment-example summary {font-weight:600;cursor:pointer;padding:1.3em 0;line-height:1.45}
+.payment-example > div, .payment-example dl > div {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1em 2em;
+}
+.payment-example > div {padding-bottom:1.5em}
+.payment-example .cost {margin-top:.65em}
+.payment-example dl > div {padding-block:.6em}
+.payment-example dd {margin:0;font-weight:600}
+.payment-example dd small {display:block;font-size:.85em;font-weight:400}
+@media(max-width:940px) {
+  .topic-index, .buying-guide ol {grid-template-columns:minmax(0,1fr)}
+  .topic-entry h2 {margin:0}
+  .payment-example dl {width:100%}
+}
+.payment-example summary {display:flex;align-items:center;justify-content:space-between;gap:1em}
+.payment-example summary::after {content:'+';font-size:1.4em}
+.payment-example[open] summary::after {content:'−'}
+.buying-guide ol > li .scope-facts {margin:.15em 0}
+.buying-guide .cost .reference:empty, .payment-example .cost .reference:empty {display:none}
+.service-next {display:flex;gap:.65em 2em;flex-wrap:wrap;margin-top:.7em}
+.service-next .under {white-space:normal;line-height:1.4;min-height:44px}
+.service-next .arrow {flex:none}

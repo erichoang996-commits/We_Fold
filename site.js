@@ -183,6 +183,13 @@ function openLinkedTool() {
   if (comparePlans && location.hash === '#compare-plans') comparePlans.open = true
   const target = document.getElementById(location.hash.slice(1))
   if (target?.matches('[data-filter]')) target.click()
+  if (target?.matches('.page-pricing h3[id^="service-"]')) {
+    const row = target.closest('.row')
+    if (row.hidden) $('[data-filter=all]').click()
+    const details = row.querySelector('.scope-more')
+    if (details) details.open = true
+    target.scrollIntoView({ block: 'start' })
+  }
 }
 
 const goals = $$('[data-goal]')

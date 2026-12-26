@@ -1,9 +1,19 @@
+import { formatMoney, unitQuote } from '../pricing.mjs'
+import { buyingGuide } from './buyer-guide.mjs'
 import { icon } from './icons.mjs'
 import { serviceCopy, specialties } from './service-copy.mjs'
 
 // Keep the navigation short. Search titles can explain what people will find.
 const searchTitles = {
+  ms: {
+    'web-design': 'Harga reka bentuk laman web di Malaysia',
+    ecommerce: 'Pakej laman web e-dagang di Malaysia',
+    seo: 'Servis SEO bulanan di Malaysia dan laporan prestasi',
+  },
   en: {
+    'web-design': 'Website design in Malaysia • Packages & prices',
+    ecommerce: 'E-commerce website design in Malaysia',
+    seo: 'Monthly SEO services in Malaysia • Local & multilingual',
     work: 'Website design references & interactive demos',
     services: 'Web design, e-commerce & SEO services',
     pricing: 'Website design prices, SEO & monthly maintenance',
@@ -19,6 +29,9 @@ const searchTitles = {
     meeting: 'Request a website project call with Eric',
   },
   'zh-Hans': {
+    'web-design': '马来西亚网站设计与制作费用｜企业网站配套比较',
+    ecommerce: '马来西亚电商网站设计｜网店、产品目录与后台报价',
+    seo: '马来西亚 SEO 优化服务｜每月费用、关键词跟踪与月报',
     work: '网站设计参考与互动示范',
     services: '企业官网、电商建站与 SEO 服务',
     pricing: '网站制作价格、SEO 与每月维护费用',
@@ -56,7 +69,35 @@ const revised = {
     privacyIntro: '了解表单、已保存的报价和推荐码如何使用，以及如何申请更正或删除资料。',
   },
 }
-export function discover({lang,page,t,c,words,directory}) {
+// Use the same tax-inclusive amounts as the visible cards. Do not quote
+// unavailable prices or amounts from a demo in search or social descriptions.
+function searchSummary(lang, page, config) {
+  if (config.demo || !specialties[page] || !['en', 'zh-Hans', 'ms'].includes(lang)) return
+  const key = specialties[page].demo
+  const { usd, from } = unitQuote(key, config)
+  if (usd == null || from) return
+  const amount = formatMoney(usd, 'USD', lang)
+  const descriptions = {
+    en: {
+      'web-design': `A five-page business website from KitaFold costs ${amount} including tax. Compare a single landing page, a company site and a motion website in Malaysia.`,
+      ecommerce: `KitaFold’s four-page online store costs ${amount} including tax. Try the cart and compare a product catalogue, a checkout and a store with an admin dashboard.`,
+      seo: `Monthly SEO at ${amount} including tax covers one market, 10 keywords, up to three pages and a report. See how to compare search clicks with enquiries.`,
+    },
+    'zh-Hans': {
+      'web-design': `在马来西亚做一个网站要多少钱？KitaFold 五页商业网站含税 ${amount}，含一种语言和两轮修改。比较单页推广、企业官网和动态网站的价格，在线试算订金。`,
+      ecommerce: `四页电商网站含税 ${amount}。了解产品目录、购物车结账和电商管理后台各自适合的业务，先试用购物流程再选择套餐。`,
+      seo: `SEO 服务每月含税 ${amount}，覆盖一个目标市场，跟踪 10 个关键词、优化最多 3 页，附一份月报。了解怎样从搜索曝光和点击追踪到有效询价。`,
+    },
+    ms: {
+      'web-design': `Laman web perniagaan lima halaman berharga ${amount} termasuk cukai. Bandingkan harga laman promosi, laman syarikat dan laman beranimasi di Malaysia.`,
+      ecommerce: `Kedai dalam talian empat halaman berharga ${amount} termasuk cukai. Cuba troli dan bandingkan katalog, kedai dan sistem pengurusan pesanan.`,
+      seo: `SEO bulanan ${amount} termasuk cukai untuk satu pasaran, 10 kata kunci, sehingga tiga halaman dan satu laporan. Bandingkan klik dengan pertanyaan sebenar.`,
+    },
+  }
+  return descriptions[lang][page]
+}
+
+export function discover({lang,page,t,c,words,directory,config}) {
   const copy = serviceCopy[lang]
   const detail = specialties[page] && copy[page]
   const updates = revised[lang] || {}
@@ -71,7 +112,7 @@ export function discover({lang,page,t,c,words,directory}) {
   t.homeTitle = `Kita Fold · Eric — ${copy.home}`
   t.intro = copy.pitch
   const title = page === 'home' ? t.homeTitle : label + ' — KitaFold'
-  return { title, desc, detail, pitch:copy.pitch }
+  return { title, desc:searchSummary(lang,page,config) || desc, detail, pitch:copy.pitch }
 }
 
 export const serviceLinks = ({lang,link,arrow,scope}, except) =>
@@ -94,6 +135,7 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
     <div class="journey-links"><a class="pill lime" href="${link('consultation')}">${words.consultation.title}${arrow()}</a>
       <a class="under" href="${link('work')}#demo-${demo}">${t.view} ${arrow()}</a></div></div>
     <div class="service-advice dark"><span>Eric / KitaFold</span><p>${detail.advice}</p></div>
+    ${buyingGuide(tools, page, price)}
     <div class="service-rates"><h2>${t.pricingTitle}</h2>${marketNote}${choices}
     <div class="journey-links"><a class="under" href="${link('pricing')}">${t.pricingTitle} ${arrow()}</a>
     <a class="under" href="${link('meeting')}">${words.meeting.title} ${arrow()}</a></div>

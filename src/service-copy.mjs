@@ -1,6 +1,6 @@
 // Each locale has its own positioning and buying guidance. Rates stay in the catalogue.
 export const specialties = {
-  'web-design': { demo: 'business', items: ['business', 'motionSite', 'interactiveSite', 'web'] },
+  'web-design': { demo: 'business', items: ['landing', 'business', 'motionSite', 'interactiveSite', 'web'] },
   ecommerce: { demo: 'shop', items: ['catalog', 'shop', 'storeSystem', 'shopCare'] },
   seo: { demo: 'seo', items: ['seo', 'audit', 'localProfile', 'localeSeo', 'tracking'] },
 }

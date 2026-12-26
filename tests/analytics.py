@@ -111,5 +111,24 @@ with sync_playwright() as playwright:
         assert p.input_value('#customer')=='Private customer'
         assert events()==['page_view'] and not errors, (commands(), errors)
         print(width, 'main tag, consent, private drafts, enquiry retries, opt-out, re-enable and fallback passed', flush=True)
+        # The guide campaign is opt-in. Never forward arbitrary query strings.
+        p.goto(origin+language+'/services/?utm_source=facebook&utm_medium=social&utm_campaign=kitafold_guides&email=canary')
+        opts=next(a[2] for a in commands() if a[0]=='config')
+        assert opts['campaign_source']=='facebook' and opts['campaign_name']=='kitafold_guides'
+        assert opts['campaign_medium']=='social' and opts['page_location']==origin+language+'/services/'
+        assert 'canary' not in json.dumps(commands(), default=str)
+        p.evaluate("""() => document.querySelector('[data-guide="web-design"]').addEventListener('click',e=>e.preventDefault())""")
+        p.click('[data-guide=web-design]')
+        assert events()==['page_view','service_guide_click']
+        p.goto(origin+language+'/web-design/?utm_source=canary&utm_medium=social&utm_campaign=kitafold_guides')
+        assert 'canary' not in json.dumps(commands(), default=str) and 'campaign_source' not in json.dumps(commands(), default=str)
+        p.evaluate("""() => document.querySelector('[data-estimate="business"]').addEventListener('click',e=>e.preventDefault())""")
+        p.click('[data-estimate=business]')
+        assert events()==['page_view','guide_quote_click']
+        p.click('#analytics-settings')
+        p.click('[data-choice=no]')
+        p.click('[data-estimate=business]')
+        assert events()==['page_view','guide_quote_click'] and not errors
+        print(width, 'guide attribution, clicks and consent passed', flush=True)
         p.close()
     browser.close()

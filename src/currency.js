@@ -190,6 +190,9 @@ function installCurrency() {
       const label = el.querySelector('.reference')
       if (label) label.textContent = fx.local(currentUnit(el.dataset.price).usd)
     })
+    $$('[data-reference-cents]').forEach(el => {
+      el.textContent = fx.local(Number(el.dataset.referenceCents))
+    })
     fx.onchange?.()
   }
   picker.addEventListener('toggle', () => {

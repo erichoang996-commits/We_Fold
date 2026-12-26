@@ -88,8 +88,16 @@ test('isolated configured build exposes only USD offers with no private cost dat
         html,
         /710\.52|1499\.01|costMyr|costUsd|"margin"|undefined|data-key="(brand|film|app|saas|ai|graphic|care|retainer|creative)"/,
       )
-      if (page === 'services')
+      if (page === 'services') {
         assert.equal((html.match(/class="round" href=/g) || []).length, Object.keys(catalogue).length)
+        for (const target of ['web-design', 'ecommerce', 'seo'])
+          assert.ok(html.includes('data-guide="' + target + '"') && html.includes('/' + target + '/index.html#guide"'))
+        assert.ok(!html.includes('class="price-section"'))
+        for (const key of Object.keys(catalogue)) {
+          assert.ok(html.includes('/pricing/index.html#service-' + key + '"'))
+          assert.ok(html.includes('data-share="' + key + '"'))
+        }
+      }
       if (page === 'pricing') {
         const t = catalogueText(lang)
         const scope = makeScope(lang, t)
@@ -197,6 +205,10 @@ test('public pages have clean links, distinct metadata and reciprocal language a
       assert.ok(urls.has(target), target)
       assert.equal(links.get(code), target)
     }
+    if (slug === 'quote/') {
+      assert.equal((html.match(/data-reference-cents="19400"/g) || []).length, 2)
+      assert.ok(html.includes('/web-design/#guide"'))
+    }
     if (slug === 'pricing/') {
       const stateOf = html => JSON.parse(html.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
       const {share, t} = stateOf(html)
@@ -223,6 +235,14 @@ test('public pages have clean links, distinct metadata and reciprocal language a
       }
     }
     if (['seo/', 'web-design/', 'ecommerce/'].includes(slug)) {
+      assert.ok(html.includes('id="guide"'))
+      assert.equal((html.match(/class="guide-index"/g) || []).length, 3)
+      const keys = { 'web-design/': ['landing','business','motionSite'],
+        'ecommerce/': ['catalog','shop','storeSystem'], 'seo/': ['seo'] }[slug]
+      for (const k of keys) {
+        assert.ok(html.includes('/quote/?add=' + k + '" data-estimate="' + k + '"'), url + k)
+        assert.ok(html.includes('data-share="' + k + '"'))
+      }
       assert.equal(graph.about['@type'], 'Service')
       assert.equal(graph.breadcrumb.itemListElement.at(-1).item, url)
       assert.ok(graph.mainEntity.itemListElement.length >= 4)
