@@ -135,3 +135,15 @@
 .service-next {display:flex;gap:.65em 2em;flex-wrap:wrap;margin-top:.7em}
 .service-next .under {white-space:normal;line-height:1.4;min-height:44px}
 .service-next .arrow {flex:none}
+
+/* Links to local guides on the home page and service directories. */
+.region-links {margin-block:clamp(50px,6vw,120px); overflow-wrap:anywhere}
+.region-links h2 {font-size:clamp(32px,3.8vw,70px); margin-bottom:.75em}
+.region-links a {
+  display:flex; gap:1em; align-items:center; justify-content:space-between;
+  padding:1.1em 0; border-top:1px solid var(--rule); font-size:clamp(18px,1.7vw,32px);
+  line-height:1.35; letter-spacing:-.035em;
+}
+.region-links a:last-child {border-bottom:1px solid var(--rule)}
+.region-links .arrow {flex:none; width:1.6em; height:1.6em; border-radius:50%; padding:.24em}
+.region-links a:is(:hover,:focus-visible) .arrow {background:var(--green)}

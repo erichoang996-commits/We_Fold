@@ -75,7 +75,7 @@ const menu = {
   ],
 }
 
-export function languageMenu(lang, root, link, englishPage) {
+export function languageMenu(lang, root, link, englishPage, available) {
   const [current, code, title, search, empty] = menu[lang]
   const flag = (region, lazy = false) =>
     `<img class="flag" width="24" height="18" alt="" ${lazy ? 'loading="lazy"' : ''} src="${root}assets/flags/${region}.svg">`
@@ -86,6 +86,7 @@ export function languageMenu(lang, root, link, englishPage) {
       <input type="search" placeholder="${search}" aria-label="${search}" autocomplete="off" spellcheck="false"><output aria-live="polite"></output></label>
       <div class="language-scroll">
         <div class="native-languages">${Object.entries(menu)
+          .filter(([key]) => !available || available.includes(key))
           .map(
             ([key, [region, , , , , keywords]]) =>
               `<a lang="${key}" hreflang="${key}" data-region="${region}" data-find="${keywords}" href="${link(key)}" ${key === lang ? 'aria-current="true"' : ''}>${flag(region, true)}<bdi>${locales[key]}</bdi>${key === lang ? '<span aria-hidden="true">✓</span>' : ''}</a>`,

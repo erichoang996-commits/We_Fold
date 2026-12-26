@@ -2,13 +2,14 @@
 from pathlib import Path
 from subprocess import check_output
 from playwright.sync_api import sync_playwright
-import json,xml.etree.ElementTree as ET
+from markets import ROUTES as regional, EDITIONS as editions
+import os,json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
-site='http://127.0.0.1:3000/'
+site=os.getenv('TEST_URL','http://127.0.0.1:3000/')
 languages=['en','zh-Hans','ms','ja','ko','id','zh-HK','zh-TW','vi','th','km','es','fr','de','pt-BR']
 routes=['','work/','services/','lab/','pricing/','studio/','quote/','process/','faq/','contact/','privacy/','partners/','join/','referral/','consultation/','meeting/','web-design/','ecommerce/','seo/']
 urls=[el[0].text for el in ET.parse(root/'sitemap.xml').getroot()]
-assert len(set(urls))==len(languages)*len(routes)
+assert len(set(urls))==len(urls)==len(languages)*len(routes)+len(editions)*len(regional)
 portfolio=json.loads(check_output(['node','--input-type=module','-e',
     "import {portfolio} from './src/portfolio.mjs';console.log(JSON.stringify(portfolio))"]))
 external=[e['url'] for e in portfolio]
@@ -22,7 +23,7 @@ with sync_playwright() as p:
     t.on('pageerror',lambda e:errors.append(str(e)))
     t.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     for lang in languages:
-        for route in routes:
+        for route in routes+(regional if lang in editions else []):
             path=('' if lang=='en' else lang+'/')+route
             t.goto(site+path)
             t.evaluate('document.fonts.ready')
@@ -42,7 +43,7 @@ with sync_playwright() as p:
             assert json.loads(t.locator('script[type="application/ld+json"]').inner_text())['url']==canonical
             assert t.locator('[property="og:url"]').get_attribute('content')==canonical
             alts=t.locator('link[hreflang]').evaluate_all('els=>Object.fromEntries(els.map(e=>[e.hreflang,e.href]))')
-            assert set(alts)==set(languages+['x-default'])
+            assert set(alts)==set((editions if route in regional else languages)+['x-default'])
             for code,url in alts.items():
                 assert url in urls and url=='https://kitafold.com/'+('' if code in ['x-default','en'] else code+'/')+route
             title=t.title()
@@ -80,6 +81,6 @@ with sync_playwright() as p:
                 if results:errors.append((path,width,results))
         print(lang,'checked',flush=True)
     print(len(titles),'titles',len(descriptions),'descriptions',errors,flush=True)
-    assert len(titles)==len(descriptions)==len(languages)*len(routes)
+    assert len(titles)==len(descriptions)==len(urls)
     assert not errors
     b.close()

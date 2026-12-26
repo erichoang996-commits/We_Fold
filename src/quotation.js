@@ -85,8 +85,14 @@ function installQuotation(fx, scopes = {}) {
     $('#website-type input').focus()
   }
   if (services.includes(addKey)) {
-    if (siteKeys.includes(addKey)) chooseSite(addKey, selection[addKey] || 1)
-    else {
+    if (siteKeys.includes(addKey)) {
+      chooseSite(addKey, selection[addKey] || 1)
+      if (addKey === 'business' && params.get('bundle') === 'bilingual') {
+        // Apply the guide only on request. Keep any other services in this draft.
+        setExtra('languages', 1)
+        manualCoverage = 5
+      }
+    } else {
       if (!siteType) siteType = 'existing'
       setExtra(addKey, selection[addKey] || 1)
       if (addKey === 'languages')

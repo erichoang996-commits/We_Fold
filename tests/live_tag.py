@@ -1,5 +1,6 @@
 """Check the deployed Google tag in Chrome. Never submit test traffic to Analytics."""
 from shutil import which
+from markets import check_pages
 from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -59,5 +60,6 @@ if __name__ == '__main__':
         chrome = pw.chromium.launch(executable_path=which('google-chrome') or which('chromium'))
         try:
             check(chrome)
+            check_pages(pw.request.new_context())
         finally:
             chrome.close()

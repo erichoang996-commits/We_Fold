@@ -12,7 +12,7 @@ import { storefront } from '../tools/finance.mjs'
 import { makeScope } from '../src/package-scope.mjs'
 import { locales } from '../src/text.mjs'
 
-// A new page must be reachable in every language, including deep links from the finder and FAQ.
+// A new page must be reachable in every published translation, including deep links from the finder and FAQ.
 function checkRoutes(dir) {
   const sitemap = readFileSync(join(dir, 'sitemap.xml'), 'utf8')
   const pages = new Map()
@@ -26,7 +26,7 @@ function checkRoutes(dir) {
     )
     pages.set(path, html)
   }
-  assert.equal(pages.size, Object.keys(locales).length * 19)
+  assert.equal(pages.size, Object.keys(locales).length * 19 + 24)
   for (const [path, html] of pages) {
     for (const [, href] of html.matchAll(/<a [^<>]*?href="(.*?)"/g)) {
       if (/^(https:|mailto:)/.test(href)) continue
@@ -180,7 +180,24 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     assert.equal(graph.inLanguage, lang)
     assert.equal(graph.author.name, 'Eric')
     assert.equal(graph.author.image, 'https://kitafold.com/assets/eric.webp')
-    const branded = ['', 'studio/', 'contact/', 'consultation/', 'meeting/', 'pricing/'].includes(slug)
+    const regional = /^(malaysia|singapore)\//.test(slug)
+    if (regional) {
+      const country = slug.startsWith('malaysia/') ? 'Malaysia' : 'Singapore'
+      assert.ok(['en','zh-Hans','ms'].includes(lang))
+      assert.equal(graph.breadcrumb.itemListElement.at(-1).item, url)
+      assert.ok(html.includes('data-local-currency="' + (country==='Malaysia' ? 'MYR' : 'SGD') + '"'))
+      assert.ok(html.includes('data-estimate=') && html.includes('data-share='))
+      if (slug.split('/').length > 2) {
+        assert.equal(graph['@type'],'Article')
+        assert.equal(graph.spatialCoverage.name,country)
+        assert.equal(graph.headline,html.match(/<h1>([^<]+)<\/h1>/)[1])
+        assert.ok(html.includes('property="og:type" content="article"'))
+      } else {
+        assert.equal(graph.about.areaServed.name,country)
+        assert.ok(graph.mainEntity.itemListElement.every(o=>o.priceCurrency==='USD'))
+      }
+    }
+    const branded = regional || ['', 'studio/', 'contact/', 'consultation/', 'meeting/', 'pricing/'].includes(slug)
     const image = 'https://kitafold.com/assets/' + (branded ? 'kitafold-share.png' : 'fold-0.webp')
     assert.equal(graph.image, image)
     for (const tag of ['og:image', 'twitter:image']) {
@@ -199,8 +216,9 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     assert.ok(graph.name && graph.description)
     const links = new Map([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
       .map(([, code, href]) => [code, href]))
-    assert.equal(links.size, Object.keys(locales).length + 1)
-    for (const code of [...Object.keys(locales), 'x-default']) {
+    const available = regional ? ['en','zh-Hans','ms'] : Object.keys(locales)
+    assert.equal(links.size, available.length + 1)
+    for (const code of [...available, 'x-default']) {
       const target = 'https://kitafold.com/' + (['en','x-default'].includes(code) ? '' : code + '/') + slug
       assert.ok(urls.has(target), target)
       assert.equal(links.get(code), target)

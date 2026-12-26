@@ -153,13 +153,8 @@ function installCurrency() {
         : `<img class="flag" src="${flag(code)}" alt="">`
       node.innerHTML = `${icon}<span>${title}${!auto && code === 'USD' ? '<small>' + names('USD', lang) + '</small>' : ''}</span><b>${auto ? automatic : code}</b><em>${auto ? '' : currencies[code][1]}</em><i aria-hidden="true">✓</i>`
       node.onclick = () => {
-        choice = code
-        try {
-          if (auto) localStorage.removeItem(storageKey)
-          else localStorage.setItem(storageKey, choice)
-        } catch {}
         picker.open = false
-        update()
+        choose(code)
         trigger.focus({ preventScroll: true })
       }
       list.append(node)
@@ -176,11 +171,28 @@ function installCurrency() {
       list.scrollTop = 0
     }
   }
+  function choose(code) {
+    choice = code
+    try {
+      if (code === 'auto') localStorage.removeItem(storageKey)
+      else localStorage.setItem(storageKey, choice)
+    } catch {}
+    update()
+  }
+  const quick = $$('[data-local-currency]')
+  for (const button of quick) {
+    const code = button.dataset.localCurrency
+    if (!supported.includes(code)) continue
+    button.hidden = false
+    button.onclick = () => choose(code)
+  }
   function update() {
     fx.code = detectCurrency(choice, country, navigator.language, market)
     trigger.querySelector('b').textContent = fx.code
     trigger.querySelector('img').src = flag(fx.code)
     trigger.setAttribute('aria-label', t.currency + ' · ' + fx.code)
+    for (const button of quick)
+      button.setAttribute('aria-pressed', String(fx.code === button.dataset.localCurrency))
     const selected = choice === 'auto' ? 'auto' : fx.code
     $$('[data-currency]').forEach((el) =>
       el.setAttribute('aria-pressed', el.dataset.currency === selected),
@@ -236,7 +248,7 @@ function installCurrency() {
   document.addEventListener('click', (e) => {
     if (!picker.contains(e.target)) picker.open = false
   })
-  if (coverageLink) {
+  if (coverage && coverageLink) {
     coverage.onchange = () => fx.showCoverage(Number(coverage.value))
     coverage.onchange()
   }

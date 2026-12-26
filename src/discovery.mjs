@@ -144,8 +144,8 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const locales = { en:'en_MY','zh-Hans':'zh_CN','zh-HK':'zh_HK','zh-TW':'zh_TW',ms:'ms_MY',ja:'ja_JP',ko:'ko_KR',id:'id_ID',vi:'vi_VN',th:'th_TH',km:'km_KH',es:'es_ES',fr:'fr_FR',de:'de_DE','pt-BR':'pt_BR' }
-export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo}) {
-  const useLogo = ['home','studio','contact','consultation','meeting','pricing','offer'].includes(page)
+export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo,local}) {
+  const useLogo = !!local || ['home','studio','contact','consultation','meeting','pricing','offer'].includes(page)
   const image = domain + 'assets/' + (useLogo ? 'kitafold-share.png' : 'fold-0.webp')
   const author = { '@type':'Person', '@id':domain+'#eric',name:'Eric',url:canonical(lang,'studio'),
     image:domain+'assets/eric.webp',jobTitle:t.role,brand:{'@type':'Brand',name:'KitaFold',url:domain} }
@@ -162,12 +162,27 @@ export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers
       [t.home, canonical(lang,'home')],[t.services,canonical(lang,'services')],[detail.title,url]
     ].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
   }
+  if (local) {
+    const country = {'@type':'Country',name:local.country}
+    const trail = [[t.home,canonical(lang,'home')],[t.services,canonical(lang,'services')],
+      [local.hubTitle,canonical(lang,local.hub)]]
+    if (local.article) {
+      trail.push([local.title,url])
+      Object.assign(schema, {'@type':'Article',headline:local.title,mainEntityOfPage:url,
+        datePublished:local.published,dateModified:local.published,spatialCoverage:country})
+    } else {
+      schema.about = {'@type':'Service',name:local.title,description:desc,url,
+        provider:{'@id':author['@id']},areaServed:country}
+    }
+    schema.breadcrumb = {'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>
+      ({'@type':'ListItem',position:i+1,name,item}))}
+  }
   const tags = [
     ['name','description',desc],
     ['name','robots',demo?'noindex,nofollow':page==='offer'?'noindex,follow':'max-image-preview:large'],
-    ['property','og:site_name','KitaFold'], ['property','og:locale',locales[lang]],
+    ['property','og:site_name','KitaFold'], ['property','og:locale',local ? lang.split('-')[0]+'_'+local.code : locales[lang]],
     ['property','og:title',title], ['property','og:description',desc],
-    ['property','og:type','website'], ['property','og:url',url], ['property','og:image',image],
+    ['property','og:type',local?.article ? 'article' : 'website'], ['property','og:url',url], ['property','og:image',image],
     ...(useLogo ? [
       ['property','og:image:type','image/png'], ['property','og:image:alt','KitaFold'],
       ['property','og:image:width','1200'], ['property','og:image:height','1200'],
