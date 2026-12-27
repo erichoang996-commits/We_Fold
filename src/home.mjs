@@ -16,7 +16,7 @@ export function homeSections({
   contact,
   packages,
   examples,
-  portfolioCount,
+  portfolioCount, reach,
 }) {
   const number = (n) => String(n).padStart(2, '0')
   const wa = `https://wa.me/${contact.whatsapp}`
@@ -30,7 +30,7 @@ export function homeSections({
         </a>
         <span class="hero-display">
           <span>I build <span>websites</span></span>
-          <span>${diagonal} <span>that get <b>found.</b></span></span>
+          <span>${diagonal} <span>that win <b>clients.</b></span></span>
         </span></h1>
         <div class="hero-offer">
           <p>${d.pitch}</p>
@@ -42,7 +42,7 @@ export function homeSections({
         <div class="hero-links">
           <a href="${link('pricing')}#compare-plans"><b>${icon('compare')}${number(packages.length)}</b>${d.compare}</a>
           <a href="${link('work')}"><b>${icon('work')}${number(portfolioCount)}</b>${t.work}</a>
-          <a href="#projects"><b>${icon('lab')}${number(Object.keys(examples).length)}</b>${t.view}</a>
+          ${reach?`<a href="#industries"><b>${icon('lab')}12</b>${reach.view}</a>`:`<a href="#projects"><b>${icon('lab')}${number(Object.keys(examples).length)}</b>${t.view}</a>`}
         </div>
       </div>
       <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${t.workTitle}">
@@ -74,7 +74,10 @@ export function homeSections({
       <div class="bio">
         <small class="eyebrow">${t.studio} ${arrow()}</small>
         <h2>${t.studioTitle}</h2>
-        <p>${t.studioIntro}</p>
+        <p>${reach?.trust || t.studioIntro}</p>
+        <details class="eric-film"><summary>▶ &nbsp; Eric / KitaFold &nbsp; · &nbsp; 00:22 &nbsp; EN</summary>
+          <video width="1280" height="720" preload="none" controls playsinline muted aria-label="Eric / KitaFold · ${t.web} · SEO" src="${root}assets/meet-eric.mp4"></video>
+        </details>
         <div class="disciplines">${['web', 'seo'].map((k) => `<a href="${link('quote')}?add=${k}">${icon(k)}${t[k]} ${arrow()}</a>`).join('')}</div>
         <div class="bio-links">${btn('studio', t.moreAbout, 'outline')}
           <a class="under" href="${link('studio')}#kitafold">${d.caseTitle}${arrow()}</a>

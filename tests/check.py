@@ -3,6 +3,7 @@ from pathlib import Path
 from subprocess import check_output
 from playwright.sync_api import sync_playwright
 from markets import ROUTES as regional, EDITIONS as editions
+regional=regional+['industries/','industries/renovation/','industries/furniture/','industries/beauty/','social-or-website/']
 import os,json,xml.etree.ElementTree as ET
 root=Path('dist').resolve()
 site=os.getenv('TEST_URL','http://127.0.0.1:3000/')
@@ -62,6 +63,7 @@ with sync_playwright() as p:
                 assert images==[site+'assets/portfolio/'+e['cover'] for e in portfolio]
             for raw,href in t.locator('a[href]').evaluate_all('els=>els.map(el=>[el.getAttribute("href"),el.href.split(/[?#]/)[0]])'):
                 if route=='work/' and raw in external:continue
+                if href=='https://wa.me/601137952214' and route.startswith('industries/'):continue
                 if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
                     assert route in ('','contact/','privacy/'), (path,href)
                     continue

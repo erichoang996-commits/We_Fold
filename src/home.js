@@ -3,6 +3,12 @@
 document.addEventListener('DOMContentLoaded', () => {
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
   const topLink = $('.to-top')
+  const film = $('.eric-film')
+  film?.addEventListener('toggle', () => {
+    const video = film.querySelector('video')
+    if (film.open) video.play().catch(() => {})
+    else video.pause()
+  })
   $('.hello button').onclick = () => {
     $('.hello').hidden = true
   }

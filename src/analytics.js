@@ -110,7 +110,8 @@
     started = true
     report('select_content', { content_type: 'service', content_id: key })
   }
-  if (document.getElementById('website-type')) service(new URLSearchParams(location.search).get('add'))
+  const requested = new URLSearchParams(location.search).get('add')
+  if (document.getElementById('website-type') && requested !== 'scheduling') service(requested)
   document.addEventListener('change', e => {
     if (e.target.matches('[name=siteType]:checked')) service(e.target.value)
     if (e.target.matches('.qty input') && e.target.valueAsNumber > 0)
@@ -125,6 +126,12 @@
     if (e.target.closest('a[href^="https://wa.me/"], #send, #review-wa, [data-discuss]')) report('whatsapp_click')
     if (e.target.closest('a[href^="mailto:"], #backup-email')) report('email_click')
     if (e.target.closest('.qty button:last-child')) service(e.target.closest('.qty').dataset.key)
+  })
+  document.addEventListener('kf-action', ({detail}) => {
+    if (['demo_complete','seo_check','estimate_potential','planner_start','plan_selected'].includes(detail)) {
+      if (detail==='plan_selected' && !started) {report('quote_start'); started=true}
+      report(detail)
+    }
   })
   document.addEventListener('kf-whatsapp', () => report('whatsapp_click'))
   document.addEventListener('kf-lead', () => report('generate_lead'))

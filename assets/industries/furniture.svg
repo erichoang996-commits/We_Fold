@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+ <defs>
+  <linearGradient id="wall" x2=".9" y2="1"><stop stop-color="#c2a282"/><stop offset="1" stop-color="#ffebcb"/></linearGradient>
+  <linearGradient id="velvet" x2="0.2" y2="1"><stop stop-color="#ee9d5a"/><stop offset=".47" stop-color="#b85227"/><stop offset="1" stop-color="#72230d"/></linearGradient>
+  <linearGradient id="seat" x2=".1" y2="1"><stop stop-color="#fbb078"/><stop offset=".72" stop-color="#c86438"/><stop offset="1" stop-color="#913c20"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#42301c"/><stop offset="1" stop-color="#58422c" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h640v480H0z"/>
+ <path fill="#fff0d3" d="M42 0H272L103 325H0V85ZM293 0H341L172 325H124Z"/>
+ <path fill="#d7b993" d="M0 325H640V480H0Z"/>
+ <path fill="#ffedce" d="M0 325H103L269 480H0ZM124 325H172L338 480H290Z"/>
+ <ellipse fill="url(#shadow)" cx="335" cy="389" rx="305" ry="55"/>
+ <path stroke="#3b3026" stroke-width="3" d="M511 0v84"/>
+ <path fill="#fcf3de" d="M430 126A81 67 0 0 1 592 126Z"/>
+ <ellipse fill="#856347" cx="511" cy="126" rx="81" ry="9"/>
+ <ellipse fill="#fff9dc" cx="511" cy="126" rx="36" ry="6"/>
+ <rect fill="#4d2116" x="98" y="307" width="441" height="86" rx="28"/>
+ <rect fill="url(#velvet)" x="92" y="164" width="454" height="207" rx="73"/>
+ <g fill="url(#seat)" stroke="#90371c" stroke-width="1.8">
+  <rect x="129" y="160" width="190" height="162" rx="37"/>
+  <rect x="321" y="160" width="190" height="162" rx="37"/>
+  <rect x="122" y="276" width="196" height="96" rx="37"/>
+  <rect x="320" y="276" width="196" height="96" rx="37"/>
+ </g>
+ <g fill="url(#velvet)">
+  <rect x="56" y="220" width="100" height="160" rx="49"/>
+  <rect x="484" y="220" width="100" height="160" rx="49"/>
+ </g>
+ <g fill="none" stroke="#ffd299" stroke-width="1.4" opacity=".54"><path d="M71 290C71 226 140 226 140 290V329C140 387 71 387 71 329ZM500 290C500 226 569 226 569 290V329C569 387 500 387 500 329Z"/><path d="M157 322H304M337 322H483"/></g>
+ <rect x="155" y="201" width="86" height="86" rx="18" fill="#fbe5c5" transform="rotate(-15 198 244)"/>
+ <path stroke="#875e40" stroke-width="2" fill="none" d="M164 220Q225 207 225 274M160 232Q213 216 218 278M168 244Q200 233 209 279"/>
+</svg>

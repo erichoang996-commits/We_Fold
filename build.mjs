@@ -1,3 +1,6 @@
+import { routes as industryRoutes, wordsFor, sectors } from './src/industries/copy.mjs'
+import { industryPage, industryContent, directory as showDirectory, comparison, toolkit, quickFAQ } from './src/industries/index.mjs'
+import { planner } from './src/industries/planner.mjs'
 import { sharing, writeCards } from './src/share-pages.mjs'
 import { icon } from './src/icons.mjs'
 import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs'
@@ -68,8 +71,10 @@ const arrow = (dir = 'up') =>
 const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
-for (const folder of ['flags', 'portfolio', 'thumbs'])
+for (const folder of ['flags', 'portfolio', 'thumbs', 'industries'])
   cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
+for (const file of ['experience.js','reach.css'])
+  copyFileSync('src/industries/' + file, dataDir + '/' + file)
 for (const file of ['markets.css', 'home.css', 'portfolio.css', 'portfolio.js', 'features.css', 'connect.css'])
   copyFileSync('src/' + file, dataDir + '/' + file)
 save(
@@ -100,6 +105,7 @@ for (const file of [
   'showcase.webp',
   'inter-latin-wght-normal.woff2',
   'opening.m4a',
+  'meet-eric.mp4',
   'fold.mp4',
   'mobile.mp4',
   'fold-small.webp',
@@ -115,7 +121,7 @@ save('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
 save('features.js', bundle(['src/gallery.mjs', 'src/features.js']))
 save('connect.js', bundle(['src/inquiry.mjs', 'src/connect.js']))
-save('quote.js', bundle(['src/inquiry.mjs', 'src/quotation.js', 'src/pdf.js']))
+save('quote.js', bundle(['src/inquiry.mjs', 'src/industries/planner.js', 'src/quotation.js', 'src/pdf.js']))
 save(
   'site.js',
   bundle([
@@ -131,13 +137,16 @@ save(
   ]),
 )
 for (const lang of langs)
-  for (const page of marketLanguages.includes(lang) ? pages.concat(marketRoutes) : pages) {
+  for (const page of marketLanguages.includes(lang) ? pages.concat(marketRoutes, industryRoutes) : pages) {
     const local = marketPage(lang, page)
+    const sector = industryPage(lang,page)
+    const regional = !!(sector || local)
+    const reach = wordsFor(lang)
     const dir = path(lang, page),
       root = '../'.repeat(dir.split('/').length - 1) || './'
     const d = consultation(lang)
     const t = { ...copy[lang], ...billingText(lang) }
-    if (['pricing', 'services', 'quote'].includes(page) || specialties[page] || local) Object.assign(t, catalogueText(lang))
+    if (['pricing', 'services', 'quote'].includes(page) || specialties[page] || regional) Object.assign(t, catalogueText(lang))
     if (local || ['home', 'work', 'studio', 'lab', 'services'].includes(page)) Object.assign(t, demoLabels(lang))
     if (page === 'lab') Object.assign(t, featureCopy(lang))
     for (const key of inactiveServices) {
@@ -153,8 +162,9 @@ for (const lang of langs)
     const connect = connectRoutes.includes(page)
     const directory = page === 'work' ? portfolioLabels(lang) : null
     const seo = discover({ lang, page, t, c, words, directory, config })
-    const { title, desc, detail, pitch } = local ? { ...seo, title:local.title + ' — KitaFold', desc:local.intro } : seo
-    d.pitch = pitch
+    const { title, desc, detail, pitch } = sector ? {...seo, title:sector.title+' — KitaFold', desc:sector.desc}
+      : local ? { ...seo, title:local.title + ' — KitaFold', desc:local.intro } : seo
+    d.pitch = reach?.pitch || pitch
     urls.push({ url, page, lang })
     mkdirSync(dataDir + '/' + dir, { recursive: true })
     const brand = (root,link) => `<a href="${link('home')}" class="logo"><img src="${root}assets/k.svg" width="38" height="34" alt="">KitaFold</a>`
@@ -168,7 +178,7 @@ for (const lang of langs)
       .join(
         '',
       )}${page === 'home' ? `<a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a>` : ''}</nav>
-    <div class="actions">${languageMenu(lang, root, localized, english, local ? marketLanguages : undefined)}
+    <div class="actions">${languageMenu(lang, root, localized, english, regional ? marketLanguages : undefined)}
     <details class="currency"><summary aria-label="${t.currency}"><img class="flag" width="24" height="18" src="${root}assets/flags/us.svg" alt=""><b>USD</b><i></i></summary>
       <div class="currency-panel"><div class="spread"><strong>${t.currency}</strong><button data-info aria-label="${t.info}">ⓘ</button></div>
       <input type="search" aria-label="${t.searchFx}" placeholder="${t.searchFx}" autocomplete="off" spellcheck="false">
@@ -212,7 +222,7 @@ for (const lang of langs)
         contact: businessContact,
         packages,
         examples,
-        portfolioCount: portfolio.length,
+        portfolioCount: portfolio.length, reach,
       })
     function gallery() {
       if (!home && page !== 'work') return ''
@@ -252,7 +262,7 @@ for (const lang of langs)
     const shareData = (['services','pricing'].includes(page) || detail || local) && !demo
       ? sharing({ t, lang, scope, config, canonical, keys: local?.items || specialties[page]?.items }) : null
     const share = key => shareData?.button(key) || ''
-    const guideTools = { lang, d, t, link, arrow, scope, share }
+    const guideTools = { lang, d, t, link, arrow, scope, share, root, price, c, contact:businessContact }
     const analytics = demo ? { settings: '', privacy: '', panel: '' } : analyticsCopy(lang, link('privacy'), c.privacyTitle)
     const client = clientPages({
       analytics,
@@ -349,7 +359,7 @@ for (const lang of langs)
       )
       .join('')
     const step = (n, label) => `<h2 class="step-title"><span>0${n}</span>${label}</h2>`
-    const quote = (page === 'quote' ? `<div class="wrap">${paymentExample(guideTools, config, price)}</div>` : '') +
+    const quote = (page === 'quote' ? planner(lang,t) + `<div class="wrap">${paymentExample(guideTools, config, price)}</div>` : '') +
       `<div class="wrap block calculator"><section class="build-steps">
       <div id="website-type">${step(1, t.chooseSite)}
         <p class="scope-note">${scope.w.policy} <a href="${link('pricing')}#compare-plans">${d.compare} ${arrow()}</a></p>
@@ -369,6 +379,7 @@ for (const lang of langs)
         <button class="under proceed" data-step="brief" disabled>${t.nextStep} · ${t.briefTitle} ${arrow('down')}</button>
       </div>
       <div id="brief">${step(3, t.briefTitle)}
+      <div class="kit-links" id="plan-brief" hidden><strong id="plan-summary"></strong><button type="button" class="under">${t.remove}</button></div>
       <form id="brief-form" method="post">
         <div class="brief-wide" data-via hidden>${words.code} <strong></strong> <button class="under" type="button">${t.remove}</button></div>
         <label>${t.customerName}<input id="customer" required autocomplete="name" maxlength="80" pattern=".*\\S.*"></label>
@@ -439,7 +450,7 @@ for (const lang of langs)
         ? profile
         : `<div class="wrap intro"><h1>${c[page + 'Title'] || t[page + 'Title']}</h1><p>${desc}</p>${['pricing', 'services'].includes(page) ? client.links : ''}</div>${page === 'quote' ? '<div class="wrap">' + chosenStyle + client.links + '</div>' : ''}`
     const markets = () => marketLinks(guideTools,page)
-    const content = local ? renderMarket({ ...guideTools, root, words, price, marketNote, config, coverage }, local)
+    const content = sector ? industryContent(guideTools,sector) : local ? renderMarket({ ...guideTools, root, words, price, marketNote, config, coverage }, local)
       : detail ? servicePage(guideTools, page, detail, words, price, marketNote) + markets()
       : connect ? connectionPanel({
       page, words, t, c, link, arrow, root,
@@ -447,14 +458,18 @@ for (const lang of langs)
     }) : {
       home: home
         ? front.hero +
-          front.intro +
+          showDirectory(guideTools,true) +
           gallery() +
+          comparison(guideTools) +
+          redesign +
           serviceList +
           serviceLinks(guideTools) +
           ribbon(t.pricingTitle, arrow) +
           client.finder +
+          toolkit(guideTools) +
+          front.intro +
           selfCheck(guideTools) +
-          redesign +
+          quickFAQ(guideTools) +
           guide +
           markets() +
           ribbon('KitaFold', arrow, 'div')
@@ -463,7 +478,7 @@ for (const lang of langs)
         ? portfolioSection({ labels: directory, t, arrow, root, d, link }) + gallery()
         : '',
       services: page === 'services'
-        ? serviceGuide(guideTools, c.targets) + markets() + client.finder + selfCheck(guideTools) + serviceList + types
+        ? serviceGuide(guideTools, c.targets) + showDirectory(guideTools,true) + markets() + client.finder + selfCheck(guideTools) + serviceList + types
         : '',
       process: client.process,
       faq: client.faq,
@@ -471,7 +486,7 @@ for (const lang of langs)
       privacy: client.privacy,
       pricing: serviceLinks(guideTools) + pricing + markets(),
       quote,
-      lab: page === 'lab' ? featurePage({ ...guideTools, root }) : '',
+      lab: page === 'lab' ? featurePage({ ...guideTools, root }) + showDirectory(guideTools,true) : '',
       studio:
         '<div class="wrap">' +
         client.links +
@@ -484,12 +499,12 @@ for (const lang of langs)
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
     ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${icon('mail')}${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">${icon('whatsapp')}WhatsApp</a></div>` : ''}
-    <div class="footer-links">${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}${analytics.settings}</div>
+    <div class="footer-links">${reach ? `<a href="${link('industries')}">${reach.view} ${arrow()}</a>` : `<a lang="en" href="${link('industries','en')}">Industry demos (EN) ${arrow()}</a>`}${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}${analytics.settings}</div>
     <div class="footer-links connect-footer">${['consultation','meeting','partners','join','referral'].map((key) => `<a href="${link(key)}">${words[key].title} ${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>
  </div></footer>${analytics.panel}`
     const offers = (
-      local ? (local.article ? [] : local.items) :
+      sector ? sector.items : local ? (local.article ? [] : local.items) :
       detail ? specialties[page].items :
       ['pricing', 'quote', 'services'].includes(page)
         ? services
@@ -510,9 +525,9 @@ for (const lang of langs)
         price: (unitQuote(k, config).usd / 100).toFixed(2),
       }))
     const leadImage = home ? 'hero.webp' : directory ? 'thumbs/' + openingPrint.cover : null
-    const meta = `${leadImage ? `<link rel="preload" as="image" fetchpriority="high" href="${root}assets/${leadImage}">` : ''}${searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo,local})}
+    const meta = `${leadImage ? `<link rel="preload" as="image" fetchpriority="high" href="${root}assets/${leadImage}">` : ''}${searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo,local,sector})}
  <link rel="canonical" href="${url}">
- ${(local ? marketLanguages : langs)
+ ${(regional ? marketLanguages : langs)
    .concat('x-default')
    .map(
      (l) =>
@@ -524,14 +539,16 @@ for (const lang of langs)
       lang,
       meta,
       root,
-      page: local ? 'market' : page,
+      page: sector ? 'industry' : local ? 'market' : page,
       opening: home ? homeOpening(t, lang, root) + `<script>${openingScript}</script>` : '',
       header: header + (demo ? `<div class="test-strip">${t.demo}</div>` : ''),
       content,
       footer,
       close: t.close,
-      intro: home || directory || connect || detail || local ? '' : intro,
-      sculpture: (local ? `<link rel="stylesheet" href="${root}markets.css">` : '') + (shareData
+      intro: home || directory || connect || detail || regional ? '' : intro,
+      sculpture: (page==='quote' || reach && (sector || home || ['lab','services'].includes(page)) ? `<link rel="stylesheet" href="${root}reach.css">` : '') +
+        (reach && (sector || home) ? `<script defer src="${root}experience.js"></script>` : '') +
+        (local ? `<link rel="stylesheet" href="${root}markets.css">` : '') + (shareData
         ? `<link rel="stylesheet" href="${root}share.css"><script defer src="${root}share.js"></script>`
         : connect
         ? `<link rel="stylesheet" href="${root}connect.css"><script defer src="${root}connect.js"></script>`
@@ -552,6 +569,7 @@ for (const lang of langs)
         config,
         quote: link('quote'),
         share: shareData ? { words:shareData.words, items:shareData.items } : undefined,
+        industry: reach && (sector || home) ? {w:reach, sectors} : undefined,
         quoteScopes: page === 'quote' ? scope.receipts() : undefined,
         lang,
         connect: connect ? { words, goal: c.goal, consultURL: canonical(lang, 'consultation') } : undefined,
@@ -580,7 +598,8 @@ save('market.json', JSON.stringify(config.market))
 // change the modification date of every page on the site.
 const revised = new Set(['home', 'services', 'quote', 'web-design', 'ecommerce', 'seo'])
 const entries = urls.map(({ url, page, lang }) => {
-  const modified = revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
+  const updated = industryRoutes.includes(page) || page==='quote' || page==='home' || (wordsFor(lang) && ['services','lab'].includes(page))
+  const modified = updated ? '<lastmod>2026-12-27</lastmod>' : revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
     ? `<lastmod>${published}</lastmod>` : ''
   return `<url><loc>${url}</loc>${modified}</url>`
 })

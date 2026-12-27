@@ -1905,3 +1905,8 @@ html[data-opening] .page-home .hero * {
   outline: 2px solid var(--green);
   outline-offset: 4px;
 }
+
+.eric-film {margin:0 0 1.7em}
+.eric-film summary {display:inline-block;color:var(--green);cursor:pointer;font-size:.94em;padding:.6em 0}
+.eric-film summary::-webkit-details-marker {display:none}
+.eric-film video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:1em;background:var(--night);margin-top:1em}

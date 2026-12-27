@@ -1,6 +1,7 @@
 function installQuotation(fx, scopes = {}) {
   const prefix = config.demo ? 'kf-demo-' : 'kf-'
   const note = $('#brief-note')
+  let planNote = ''
   const copyLabel = $('#copy span') || $('#copy')
   // Resolve only catalogue entries. Never echo arbitrary query text into the brief.
   const stylePanel = $('#chosen-style')
@@ -57,6 +58,7 @@ function installQuotation(fx, scopes = {}) {
     }
     if (!siteType && Object.keys(selection).length) siteType = 'existing'
     style = findStyle(sessionStorage.getItem(prefix + 'style'))
+    planNote = (sessionStorage.getItem(prefix + 'plan') || '').slice(0,200)
     note.value = sessionStorage.getItem(prefix + 'note') || ''
     customer.value = sessionStorage.getItem(prefix + 'customer') || ''
     reply.value = sessionStorage.getItem(prefix + 'reply') || ''
@@ -84,7 +86,8 @@ function installQuotation(fx, scopes = {}) {
     refresh()
     $('#website-type input').focus()
   }
-  if (services.includes(addKey)) {
+  // A booking demo does not tell us whether the visitor owns a site.
+  if (services.includes(addKey) && !(addKey==='scheduling' && (!siteType || siteType==='bookingSystem'))) {
     if (siteKeys.includes(addKey)) {
       chooseSite(addKey, selection[addKey] || 1)
       if (addKey === 'business' && params.get('bundle') === 'bilingual') {
@@ -100,7 +103,7 @@ function installQuotation(fx, scopes = {}) {
     }
   }
   if (
-    (services.includes(addKey) || requestedStyle) &&
+    (services.includes(addKey) || requestedStyle || params.has('industry')) &&
     !window.kfOffline &&
     location.protocol !== 'file:'
   )
@@ -174,7 +177,7 @@ function installQuotation(fx, scopes = {}) {
     const design = style
       ? stylePanel.querySelector('small').textContent + ' · ' + style.name + '\n' + style.url
       : ''
-    const brief = [design, referralCode, note.value.trim()].filter(Boolean).join('\n')
+    const brief = [design, referralCode, planNote, note.value.trim()].filter(Boolean).join('\n')
     if (brief) parts.push('', t.note, brief)
     const text = parts.join('\n')
     return {
@@ -207,11 +210,16 @@ function installQuotation(fx, scopes = {}) {
       if (image.getAttribute('src') !== url) image.src = url
     }
     const current = snapshot()
+    if ($('#plan-brief')) {
+      $('#plan-brief').hidden = !planNote
+      $('#plan-summary').textContent = planNote
+    }
     try {
       if (style) sessionStorage.setItem(prefix + 'style', style.cover.replace('.webp', ''))
       else sessionStorage.removeItem(prefix + 'style')
       sessionStorage.setItem(prefix + 'language-pages', manualCoverage || '')
       sessionStorage.setItem(prefix + 'items', JSON.stringify(selection))
+      sessionStorage.setItem(prefix + 'plan', planNote)
       sessionStorage.setItem(prefix + 'note', note.value)
       sessionStorage.setItem(prefix + 'site', siteType)
       sessionStorage.setItem(prefix + 'customer', customer.value)
@@ -278,7 +286,20 @@ function installQuotation(fx, scopes = {}) {
     }
     input.onfocus = () => input.select()
   })
+  const plannerUI = installPlanner({
+    params,fx,scopes,currentSite:siteType,
+    apply(items,site,summary) {
+      selection = {...items}
+      siteType = site
+      manualCoverage = null
+      planNote = summary
+      refresh()
+    },
+  })
+  $('#plan-brief button')?.addEventListener('click',()=>{planNote='';refresh()})
   $('#reset').onclick = () => {
+    planNote = ''
+    plannerUI.reset?.()
     selection = {}
     style = null
     manualCoverage = null
@@ -578,7 +599,7 @@ function installQuotation(fx, scopes = {}) {
   }
   window.addEventListener('hashchange', showInboxSetup)
   showInboxSetup()
-  fx.onchange = refresh
+  fx.onchange = () => { refresh(); plannerUI.reprice?.() }
   refresh()
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) location.reload()

@@ -26,7 +26,7 @@ function checkRoutes(dir) {
     )
     pages.set(path, html)
   }
-  assert.equal(pages.size, Object.keys(locales).length * 19 + 24)
+  assert.equal(pages.size, Object.keys(locales).length * 19 + 24 + 15)
   for (const [path, html] of pages) {
     for (const [, href] of html.matchAll(/<a [^<>]*?href="(.*?)"/g)) {
       if (/^(https:|mailto:)/.test(href)) continue
@@ -197,7 +197,18 @@ test('public pages have clean links, distinct metadata and reciprocal language a
         assert.ok(graph.mainEntity.itemListElement.every(o=>o.priceCurrency==='USD'))
       }
     }
-    const branded = regional || ['', 'studio/', 'contact/', 'consultation/', 'meeting/', 'pricing/'].includes(slug)
+    const industry = /^(industries|social-or-website)\//.test(slug)
+    if (industry) {
+      assert.ok(['en','zh-Hans','ms'].includes(lang))
+      assert.equal(graph.breadcrumb.itemListElement.at(-1).item,url)
+      assert.ok(html.includes('experience.js'))
+      if (slug.startsWith('industries/') && slug!=='industries/') {
+        assert.ok(graph.mainEntity.itemListElement.every(o=>o.priceCurrency==='USD'))
+        assert.deepEqual(graph.about.areaServed.map(e=>e.name),['Malaysia','Singapore'])
+        assert.ok(html.includes('id="kit-demo"'))
+      }
+    }
+    const branded = industry || regional || ['', 'studio/', 'contact/', 'consultation/', 'meeting/', 'pricing/'].includes(slug)
     const image = 'https://kitafold.com/assets/' + (branded ? 'kitafold-share.png' : 'fold-0.webp')
     assert.equal(graph.image, image)
     for (const tag of ['og:image', 'twitter:image']) {
@@ -216,7 +227,7 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     assert.ok(graph.name && graph.description)
     const links = new Map([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
       .map(([, code, href]) => [code, href]))
-    const available = regional ? ['en','zh-Hans','ms'] : Object.keys(locales)
+    const available = regional || industry ? ['en','zh-Hans','ms'] : Object.keys(locales)
     assert.equal(links.size, available.length + 1)
     for (const code of [...available, 'x-default']) {
       const target = 'https://kitafold.com/' + (['en','x-default'].includes(code) ? '' : code + '/') + slug

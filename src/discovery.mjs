@@ -144,8 +144,8 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const locales = { en:'en_MY','zh-Hans':'zh_CN','zh-HK':'zh_HK','zh-TW':'zh_TW',ms:'ms_MY',ja:'ja_JP',ko:'ko_KR',id:'id_ID',vi:'vi_VN',th:'th_TH',km:'km_KH',es:'es_ES',fr:'fr_FR',de:'de_DE','pt-BR':'pt_BR' }
-export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo,local}) {
-  const useLogo = !!local || ['home','studio','contact','consultation','meeting','pricing','offer'].includes(page)
+export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers,t,detail,demo,local,sector}) {
+  const useLogo = !!sector || !!local || ['home','studio','contact','consultation','meeting','pricing','offer'].includes(page)
   const image = domain + 'assets/' + (useLogo ? 'kitafold-share.png' : 'fold-0.webp')
   const author = { '@type':'Person', '@id':domain+'#eric',name:'Eric',url:canonical(lang,'studio'),
     image:domain+'assets/eric.webp',jobTitle:t.role,brand:{'@type':'Brand',name:'KitaFold',url:domain} }
@@ -161,6 +161,12 @@ export function searchMetadata({url,page,lang,title,desc,domain,canonical,offers
     schema.breadcrumb={'@type':'BreadcrumbList', itemListElement:[
       [t.home, canonical(lang,'home')],[t.services,canonical(lang,'services')],[detail.title,url]
     ].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
+  }
+  if (sector) {
+    if (sector.items.length) schema.about={'@type':'Service',name:sector.title,description:desc,url,
+      provider:{'@id':author['@id']},areaServed:['Malaysia','Singapore'].map(name=>({'@type':'Country',name}))}
+    const trail = [[t.home,canonical(lang,'home')],[t.services,canonical(lang,'services')],[sector.title,url]]
+    schema.breadcrumb={'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
   }
   if (local) {
     const country = {'@type':'Country',name:local.country}
