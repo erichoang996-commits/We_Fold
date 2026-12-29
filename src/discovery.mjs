@@ -14,7 +14,7 @@ const searchTitles = {
     'web-design': 'Website design in Malaysia • Packages & prices',
     ecommerce: 'E-commerce website design in Malaysia',
     seo: 'Monthly SEO services in Malaysia • Local & multilingual',
-    work: 'Website design references & interactive demos',
+    work: 'Website design portfolio & Kita GO app screens',
     services: 'Web design, e-commerce & SEO services',
     pricing: 'Website design prices, SEO & monthly maintenance',
     studio: 'Eric, freelance web designer in Malaysia',
@@ -32,7 +32,7 @@ const searchTitles = {
     'web-design': '马来西亚网站设计与制作费用｜企业网站配套比较',
     ecommerce: '马来西亚电商网站设计｜网店、产品目录与后台报价',
     seo: '马来西亚 SEO 优化服务｜每月费用、关键词跟踪与月报',
-    work: '网站设计参考与互动示范',
+    work: '网站设计作品集与 Kita GO 应用界面',
     services: '企业官网、电商建站与 SEO 服务',
     pricing: '网站制作价格、SEO 与每月维护费用',
     studio: '认识 Eric，马来西亚独立网站设计师',
@@ -133,7 +133,7 @@ export function servicePage(tools, page, detail, words, price, marketNote) {
   return `${crumb}<section class="wrap specialty">
     <div class="service-lead"><h1>${detail.title}</h1><p>${detail.intro}</p>
     <div class="journey-links"><a class="pill lime" href="${link('consultation')}">${words.consultation.title}${arrow()}</a>
-      <a class="under" href="${link('work')}#demo-${demo}">${t.view} ${arrow()}</a></div></div>
+      <a class="under" href="${link('lab')}#demo-${demo}">${t.view} ${arrow()}</a></div></div>
     <div class="service-advice dark"><span>Eric / KitaFold</span><p>${detail.advice}</p></div>
     ${buyingGuide(tools, page, price)}
     <div class="service-rates"><h2>${t.pricingTitle}</h2>${marketNote}${choices}

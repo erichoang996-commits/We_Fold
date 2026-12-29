@@ -127,17 +127,19 @@ function installFeatures() {
   const stage = $('#live-example')
   const tabs = $$('#feature-switch [data-demo]')
   let calendar
-  function choose(tab, push = false) {
+  function choose(tab, push = false, service = tab.dataset.demo) {
     for (const btn of tabs) btn.setAttribute('aria-pressed', btn === tab)
     if (tab.dataset.demo === 'book') {
       calendar ||= booking()
       stage.replaceChildren(calendar)
-    } else showExample(tab, stage)
+    } else showExample(tab, stage, service)
     stage.setAttribute('aria-label', t[tab.dataset.demo + 'Tab'])
     if (push && /^https?:$/.test(location.protocol))
       history.replaceState(history.state, '', '#demo-' + tab.dataset.demo)
   }
   function fromLink() {
+    if (location.hash === '#demo-business')
+      return choose(tabs.find(btn => btn.dataset.demo === 'corporate'), false, 'business')
     const active = tabs.find((btn) => location.hash === '#demo-' + btn.dataset.demo)
     if (active || !stage.firstElementChild) choose(active || tabs[0])
   }

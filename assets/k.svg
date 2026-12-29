@@ -1,3 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 38">
-<path d="M1 7 14 0v31L1 38zm15 7L29 0h13L24 19l18 19H27L16 26Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">KitaFold</title>
+  <defs>
+    <linearGradient id="lift" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#9adf08"/>
+      <stop offset=".094" stop-color="#adfb17"/>
+      <stop offset="1" stop-color="#aafa12"/>
+    </linearGradient>
+    <linearGradient id="back" x1=".26" y1=".32" x2=".95" y2=".62">
+      <stop stop-color="#0d3600"/>
+      <stop offset="1" stop-color="#245d00"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="292" y1="461" x2="327" y2="517">
+      <stop stop-color="#2b5200"/>
+      <stop offset=".52" stop-color="#90ce05"/>
+      <stop offset="1" stop-color="#aafb12"/>
+    </linearGradient>
+    <linearGradient id="join" x1="0" y1=".9" x2="1" y2=".1">
+      <stop stop-color="#1d5900"/>
+      <stop offset=".82" stop-color="#287501"/>
+      <stop offset="1" stop-color="#143b00"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#join)" d="M18 675L301 496 334 536 144 675Z"/>
+  <path fill="url(#back)" d="M236 455L421 314 530 442 259 477Z"/>
+  <path fill="url(#return)" d="M236 455L287 443 528 441 726 680H448Z"/>
+  <path fill="url(#lift)" d="M236 304L502 20H742L488 283Q463 308 432 330L236 456Z"/>
+  <path fill="#aafb14" d="M18 137L237 20V534L18 675Z"/>
 </svg>

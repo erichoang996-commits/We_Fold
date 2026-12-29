@@ -19,7 +19,7 @@ export function clientPages({ analytics, scope, t, c, price, link, arrow, root, 
             (k, i) => `<div id="goal-${k}" data-suggestion="${k}" ${i ? 'hidden' : ''}>
          <h3>${t[k]}</h3>${scope.overview(k)}<p>${scope.feature(k)}</p>${price(k)}
          <div class="goal-actions"><a class="pill lime" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a>
-         ${quick('work', t.tryIt, '#demo-' + k)}</div>
+         ${quick('lab', t.tryIt, '#demo-' + k)}</div>
         </div>`,
           )
           .join('')}
@@ -32,7 +32,7 @@ export function clientPages({ analytics, scope, t, c, price, link, arrow, root, 
       .map(
         ([heading, description], i) => `<li>
       <span>0${i + 1}</span><div><h2>${heading}</h2><p>${description}</p>
-        ${[quick('contact', c.contactTitle), quick('quote', t.quote), quick('work', t.view, '#projects'), quick('pricing', c.careLink, '#monthly')][i]}</div>
+        ${[quick('contact', c.contactTitle), quick('quote', t.quote), quick('lab', t.view), quick('pricing', c.careLink, '#monthly')][i]}</div>
       </li>`,
       )
       .join('')}</ol>

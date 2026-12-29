@@ -33,14 +33,8 @@ with sync_playwright() as pw:
         p.click('#pause')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="work/"]')
-        p.select_option('.demo-filter select','sites')
-        assert p.locator('.project:visible').count()==2
-        p.select_option('.demo-filter select','shop')
-        assert p.locator('.project:visible').count()==1
-        p.select_option('.demo-filter select','seo')
-        assert p.locator('.project:visible').count()==1
-        p.select_option('.demo-filter select','all')
-        assert p.locator('.project:visible').count()==4
+        assert p.locator('.website[data-kind=demo]').count()==7
+        p.click('.work-head [data-lab]')
         p.click('[data-demo=shop]')
         p.click('.variants button:nth-child(2)')
         p.click('.bag-controls button:last-child')

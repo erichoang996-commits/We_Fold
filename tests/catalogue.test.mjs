@@ -169,11 +169,23 @@ test('public pages have clean links, distinct metadata and reciprocal language a
   const logo = readFileSync(join(base, 'assets/kitafold-share.png'))
   assert.equal(logo.toString('hex', 0, 8), '89504e470d0a1a0a')
   assert.deepEqual([logo.readUInt32BE(16), logo.readUInt32BE(20)], [1200, 1200])
+  assert.ok(read('assets/favicon.svg').includes('url(#lift)'))
+  assert.equal(read('assets/k.svg'), readFileSync('assets/k.svg', 'utf8'))
   for (const url of urls) {
     const { pathname } = new URL(url)
     const html = read(pathname + 'index.html')
     const lang = html.match(/<html lang="([^"]+)"/)[1]
     const slug = lang === 'en' ? pathname.slice(1) : pathname.slice(lang.length + 2)
+    if (slug === 'work/') {
+      assert.equal((html.match(/data-kind="demo"/g) || []).length, 7)
+      assert.equal((html.match(/data-kind="project"/g) || []).length, 4)
+      assert.doesNotMatch(html, /data-kind="reference"|class="sample-selector"/)
+    }
+    if (slug === '') {
+      const work = html.split('id="projects"')[1].split('</section>')[0]
+      assert.equal((work.match(/class="work-photo"/g) || []).length, 6)
+      assert.doesNotMatch(work, /data-demo=|sample-corporate|sample-shop/)
+    }
     const head = html.split('</head>')[0]
     const tag = '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"'
     assert.equal(head.split(tag).length, 2)

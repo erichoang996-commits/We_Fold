@@ -13,7 +13,8 @@
 - `assets/opening.m4a` 从提供的录屏直接提取。进入动态开场时尝试有声播放，浏览器要求手势时可点画面开声。右下角按钮只控制声音。可运行 `python tests/opening.py` 和 `python tests/opening_audio.py` 检查两种自动播放策略及画面同步。
 - 首页以 Eric 的个人照片为背景。`assets/eric.webp` 是在用户提供的照片基础上用 AI 扩展的横向版本，人物和场景细节可能与原照略有不同。首页快捷联系方式由 `src/contact.mjs` 提供。首页和个人介绍页共用可拖动的网站改版对比和 `src/guides.mjs` 中的五篇本地化网站增长指南。
 - 个人介绍页使用 `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
-- 首页展示区和 `/work/` 使用 `src/showcase.mjs`、`src/showcase-ui.js` 和 `assets/showcase.webp`。四项互动均为设计示例，图片由 AI 生成。首页弹窗和示例页使用同一套交互。切换示例时，品牌名、购物袋、模拟报名和搜索预览只在当前页内存中保留。参赛体验票可在本地下载。分享 /work/#demo-shop 等链接只会定位到示例，获取报价时仅传入已有服务的编号。
+- 首页作品区、轮播、作品墙和询价参考共用 `src/portfolio.mjs` 中的 7 个演示站与 4 张 Kita GO 界面。只有顾客端外链到 Kita GO。其他三端使用原始截图，可放大查看。原站的 `/work/#demo-*` 书签会转到对应的功能体验页。
+- 页眉、开场、页脚、浏览器图标和报价分享卡共用折叠 K 矢量文件 `assets/k.svg`。社交链接预览为 `assets/kitafold-share.png`。
 - `src/features.mjs`、`src/features.js`、`src/features.css` 和 `src/gallery.mjs` 实现「功能体验」。保留 `/lab/` 网址，支持 `#demo-book`、`#demo-shop`、`#demo-landing`、`#demo-corporate` 和 `#demo-seo`。另有海报、任务看板和动效控制。预约与下单仅在本地演示，商品单价由访客选填，和服务报价相互独立。导出的日历文件仅代表下载时的模拟预约。
 - 首页和服务页的 `#self-check` 由 `src/self-check.mjs`、`src/check-copy.mjs` 和 `src/self-check.js` 提供。回答仅在当前标签页的 sessionStorage 保存问题编号和选项。访客可复制或下载建议，点击 WhatsApp 后仅预填问题标题。关闭 JavaScript 后可以展开查看两种答案的建议。
 - `pricing.mjs` 将公开价格按美分计算。`tools/finance.mjs` 在构建时检查私有成本、毛利下限及汇率。

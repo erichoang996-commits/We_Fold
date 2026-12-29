@@ -168,7 +168,6 @@
   font-size: clamp(24px, 1.9vw, 40px);
 }
 .page-home header .logo img {
-  padding: 0.21em;
   width: 1.22em;
 }
 .page-home header .actions {
@@ -719,28 +718,24 @@
   position: relative;
   aspect-ratio: 0.99;
 }
-.print,
-.service-preview,
-.goal-visual,
-.journal:before {
-  background: url(assets/editorial.webp) var(--pos, 0 0) / 202% 202% no-repeat;
+.print, .service-preview, .goal-visual, .journal:before {
+  background: #10110f center / cover no-repeat;
 }
-.phones,
+.proof, .art-web, .art-business {
+  background-image: url(assets/portfolio/06-global-mars.webp);
+}
 .art-shop {
-  --pos: 100% 0;
-}
-.laptop,
-.art-web,
-.art-business {
-  --pos: 0 100%;
-}
-.proof,
-.art-seo {
-  --pos: 100% 100%;
+  background-image: url(assets/portfolio/04-kenny-store.webp);
 }
 .art-landing {
-  background-image: url(assets/showcase.webp);
-  --pos: 100% 100%;
+  background-image: url(assets/portfolio/05-property-agent.webp);
+}
+.art-seo {
+  background-image: url(assets/portfolio/25-kita-go-owner.webp);
+  background-position: 36% top;
+}
+.journal:before {
+  background-image: url(assets/portfolio/02-hustle-barber.webp);
 }
 .portraits > * {
   position: absolute;
@@ -918,7 +913,7 @@
   position: relative;
 }
 .lane .print {
-  background-size: 227% 203%;
+  position: relative;
   overflow: hidden;
 }
 .lane .print .arrow {
@@ -940,12 +935,26 @@
 .lane .print:is(:hover, :focus-visible) .arrow {
   translate: 0 0;
 }
-.lane .laptop {
-  background-position: 4% 100%;
+.work-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .65s var(--ease);
 }
-.lane .phones {
-  background-position: 96% 0;
+.lane .work-photo {position:absolute;inset:0}
+.lane .project .sample, .reel-art .sample {position:relative;overflow:hidden;background:#141414}
+.lane .project .work-photo, .reel-art .work-photo {object-fit:contain}
+.lane a:is(:hover,:focus-visible) .work-photo {transform:scale(1.045)}
+.lane .project .sample {display:grid;place-items:center}
+.lane .project .sample:before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#2b2d2b,transparent 60%);
 }
+.lane .project .sample img {width:94%;height:89%;inset:3% 3% auto}
 .lane .project {
   display: block;
   position: relative;
@@ -1576,8 +1585,12 @@ dialog:has(.reel) #detail {
 .reel-art .sample {
   aspect-ratio: 0.92;
 }
-.reel-art .photo {
-  width: 112%;
+#detail .reel-art .work-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
 }
 .reel .sample .inside {
   animation: interior 4.6s linear both;
@@ -1640,10 +1653,10 @@ dialog:has(.reel) #detail {
 }
 @keyframes feature-in {
   from {
-    transform: scale(1.14);
+    transform: scale(.94);
   }
   to {
-    transform: scale(1.01);
+    transform: scale(1);
   }
 }
 .reel:is(.hold, :has(.pill:is(:hover, :focus-visible))) :is(.sample, .sample .inside, .reel-progress i) {
@@ -1823,10 +1836,7 @@ html[data-opening] .page-home .hero * {
 .opening-brand img {
   display: block;
   width: 1.08em;
-  aspect-ratio: 1;
-  padding: 0.18em;
-  background: var(--green);
-  border-radius: 50%;
+  height: auto;
 }
 .opening-summary {
   display: none;

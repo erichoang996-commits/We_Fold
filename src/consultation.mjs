@@ -206,7 +206,7 @@ export function comparePlans({ d, scope, packages, t, link, arrow, price, share 
 export function siteCase({ d, t, link, arrow }) {
   const steps = [
     ['work', '#portfolio', d.style],
-    ['work', '#demo-shop', t.view],
+    ['lab', '#demo-shop', t.view],
     ['pricing', '#compare-plans', d.compare],
   ]
   return `<section class="wrap case" id="kitafold">

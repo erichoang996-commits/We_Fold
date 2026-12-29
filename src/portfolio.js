@@ -1,5 +1,12 @@
 // All covers and outbound links are usable before the filters load.
 {
+  // Preserve old demo bookmarks after moving hands-on examples to the lab.
+  function followDemo() {
+    if (/^#demo-(shop|corporate|business|landing|seo)$/.test(location.hash) || location.hash === '#projects')
+      location.replace(document.querySelector('[data-lab]').href + (location.hash === '#projects' ? '' : location.hash))
+  }
+  followDemo()
+  window.addEventListener('hashchange', followDemo)
   const directory = document.querySelector('#portfolio')
   const filters = Array.from(directory.querySelectorAll('[data-sector]'))
   const search = directory.querySelector('input')
@@ -52,8 +59,13 @@
   }
   function followProjectLink() {
     const target = document.getElementById(location.hash.slice(1))
-    if (!target?.closest('.website[data-category="kitago"]')) return false
-    showProject()
+    const item = target?.closest('.website')
+    if (!item) return false
+    if (item.dataset.category === 'kitago') showProject()
+    else if (item.hidden) {
+      search.value = ''
+      select('all')
+    }
     target.scrollIntoView()
     return true
   }
@@ -119,33 +131,16 @@ function installArtwork(entries) {
   const board = wall.querySelector('#wall-stage')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const opening = board.querySelector('.opening-print')
-  const slots = [
-    [22, 65, 12, 14],
-    [35, 28, 13, 19],
-    [88, 46, 10, 21],
-    [49, 49, 15, 16],
-    [94, 14, 11, 18],
-    [68, 12, 14, 14],
-    [10, 29, 13, 15],
-    [36, 82, 15, 16],
-    [63, 75, 12, 20],
-    [81, 89, 13, 16],
-    [24, 11, 10, 17],
-    [6, 80, 11, 15],
-    [72, 51, 13, 14],
-    [92, 69, 14, 14],
-    [35, 55, 9, 19],
-    [50, 89, 10, 15],
-    [50, 15, 14, 15],
-    [19, 89, 11, 14],
-    [7, 50, 10, 18],
-    [23, 39, 10, 17],
-    [81, 25, 11, 18],
-    [62, 34, 10, 17],
-    [35, 9, 9, 12],
-    [49, 69, 11, 14],
-    [78, 70, 10, 13],
-    [50, 32, 9, 11],
+  // Centre and bounds in percent. Reserve the last row for the three phone screens.
+  const desktop = [
+    [12, 19, 18, 22], [36, 14, 15, 20], [60, 18, 19, 23], [86, 15, 17, 22],
+    [15, 53, 21, 23], [40, 46, 19, 23], [63, 52, 19, 24], [87, 48, 21, 26],
+    [24, 81, 18, 30], [50, 82, 18, 30], [76, 81, 18, 30],
+  ]
+  const portrait = [
+    [24, 10, 39, 15], [73, 12, 39, 15], [27, 31, 40, 14], [76, 30, 38, 15],
+    [22, 49, 39, 14], [71, 49, 41, 15], [27, 67, 39, 14], [76, 66, 43, 15],
+    [18, 87, 26, 21], [50, 88, 26, 21], [82, 87, 26, 21],
   ]
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
   let width,
@@ -271,11 +266,10 @@ function installArtwork(entries) {
     const series = count === 4 && visible.every((tile) => tile.row.dataset.kind === 'project')
     const screens = series && visible.every((tile) => tile.row.dataset.screen)
     for (const [i, tile] of visible.entries()) {
+      const slots = vertical ? portrait : desktop
       const [u, v, w, h] = slots[tile.index % slots.length]
-      let cx = vertical ? v : u,
-        cy = vertical ? u : v
-      let pixelW = (width * (vertical ? h : w)) / 100
-      let pixelH = (height * (vertical ? w : h)) / 100
+      let cx = u, cy = v
+      let pixelW = width * w / 100, pixelH = height * h / 100
       // Small selections get their own balanced staggered composition.
       if (screens) {
         // One desktop overview above three phone screens on narrow devices.
@@ -289,8 +283,8 @@ function installArtwork(entries) {
         cy = vertical ? 12.5 + 25 * i : 23 + 50 * Math.floor(i / 2) + (i % 2) * 4
         pixelW = Math.min(width * (vertical ? 0.65 : 0.35), height * (vertical ? 0.21 : 0.39) * tile.ratio)
         pixelH = pixelW / tile.ratio
-      } else if (count <= 9) {
-        const columns = Math.ceil(Math.sqrt((count * width) / height))
+      } else if (count < entries.length) {
+        const columns = Math.min(count, vertical ? 2 : 4, Math.ceil(Math.sqrt((count * width) / height)))
         const rows = Math.ceil(count / columns)
         const line = Math.floor(i / columns)
         const across = Math.min(count - line * columns, columns)
@@ -492,7 +486,7 @@ function installArtwork(entries) {
     if (visible.length) refresh(false)
   })
   let initialized = false
-  // Links to the interactive demos need not fetch the whole exhibition.
+  // Direct links to individual projects need not fetch the whole exhibition.
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     observer.disconnect()

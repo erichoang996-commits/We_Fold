@@ -15,8 +15,7 @@ export function homeSections({
   btn,
   contact,
   packages,
-  examples,
-  portfolioCount, reach,
+  portfolio, labels, reach,
 }) {
   const number = (n) => String(n).padStart(2, '0')
   const wa = `https://wa.me/${contact.whatsapp}`
@@ -41,11 +40,11 @@ export function homeSections({
         </div>
         <div class="hero-links">
           <a href="${link('pricing')}#compare-plans"><b>${icon('compare')}${number(packages.length)}</b>${d.compare}</a>
-          <a href="${link('work')}"><b>${icon('work')}${number(portfolioCount)}</b>${t.work}</a>
-          ${reach?`<a href="#industries"><b>${icon('lab')}12</b>${reach.view}</a>`:`<a href="#projects"><b>${icon('lab')}${number(Object.keys(examples).length)}</b>${t.view}</a>`}
+          <a href="${link('work')}"><b>${icon('work')}${number(portfolio.length)}</b>${t.work}</a>
+          ${reach?`<a href="#industries"><b>${icon('lab')}12</b>${reach.view}</a>`:`<a href="${link('lab')}"><b>${icon('lab')}05</b>${t.lab}</a>`}
         </div>
       </div>
-      <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${t.workTitle}">
+      <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${labels.heading}">
         <svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="orbit" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
           <text id="reel-type"><textPath href="#orbit" textLength="150.5">PLAY SHOWREEL • KITAFOLD • </textPath></text><use href="#reel-type" transform="rotate(180 60 60)"/></svg>
         <span></span>
@@ -55,7 +54,7 @@ export function homeSections({
           <a href="mailto:${contact.email}">${contact.email}</a>
           <a href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +${contact.whatsapp}">${phone}</a>
         </div>
-        <a class="scroll" href="#projects" aria-label="${t.scroll} · ${t.view}">${t.scroll} ${arrow('down')}</a>
+        <a class="scroll" href="#projects" aria-label="${t.scroll} · ${t.work}">${t.scroll} ${arrow('down')}</a>
       </div>
     </section>
     <div class="hello">
@@ -97,16 +96,28 @@ export function homeSections({
         <button class="fold-pause pause" hidden data-play="${t.play}" data-pause="${t.pause}" aria-label="${t.pause}"></button>
       </div>
     </div>`
-  const work = `<div class="all-work"><a href="${link('work')}#projects">${t.tryDemos} ${diagonal}</a></div>`
-  const mockup = (key, art) =>
-    `<a class="print ${art}" href="${link('work')}#demo-${key}" aria-label="${t[key]} · ${t[key + 'Action']}">${arrow()}</a>`
-  const gallery = (buttons) => `<section id="projects" class="dark ruled">
-      ${ribbon(t.workTitle, arrow)}
+  const work = `<div class="all-work"><a href="${link('work')}#portfolio">${t.work} ${diagonal}</a></div>`
+  // Still prints, the reel and the catalogue all use the same original screens.
+  const print = (id, side = '') => {
+    const item = portfolio.find(entry => entry.cover.startsWith(id + '-'))
+    const { cover, name, role, category, height, width = 1200 } = item
+    const title = role ? labels.project[role].title : name
+    const caption = role ? labels.project[role].body : labels[category] + ' · DEMO'
+    const href = link('work') + '#' + (role ? 'kita-go-' + role : cover.slice(0, -5))
+    const image = `<img class="work-photo" loading="lazy" src="${root}assets/portfolio/${cover}" width="${width}" height="${height}" alt="">`
+    if (side) return `<a class="print ${side}" href="${href}" aria-label="${title} · DEMO">${image}${arrow()}</a>`
+    return `<a class="project" href="${href}" data-caption="${caption}">
+        <div><div class="sample">${image}</div></div>
+        <strong>${title}</strong><span>${role ? 'Kita GO' : 'DEMO'} ${arrow()}</span></a>`
+  }
+  const gallery = `<section id="projects" class="dark ruled">
+      ${ribbon(labels.heading, arrow)}
       <div class="works">
-        <div class="lane">${mockup('corporate', 'laptop')}${buttons[0]}${buttons[1]}${mockup('shop', 'phones')}</div>
-        <div class="lane">${fold}${buttons[2]}${buttons[3]}${work}</div>
+        <div class="lane">${print('09','laptop')}${print('06')}${print('04')}${print('05','phones')}</div>
+        <div class="lane">${fold}${print('28')}${print('02')}${work}</div>
       </div>
     </section>`
+
   const serviceIntro = `<div class="spread"><small class="eyebrow">${t.services} ${arrow()}</small>
       <h2>${t.servicesTitle}</h2><p>${t.servicesIntro}</p>${btn('services', t.services, 'outline')}</div>`
   return { hero, intro, gallery, serviceIntro }

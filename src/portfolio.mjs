@@ -1,96 +1,16 @@
 import { kitaGo, kitaGoLabels } from './kita-go.mjs'
 
-// Keep the supplied order, including the original query strings and fragment.
+// The seven website demos and four Kita GO screens are the approved work set.
+// Keep the filename stable for previously shared quote links.
 const directory = [
-  [
-    '01-rs-antique.webp',
-    800,
-    'RS ANTIQUE',
-    'https://fnfmobilitymy-boop.github.io/RS-/?v=d391bc6',
-    'business',
-  ],
-  [
-    '02-hustle-barber.webp',
-    833,
-    'THE HUSTLE BARBER CLUB',
-    'https://fnfmobilitymy-boop.github.io/barber/#home',
-    'lifestyle',
-    true,
-  ],
-  ['03-saloon.webp', 833, 'SALOON', 'https://fnfmobilitymy-boop.github.io/saloon/', 'lifestyle', true],
-  [
-    '04-kenny-store.webp',
-    833,
-    'KENNY STORE',
-    'https://fnfmobilitymy-boop.github.io/hangover/?v=airflow-lite-3',
-    'retail',
-    true,
-  ],
-  [
-    '05-property-agent.webp',
-    833,
-    'ALYSSA LIM',
-    'https://fnfmobilitymy-boop.github.io/property/',
-    'business',
-    true,
-  ],
-  [
-    '06-global-mars.webp',
-    833,
-    'GLOBAL MARS',
-    'https://fnfmobilitymy-boop.github.io/Awishfurniture/?v=75362c2',
-    'retail',
-    true,
-  ],
-  ['07-travthru.webp', 845, 'TRAVTHRU', 'https://travthru.com/', 'travel'],
-  [
-    '08-wukong.webp',
-    750,
-    'WUKONG',
-    'https://fnfmobilitymy-boop.github.io/nftproject_wukong/',
-    'lifestyle',
-    true,
-  ],
-  ['09-kenny-kitchen.webp', 750, 'KENNY KITCHEN', 'https://kennykitchendemo.cfd/', 'food', true],
-  ['10-bloomthis.webp', 898, 'BloomThis', 'https://bloomthis.co', 'retail'],
-  ['12-flower-empire.webp', 866, 'Flower Empire', 'https://flowerempire.sg/', 'retail'],
-  [
-    '13-infinity-asia.webp',
-    640,
-    'Infinity Asia Travel & Tours',
-    'https://infinityasiatraveltours.biz',
-    'travel',
-  ],
-  ['15-james-clear.webp', 634, 'James Clear', 'https://jamesclear.com', 'lifestyle'],
-  ['16-pgh.webp', 643, 'PGH', 'https://www.pgh.my', 'lifestyle'],
-  ['17-alpro-pharmacy.webp', 635, 'Alpro Pharmacy', 'https://alpropharmacy.com.my', 'health'],
-  [
-    '18-legendary-car-rental.webp',
-    623,
-    'Legendary Car Rental',
-    'https://legendarycarrental.com/',
-    'travel',
-  ],
-  ['19-prestige-global.webp', 638, 'Prestige Global', 'https://prestige-global.com', 'business'],
-  ['20-tnt-design.webp', 603, 'TNT Design', 'https://www.tntdesign.com.my/', 'business'],
-  [
-    '21-restoran-green-view.webp',
-    629,
-    'Restoran Green View',
-    'https://www.restorangreenview.com/',
-    'food',
-  ],
-  ['22-hamburger-america.webp', 638, 'Hamburger America', 'https://www.hamburgeramerica.com/', 'food'],
-  ['23-prince-court.webp', 633, 'Prince Court', 'https://princecourt.com/', 'health'],
-  ['24-london-medical.webp', 651, 'London Medical', 'https://londonmedical.co.uk/', 'health'],
-].map(([cover, height, name, url, category, demo = false]) => ({
-  cover,
-  height,
-  name,
-  url,
-  category,
-  kind: demo ? 'demo' : 'reference',
-}))
+  ['02-hustle-barber.webp', 833, 'THE HUSTLE BARBER CLUB', 'https://fnfmobilitymy-boop.github.io/barber/#home', 'lifestyle'],
+  ['03-saloon.webp', 833, 'SALOON', 'https://fnfmobilitymy-boop.github.io/saloon/', 'lifestyle'],
+  ['04-kenny-store.webp', 833, 'KENNY STORE', 'https://fnfmobilitymy-boop.github.io/hangover/?v=airflow-lite-3', 'retail'],
+  ['05-property-agent.webp', 833, 'ALYSSA LIM', 'https://fnfmobilitymy-boop.github.io/property/', 'business'],
+  ['06-global-mars.webp', 833, 'GLOBAL MARS', 'https://fnfmobilitymy-boop.github.io/Awishfurniture/?v=75362c2', 'retail'],
+  ['08-wukong.webp', 750, 'WUKONG', 'https://fnfmobilitymy-boop.github.io/nftproject_wukong/', 'lifestyle'],
+  ['09-kenny-kitchen.webp', 750, 'KENNY KITCHEN', 'https://kennykitchendemo.cfd/', 'food'],
+].map(([cover, height, name, url, category]) => ({ cover, height, name, url, category, kind: 'demo' }))
 
 export const portfolio = [...directory, ...kitaGo].map((entry, index) => ({
   ...entry,
@@ -98,29 +18,25 @@ export const portfolio = [...directory, ...kitaGo].map((entry, index) => ({
 }))
 
 // The first print comes from the same list as the wall and the catalogue.
-export const openingPrint = portfolio[3]
+export const openingPrint = portfolio.find(entry => entry.cover === '04-kenny-store.webp')
 
-// Keep the directory separate from the interactive examples and from client credits.
+// Keep examples labelled separately from the four original product screens.
 const wording = {
-  en: 'Website portfolio & demos|Explore website references by industry or try four interactive demos here. External sites open in a new tab.|Search by name or website|No matches|Show all|Retail|Lifestyle|Business|Travel & transport|Dining|Healthcare|Reference site',
-  'zh-Hans':
-    '网站作品集|按行业找设计灵感，点击封面查看项目介绍或访问原站。也可以在这里试用购物袋，预览搜索结果。|搜索名称或网址|没有匹配的网站|显示全部|零售电商|生活与创意|企业服务|旅游交通|餐饮|医疗健康|网站参考',
-  'zh-HK':
-    '網頁設計作品集|按行業瀏覽網站參考，或試用四個互動示範。外部網站會在新分頁開啟。|搜尋名稱或網址|找不到相符網站|顯示全部|零售電商|生活與創意|企業服務|旅遊交通|餐飲|醫療健康|網站參考',
-  'zh-TW':
-    '網站作品集|依產業瀏覽網站參考，或試用四個互動範例。外部網站會在新分頁開啟。|搜尋名稱或網址|找不到相符網站|顯示全部|零售電商|生活與創意|企業服務|旅遊交通|餐飲|醫療健康|網站參考',
-  ms: 'Portfolio web dan demo|Lihat rujukan laman mengikut industri dan cuba empat demo interaktif. Laman luar dibuka dalam tab baharu.|Cari nama atau laman|Tiada padanan|Tunjukkan semua|Runcit|Gaya hidup|Perniagaan|Pelancongan dan pengangkutan|Restoran|Kesihatan|Rujukan',
-  ja: 'ウェブサイト集とデモ|業種別の参考サイトを探して、4つのデモを体験できます。外部サイトは新しいタブで開きます。|名前またはURLで検索|該当するサイトはありません|すべて表示|小売・通販|ライフスタイル|ビジネス|旅行・交通|飲食|医療|参考サイト',
-  ko: '웹 포트폴리오와 데모|업종별 참고 사이트를 둘러보고 네 가지 데모를 체험하세요. 외부 사이트는 새 탭에서 열립니다.|이름 또는 주소 검색|검색 결과가 없습니다|모두 보기|쇼핑|라이프스타일|비즈니스|여행 및 교통|음식점|의료|참고 사이트',
-  id: 'Portofolio web dan demo|Jelajahi referensi situs per industri dan coba empat demo interaktif. Situs eksternal dibuka di tab baru.|Cari nama atau situs|Tidak ada hasil|Tampilkan semua|Ritel|Gaya hidup|Bisnis|Wisata dan transportasi|Restoran|Kesehatan|Referensi',
-  vi: 'Bộ sưu tập web và demo|Xem các trang tham khảo theo ngành và thử bốn bản demo tương tác. Trang bên ngoài mở trong thẻ mới.|Tìm tên hoặc địa chỉ web|Không có kết quả|Hiển thị tất cả|Bán lẻ|Phong cách sống|Doanh nghiệp|Du lịch và vận tải|Ẩm thực|Y tế|Tham khảo',
-  th: 'ผลงานเว็บไซต์และเดโม|ดูเว็บไซต์อ้างอิงตามธุรกิจและลองเดโมแบบโต้ตอบ 4 แบบ ลิงก์ภายนอกจะเปิดในแท็บใหม่|ค้นหาชื่อหรือเว็บไซต์|ไม่พบผลลัพธ์|แสดงทั้งหมด|ค้าปลีก|ไลฟ์สไตล์|ธุรกิจ|ท่องเที่ยวและขนส่ง|ร้านอาหาร|สุขภาพ|เว็บอ้างอิง',
-  km: 'បណ្ដុំគេហទំព័រ និងការសាកល្បង|មើលគេហទំព័រយោងតាមវិស័យ ហើយសាកល្បងគំរូអន្តរកម្មចំនួន ៤។ តំណខាងក្រៅបើកក្នុងផ្ទាំងថ្មី។|ស្វែងរកឈ្មោះ ឬគេហទំព័រ|គ្មានលទ្ធផល|បង្ហាញទាំងអស់|លក់រាយ|របៀបរស់នៅ|អាជីវកម្ម|ទេសចរណ៍ និងដឹកជញ្ជូន|ភោជនីយដ្ឋាន|សុខភាព|គេហទំព័រយោង',
-  es: 'Portafolio web y demos|Explora referencias por sector y prueba cuatro demos interactivas. Los sitios externos se abren en una pestaña nueva.|Buscar nombre o sitio|Sin resultados|Mostrar todo|Comercio|Estilo de vida|Empresas|Viajes y transporte|Restauración|Salud|Referencia',
-  fr: 'Portfolio web et démos|Parcourez les sites de référence par secteur et essayez quatre démos interactives. Les liens externes s’ouvrent dans un nouvel onglet.|Rechercher un nom ou un site|Aucun résultat|Tout afficher|Commerce|Art de vivre|Entreprises|Voyages et transports|Restauration|Santé|Référence',
-  de: 'Webportfolio und Demos|Entdecke Beispiele nach Branche und probiere vier interaktive Demos aus. Externe Websites öffnen sich in einem neuen Tab.|Name oder Website suchen|Keine Treffer|Alle anzeigen|Handel|Lifestyle|Unternehmen|Reisen und Verkehr|Gastronomie|Gesundheit|Inspiration',
-  'pt-BR':
-    'Portfólio web e demos|Veja referências por setor e experimente quatro demos interativas. Os sites externos abrem em uma nova aba.|Buscar nome ou site|Nenhum resultado|Mostrar tudo|Varejo|Estilo de vida|Empresas|Turismo e transporte|Restaurantes|Saúde|Referência',
+  'en': "Website portfolio & demos|Explore seven demo websites I designed and four original Kita GO screens for owners, drivers, merchants and customers.|Search by name or website|No matches|Show all|Retail|Lifestyle|Business|Dining",
+  'zh-Hans': "网站作品集|查看我设计的 7 个演示网站，以及 Kita GO 的老板端、司机端、商家入驻和顾客端原始界面。|搜索名称或网址|没有匹配的网站|显示全部|零售电商|生活与创意|企业服务|餐饮",
+  'zh-HK': "網頁設計作品集|瀏覽我設計的 7 個示範網站，以及 Kita GO 的老闆端、司機端、商戶登記和顧客端原始畫面。|搜尋名稱或網址|找不到相符網站|顯示全部|零售電商|生活與創意|企業服務|餐飲",
+  'zh-TW': "網站作品集|瀏覽我設計的 7 個示範網站，以及 Kita GO 的業主、司機、商家註冊和顧客端原始畫面。|搜尋名稱或網址|找不到相符網站|顯示全部|零售電商|生活與創意|企業服務|餐飲",
+  'ms': "Portfolio web dan demo|Terokai tujuh laman demo rekaan saya dan empat paparan asal Kita GO untuk pemilik, pemandu, peniaga dan pelanggan.|Cari nama atau laman|Tiada padanan|Tunjukkan semua|Runcit|Gaya hidup|Perniagaan|Restoran",
+  'ja': "ウェブサイト集とデモ|私がデザインした7つのデモサイトと、オーナー・ドライバー・加盟店・利用者向けのKita GOの実際の4画面をご覧ください。|名前またはURLで検索|該当するサイトはありません|すべて表示|小売・通販|ライフスタイル|ビジネス|飲食",
+  'ko': "웹 포트폴리오와 데모|제가 디자인한 데모 사이트 7개와 운영자, 기사, 가맹점, 고객을 위한 Kita GO의 실제 화면 4개를 살펴보세요.|이름 또는 주소 검색|검색 결과가 없습니다|모두 보기|쇼핑|라이프스타일|비즈니스|음식점",
+  'id': "Portofolio web dan demo|Lihat tujuh situs demo rancangan saya dan empat tampilan asli Kita GO untuk pemilik, pengemudi, mitra usaha, dan pelanggan.|Cari nama atau situs|Tidak ada hasil|Tampilkan semua|Ritel|Gaya hidup|Bisnis|Restoran",
+  'vi': "Bộ sưu tập web và demo|Xem 7 website mẫu tôi thiết kế và 4 giao diện thực tế của Kita GO dành cho chủ doanh nghiệp, tài xế, đối tác và khách hàng.|Tìm tên hoặc địa chỉ web|Không có kết quả|Hiển thị tất cả|Bán lẻ|Phong cách sống|Doanh nghiệp|Ẩm thực",
+  'th': "ผลงานเว็บไซต์และเดโม|ชมเว็บไซต์ตัวอย่าง 7 เว็บที่ผมออกแบบ และหน้าจอจริงของ Kita GO สำหรับเจ้าของ คนขับ ร้านค้า และลูกค้า|ค้นหาชื่อหรือเว็บไซต์|ไม่พบผลลัพธ์|แสดงทั้งหมด|ค้าปลีก|ไลฟ์สไตล์|ธุรกิจ|ร้านอาหาร",
+  'km': "បណ្ដុំគេហទំព័រ និងការសាកល្បង|មើលគេហទំព័រគំរូ ៧ ដែលខ្ញុំបានរចនា និងអេក្រង់ពិតរបស់ Kita GO ចំនួន ៤ សម្រាប់ម្ចាស់ អ្នកបើកបរ អាជីវករ និងអតិថិជន។|ស្វែងរកឈ្មោះ ឬគេហទំព័រ|គ្មានលទ្ធផល|បង្ហាញទាំងអស់|លក់រាយ|របៀបរស់នៅ|អាជីវកម្ម|ភោជនីយដ្ឋាន",
+  'es': "Portafolio web y demos|Explora siete sitios de demostración que diseñé y cuatro pantallas reales de Kita GO para propietarios, conductores, comercios y clientes.|Buscar nombre o sitio|Sin resultados|Mostrar todo|Comercio|Estilo de vida|Empresas|Restauración",
+  'fr': "Portfolio web et démos|Découvrez mes sept sites de démonstration et quatre écrans réels de Kita GO pour les propriétaires, les chauffeurs, les commerçants et les clients.|Rechercher un nom ou un site|Aucun résultat|Tout afficher|Commerce|Art de vivre|Entreprises|Restauration",
+  'de': "Webportfolio und Demos|Entdecke sieben von mir gestaltete Demo-Websites und vier echte Kita GO-Ansichten für Betreiber, Fahrer, Händler und Kunden.|Name oder Website suchen|Keine Treffer|Alle anzeigen|Handel|Lifestyle|Unternehmen|Gastronomie",
+  'pt-BR': "Portfólio web e demos|Conheça sete sites de demonstração que criei e quatro telas reais do Kita GO para proprietários, motoristas, lojistas e clientes.|Buscar nome ou site|Nenhum resultado|Mostrar tudo|Varejo|Estilo de vida|Empresas|Restaurantes",
 }
 const galleryControls = {
   en: ['Catalogue', 'Replay', 'Tap again to open'],
@@ -139,7 +55,7 @@ const galleryControls = {
   de: ['Katalog', 'Wiederholen', 'Zum Öffnen erneut tippen'],
   'pt-BR': ['Catálogo', 'Repetir', 'Toque de novo para abrir'],
 }
-const sectors = ['retail', 'lifestyle', 'business', 'travel', 'food', 'health']
+const sectors = ['retail', 'lifestyle', 'business', 'food']
 const fields = [
   'heading',
   'description',
@@ -147,7 +63,6 @@ const fields = [
   'empty',
   'reset',
   ...sectors,
-  'reference',
   'catalogue',
   'replay',
   'visit',
@@ -176,13 +91,13 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
       const shape = width > height ? 'wide' : 'portrait'
       const title = escapeText(work?.title ?? name)
       const preview = url.startsWith('#')
-      const badge = work ? (preview ? project.preview : project.open) : labels.reference
+      const badge = preview ? project.preview : project.open
       const target = preview ? 'target="_self" aria-haspopup="dialog"' : 'rel="noopener noreferrer" target="_blank"'
       return `
-    <li class="website" data-category="${category}" data-kind="${kind}"${screen ? ` data-screen="${shape}"` : ''}${work ? ` id="kita-go-${role}"` : ''}>
+    <li class="website" data-category="${category}" data-kind="${kind}"${screen ? ` data-screen="${shape}"` : ''} id="${work ? `kita-go-${role}` : cover.slice(0, -5)}">
       <a href="${escapeText(url)}" ${target}>
-        <span ${role === 'owner' ? 'id="kita-go" ' : ''}class="website-cover${cover === '01-rs-antique.webp' ? ' logo-cover' : ''}">
-          <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="${screen ? title : ''}" width="${width}" height="${height}" loading="lazy" decoding="async">
+        <span ${role === 'owner' ? 'id="kita-go" ' : ''}class="website-cover">
+          <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="${title}" width="${width}" height="${height}" loading="lazy" decoding="async">
         </span>
         <span class="website-info">
           <span class="website-meta"><span class="website-no">${number}</span>
@@ -199,7 +114,7 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
     </li>`
     })
     .join('')
-  const demos = directory.filter((entry) => entry.kind === 'demo').length
+  const demos = directory.length
   const group = (id, label, n) =>
     `<button type="button" data-wall-filter="${id}" aria-pressed="${id === 'all'}" aria-controls="wall-stage website-list">${label}<sup>${n}</sup></button>`
   return `<section class="work-wall" aria-label="${t.work}">
@@ -216,7 +131,6 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
         ${group('all', t.all, portfolio.length)}
         ${group('kitago', 'Kita GO', kitaGo.length)}
         ${group('demo', 'DEMO', demos)}
-        ${group('reference', labels.reference, directory.length - demos)}
       </div>
       <button type="button" class="wall-replay" aria-label="${labels.replay}">
         <svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 2v6h6M2 8a8 8 0 1 1 1 7"/></svg>
@@ -230,12 +144,12 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
         <div><h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
           <a href="#kita-go" class="under">Kita GO · ${escapeText(project.type)} ${arrow('down')}</a>
         </div>
-        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit} <span class="cover-note">Kita GO · ${escapeText(project.screenLabel)}</span></p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
+        <div><p>${escapeText(labels.description)}</p><p class="credits"><span class="cover-note">Kita GO · ${escapeText(project.screenLabel)}</span></p><a href="${link('lab')}" class="under" data-lab>${t.tryDemos} ${arrow('down')}</a>
         <a class="under" href="${link('studio')}#kitafold">${d.caseTitle} ${arrow()}</a></div>
       </div>
       <div class="work-toolbar">
         <div class="sectors" role="group" aria-label="${t.work}">
-          ${button('all', t.all)}${button('kitago', 'Kita GO')}${button('demo', 'DEMO')}${button('reference', labels.reference)}${sectors.map((k) => button(k, escapeText(labels[k]))).join('')}
+          ${button('all', t.all)}${button('kitago', 'Kita GO')}${button('demo', 'DEMO')}${sectors.map((k) => button(k, escapeText(labels[k]))).join('')}
         </div>
         <div class="find-website">
           <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>

@@ -194,23 +194,19 @@ async function renderPoster(name, item, scan) {
     ctx.textBaseline = 'top'
     ctx.fillText(text,x,y)
   }
-  const mark = new Path2D('M1 7 14 0v31L1 38zm15 7L29 0h13L24 19l18 19H27L16 26Z')
-  function logo(x,y,scale,color) {
-    ctx.save()
-    ctx.translate(x,y)
-    ctx.scale(scale,scale)
-    ctx.fillStyle = color
-    ctx.fill(mark)
-    ctx.restore()
-  }
+  const mark = document.querySelector('.logo img')
+  await mark.decode()
   rect(0,0,size,foot,paper)
-  rect(0,0,size,140,lime)
-  logo(pad,41,1.55,ink)
-  label('KitaFold',font(55,720),ink,pad+82,42)
+  rect(0,0,size,140,ink)
+  ctx.drawImage(mark,pad,39,68,63)
+  label('KitaFold',font(55,720),paper,pad+82,42)
   ctx.textAlign = 'right'
-  label('Eric   /   kitafold.com',font(32,570),ink,size-pad,54)
+  label('Eric   /   kitafold.com',font(32,570),paper,size-pad,54)
   ctx.textAlign = 'left'
-  logo(548,245,11,'#edf2e6')
+  ctx.save()
+  ctx.globalAlpha = .045
+  ctx.drawImage(mark,548,245,462,426)
+  ctx.restore()
   rect(pad,rule,size-2*pad,3,'#d3d8ce')
   for (const [text,face,color,top] of rows) label(text,face,color,pad,top)
   rect(0,foot,size,bottom,ink)

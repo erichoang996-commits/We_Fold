@@ -2151,9 +2151,6 @@ dialog:has(.example) #close {
 footer h2 {
   max-width: 13em;
 }
-footer .logo img {
-  filter: invert(1);
-}
 footer .base {
   border-top: 1px solid #444;
   margin-top: 6em;
@@ -4222,11 +4219,6 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   }
   header :is(.language-panel, .currency-panel) {
     color: var(--ink);
-  }
-  header .logo img {
-    padding: 0.18em;
-    background: var(--green);
-    border-radius: 50%;
   }
   header .pill:hover {
     background: #fff;

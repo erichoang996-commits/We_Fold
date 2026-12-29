@@ -68,18 +68,18 @@ with sync_playwright() as pw:
 
     tab.fill('#brief-note','A'*600)
     tab.goto(base+'work/#portfolio')
-    assert tab.locator('a.use-style').count()==26
-    tab.click('a.use-style[href$="ref=13-infinity-asia"]')
-    assert tab.inner_text('#chosen-style bdi')=='Infinity Asia Travel & Tours'
+    assert tab.locator('a.use-style').count()==11
+    tab.click('a.use-style[href$="ref=06-global-mars"]')
+    assert tab.inner_text('#chosen-style bdi')=='GLOBAL MARS'
     assert tab.input_value('#brief-note')=='A'*600
     assert tab.input_value('[name=siteType]:checked')=='catalog'
     tab.goto(base+'zh-Hans/quote/?ref=unknown')
-    assert 'infinityasiatraveltours.biz' in unquote(share_target(tab))
+    assert 'fnfmobilitymy-boop.github.io/Awishfurniture/' in unquote(share_target(tab))
     tab.click('#chosen-style button')
     tab.reload()
     assert tab.is_hidden('#chosen-style')
     assert tab.input_value('#brief-note')=='A'*600
-    assert 'infinityasiatraveltours.biz' not in unquote(share_target(tab))
+    assert 'fnfmobilitymy-boop.github.io/Awishfurniture/' not in unquote(share_target(tab))
     tab.goto(base+'zh-Hans/work/#kita-go')
     tab.click('#kita-go-owner a[aria-haspopup]')
     tab.click('dialog a[href*="ref="]')

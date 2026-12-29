@@ -66,14 +66,14 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.goal-controls button').forEach((button, i) => (button.onclick = () => advanceGoal(i ? 1 : -1)))
   swipe(visual, advanceGoal)
 
-  // Use the actual four examples. No second video download or autoplaying audio.
+  // Show the four featured projects. No second video download or autoplaying audio.
   const projects = $$('.works .project')
   $('.watch').onclick = () => {
     detail.innerHTML = `<div class="reel">
       <div class="reel-art" aria-hidden="true"></div>
       <div class="reel-panel">
         <small></small><h2 id="title"></h2><p></p>
-        <button class="pill lime"></button>
+        <a class="pill lime"></a>
         <div class="reel-progress" aria-hidden="true"></div>
         <div class="reel-controls">
           <button aria-label="${t.back}">←</button>
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reel = $('.reel')
     const art = $('.reel-art')
     const [prev, play, next] = $$('.reel-controls button')
-    const tryDemo = $('.reel .pill')
+    const viewProject = $('.reel .pill')
     let index = 0
     function pause(value) {
       state(play, value)
@@ -94,17 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function select(direction) {
       index = (index + direction + projects.length) % projects.length
       const project = projects[index]
-      const key = project.dataset.demo
-      art.replaceChildren(project.querySelector('.sample').cloneNode(true))
+      const frame = project.querySelector('.sample').cloneNode(true)
+      frame.querySelector('img').loading = 'eager'
+      art.replaceChildren(frame)
       $('.reel small').textContent = `0${index + 1} / 0${projects.length} · KitaFold`
-      $('#title').textContent = t[key]
-      $('.reel p').textContent = t[key + 'Sample']
-      tryDemo.textContent = t[key + 'Action'] + ' ↗'
-      tryDemo.onclick = () => {
-        showExample(project, detail)
-        modal.scrollTop = 0
-        $('.demo-nav button').focus({ preventScroll: true })
-      }
+      $('#title').textContent = project.querySelector('strong').textContent
+      $('.reel p').textContent = project.dataset.caption
+      viewProject.textContent = t.work + ' ↗'
+      viewProject.href = project.href
       const line = document.createElement('i')
       line.onanimationend = () => {
         if (!reel.isConnected) return

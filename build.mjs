@@ -71,8 +71,15 @@ const arrow = (dir = 'up') =>
 const twoDigits = (n) => String(n).padStart(2, '0')
 const save = (file, html) => writeFileSync(dataDir + '/' + file, html)
 mkdirSync(dataDir + '/assets', { recursive: true })
-for (const folder of ['flags', 'portfolio', 'thumbs', 'industries'])
+for (const folder of ['flags', 'industries'])
   cpSync('assets/' + folder, dataDir + '/assets/' + folder, { recursive: true })
+for (const folder of ['portfolio', 'thumbs']) {
+  mkdirSync(dataDir + '/assets/' + folder, { recursive: true })
+  for (const { cover } of portfolio) {
+    const file = 'assets/' + folder + '/' + cover
+    copyFileSync(file, dataDir + '/' + file)
+  }
+}
 for (const file of ['experience.js','reach.css'])
   copyFileSync('src/industries/' + file, dataDir + '/' + file)
 for (const file of ['markets.css', 'home.css', 'portfolio.css', 'portfolio.js', 'features.css', 'connect.css'])
@@ -116,8 +123,8 @@ for (const file of [
 ])
   copyFileSync('assets/' + file, dataDir + '/assets/' + file)
 // Use the same K artwork as the header, with contrast on light and dark tabs.
-const mark = readFileSync('assets/k.svg', 'utf8').replace('<svg ', '<svg x="11" y="13" width="42" height="38" ')
-save('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#a3ff19"/>${mark}</svg>`)
+const mark = readFileSync('assets/k.svg', 'utf8').replace('width="760" height="700"', 'x="5" y="7" width="54" height="50"')
+save('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#090909"/>${mark}</svg>`)
 const bundle = (files) => files.map((f) => readFileSync(f, 'utf8').replaceAll('export ', '')).join('\n')
 save('features.js', bundle(['src/gallery.mjs', 'src/features.js']))
 save('connect.js', bundle(['src/inquiry.mjs', 'src/connect.js']))
@@ -221,33 +228,8 @@ for (const lang of langs)
         btn,
         contact: businessContact,
         packages,
-        examples,
-        portfolioCount: portfolio.length, reach,
+        portfolio, labels: portfolioLabels(lang), reach,
       })
-    function gallery() {
-      if (!home && page !== 'work') return ''
-      const buttons = Object.entries(examples).map(
-        ([key, category], i) =>
-          `<button class="project" ${home ? 'aria-haspopup="dialog"' : `aria-controls="live-example" aria-pressed="${i === 0}"`} data-kind="${category}" data-demo="${key}">
-          <div aria-hidden="true">${sampleArt(key)}</div>
-          <strong>${t[key]}</strong>${home ? `<span>${t[key + 'Action']} ${arrow()}</span>` : ''}
-        </button>`,
-      )
-      if (home) return front.gallery(buttons)
-      return `<section id="projects" aria-labelledby="demos-title" class="tryout"><div class="wrap block">
-      <div class="demo-heading"><h2 id="demos-title">${t.workTitle}</h2><p>${t.workIntro}</p></div>
-      <div class="sample-selector">${buttons.join('')}
-      <label class="demo-filter" title="${t.demoFilter}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h6m4 0h10M2 17h10m4 0h6"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
-        <select aria-label="${t.demoFilter}">${['all', ...new Set(Object.values(examples))].map((key) => `<option value="${key}">${key === 'seo' ? 'SEO' : t[key]}</option>`).join('')}</select></label>
-      </div>
-      <div id="live-example" role="region" aria-label="${t.workTitle}"><noscript>${Object.keys(examples)
-        .map(
-          (key) =>
-            `<p>${t[key + 'Sample']} <a class="under" href="${link('quote')}?add=${key}">${t[key]} · ${t.quote} ${arrow()}</a></p>`,
-        )
-        .join('')}</noscript></div>
-      </div></section>`
-    }
     const marketNote = `<div class="market-note"><button data-info>USD · ${t.info} ⓘ</button><small class="market-status"></small></div>`
     const price = (k, pageCount = 1) => {
       const unit = unitQuote(k, config, pageCount)
@@ -459,7 +441,7 @@ for (const lang of langs)
       home: home
         ? front.hero +
           showDirectory(guideTools,true) +
-          gallery() +
+          front.gallery +
           comparison(guideTools) +
           redesign +
           serviceList +
@@ -475,7 +457,7 @@ for (const lang of langs)
           ribbon('KitaFold', arrow, 'div')
         : '',
       work: directory
-        ? portfolioSection({ labels: directory, t, arrow, root, d, link }) + gallery()
+        ? portfolioSection({ labels: directory, t, arrow, root, d, link })
         : '',
       services: page === 'services'
         ? serviceGuide(guideTools, c.targets) + showDirectory(guideTools,true) + markets() + client.finder + selfCheck(guideTools) + serviceList + types
@@ -600,8 +582,8 @@ save('market.json', JSON.stringify(config.market))
 // change the modification date of every page on the site.
 const revised = new Set(['home', 'services', 'quote', 'web-design', 'ecommerce', 'seo'])
 const entries = urls.map(({ url, page, lang }) => {
-  const updated = industryRoutes.includes(page) || page==='quote' || page==='home' || (wordsFor(lang) && ['services','lab'].includes(page))
-  const modified = page === 'work' ? '<lastmod>2026-12-29</lastmod>' : updated ? '<lastmod>2026-12-27</lastmod>' : revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
+  const updated = industryRoutes.includes(page) || (wordsFor(lang) && ['services','lab'].includes(page))
+  const modified = ['home','work','quote'].includes(page) ? '<lastmod>2026-12-29</lastmod>' : updated ? '<lastmod>2026-12-27</lastmod>' : revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
     ? `<lastmod>${published}</lastmod>` : ''
   return `<url><loc>${url}</loc>${modified}</url>`
 })

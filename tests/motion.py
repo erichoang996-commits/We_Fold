@@ -60,13 +60,11 @@ with sync_playwright() as pw:
     page.wait_for_function("Math.abs(document.querySelector('#projects').getBoundingClientRect().top)<1")
     assert page.locator('header').bounding_box()['y'] < -70
     assert projects.evaluate('el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)') > 40
-    art = page.locator('.project .sample-corporate')
+    art = page.locator('.project img[src*=global-mars]')
     art.hover()
-    page.wait_for_function("getComputedStyle(document.querySelector('.inside')).opacity==='1'")
+    page.wait_for_function("getComputedStyle(document.querySelector('.project img[src*=global-mars]')).transform!=='none'")
     assert dot.get_attribute('data-mode') == 'project'
-    page.locator('.project .sample-shop').hover()
-    page.wait_for_function("getComputedStyle(document.querySelector('.inside')).opacity==='0'")
-    page.locator('.project .sample-shop').click()
+    page.locator('.watch').evaluate('button=>button.click()')
     page.wait_for_selector('dialog[open]')
     y = page.evaluate('scrollY')
     mouse.wheel(0, 400)
@@ -87,8 +85,8 @@ with sync_playwright() as pw:
     row.locator('summary').click()
     assert not row.evaluate('el=>el.open')
     page.locator('.all-work a').click()
-    page.wait_for_url('**/work/index.html#demo-shop')
-    assert page.locator('#live-example .variants').is_visible()
+    page.wait_for_url('**/work/index.html#portfolio')
+    assert page.locator('.website:visible').count() == 11
     assert page.locator('h1 .slice').count() == 4
     page.wait_for_function("!document.body.classList.contains('arriving')")
     page.goto(site+'lab/')

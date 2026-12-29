@@ -10,20 +10,20 @@ examples = ['corporate', 'shop', 'landing', 'seo']
 errors = []
 
 def verify_demo(tab, key, touch):
-    tab.locator(f'.project[data-demo={key}]').click()
-    modal = tab.locator('dialog[open]' if key == 'corporate' else '#live-example')
+    tab.locator(f'.feature-tab[data-demo={key}]').click()
+    modal = tab.locator('#live-example')
     assert tab.evaluate('document.body.scrollWidth<=innerWidth+1')
-    assert modal.locator('h2').inner_text() == tab.locator(f'.project[data-demo={key}] strong').inner_text().strip()
+    assert modal.locator('h2').inner_text() and tab.locator(f'.feature-tab[data-demo={key}]').get_attribute('aria-pressed')=='true'
     assert modal.evaluate('m => m.scrollWidth <= m.clientWidth + 1')
     assert modal.locator('.follow').get_attribute('href').endswith('/quote/index.html?add=' + key)
-    assert tab.locator(f'.project[data-demo={key}] .sample').get_attribute('lang') == 'en'
+    assert tab.locator(f'.feature-tab[data-demo={key}] .sample').get_attribute('lang') == 'en'
     if key == 'corporate':
         assert modal.locator('.residence').inner_text().split() == ['Forest', 'House']
         modal.locator('input').fill('Acme & Co')
         assert modal.locator('.arch-studio').text_content()=='Acme & Co'
-        tab.click('.demo-nav button:last-child')
+        tab.click('[data-demo=shop]')
         assert modal.locator('.variants').count()==1
-        tab.click('.demo-nav button:first-child')
+        tab.click('[data-demo=corporate]')
         assert modal.locator('input').input_value()=='Acme & Co'
         tab.click('.views button:last-child')
         assert modal.locator('.interior').count()==1
@@ -51,12 +51,14 @@ def verify_demo(tab, key, touch):
         modal.locator('.variants button').first.click()
         modal.locator('.bag-controls button').first.click()
         assert modal.locator('.bag-icon b').inner_text() == '2'
-        assert modal.locator('output').inner_text().endswith('× 0')
+        assert modal.locator('.variants output').inner_text().endswith('× 0')
         tab.click('[data-demo=seo]')
         tab.click('[data-demo=shop]')
         assert modal.locator('.bag-icon b').inner_text() == '2'
         assert modal.locator('.mini-cart div button:visible').count()==2
+        modal.locator('.unit-price').fill('12.33')
         modal.locator('.checkout').click()
+        modal.locator('.review .pill').click()
         assert modal.locator('.receipt').is_visible()
         assert modal.locator('.bag-icon b').inner_text()=='0'
         assert not modal.locator('.mini-cart').is_visible()
@@ -106,16 +108,16 @@ with sync_playwright() as pw:
                urlsplit(r.url).netloc != urlsplit(site).netloc else None)
         tab.set_default_timeout(7000)
         for key in examples:
-            tab.goto(site+language+('' if key == 'corporate' else 'work/'))
-            assert tab.locator('.project').evaluate_all('nodes=>nodes.map(x=>x.dataset.demo)') == examples
+            tab.goto(site+language+'lab/')
+            assert tab.locator('.feature-tab').evaluate_all('nodes=>nodes.map(x=>x.dataset.demo)') == ['book','shop','landing','corporate','seo']
             verify_demo(tab, key, touch)
         tab.goto(site+language+'work/#demo-landing')
-        assert tab.locator('.project[aria-pressed=true]').get_attribute('data-demo')=='landing'
-        tab.select_option('.demo-filter select','shop')
-        assert tab.locator('.project:visible').count()==1
+        tab.wait_for_url('**/lab/index.html#demo-landing')
+        assert tab.locator('.feature-tab[aria-pressed=true]').get_attribute('data-demo')=='landing'
+        tab.click('.feature-tab[data-demo=shop]')
         assert tab.url.endswith('#demo-shop')
         tab.reload()
-        assert tab.locator('.project[aria-pressed=true]').get_attribute('data-demo')=='shop'
+        assert tab.locator('.feature-tab[aria-pressed=true]').get_attribute('data-demo')=='shop'
         print(width, 'all previews, quote selections and retained draft OK', flush=True)
         tab.close()
     assert not errors, errors

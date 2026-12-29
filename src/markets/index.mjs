@@ -102,7 +102,7 @@ export function renderMarket(tools, local) {
       <h1>${title}</h1><p>${intro}</p>
       <div class="journey-links"><a class="pill lime" href="#plans">${w.offers} ${arrow('down')}</a>
         ${article ? jump('read', w.index) : `<a class="under" href="${link('consultation')}">${words.consultation.title} ${arrow()}</a>`}</div></div>
-      <a class="region-art" href="${link('work')}#demo-${scene}">${sampleArt(scene)}
+      <a class="region-art" href="${link('lab')}#demo-${scene}">${sampleArt(scene)}
         <span><b>DEMO</b>${t[scene+'Action']} ${arrow()}</span></a>
     </section>
     <div class="region-story" id="read">

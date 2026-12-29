@@ -16,12 +16,12 @@ with sync_playwright() as pw:
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang)
         link = tab.locator('.hero-links a[href$="work/index.html"]')
-        assert link.locator('b').inner_text() == '26'
+        assert link.locator('b').inner_text() == '11'
         link.click()
         tab.wait_for_url(base + lang + 'work/index.html')
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
-        assert tab.locator('.website img[loading=lazy]').count() == 26
-        assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 27)]
+        assert tab.locator('.website img[loading=lazy]').count() == 11
+        assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 12)]
         # The art wall uses compact previews. Approaching the catalogue fetches originals.
         for cover in tab.locator('.website img').all():
             cover.scroll_into_view_if_needed()
@@ -31,26 +31,25 @@ with sync_playwright() as pw:
             await img.decode()
             return img.naturalWidth===+img.getAttribute('width') &&
                    img.naturalHeight===+img.getAttribute('height')
-        })).then(values=>values.length===26 && values.every(Boolean))""")
+        })).then(values=>values.length===11 && values.every(Boolean))""")
         assert tab.locator('.website[data-kind=demo] .website-no').all_inner_texts() == [
-            '02', '03', '04', '05', '06', '08', '09']
+            '01', '02', '03', '04', '05', '06', '07']
         assert tab.locator('.website[data-kind=demo] small').all_inner_texts() == ['DEMO'] * 7
-        assert tab.locator('.website[data-kind=reference] small').all_inner_texts() == [
-            tab.inner_text('[data-sector=reference]')] * 15
+        assert not tab.locator('.website[data-kind=reference],[data-sector=reference],.sample-selector').count()
         visible = tab.locator('.website:visible')
         query = tab.locator('.find-website input')
-        for sector, count in [('reference', 15), ('retail', 4), ('lifestyle', 5), ('business', 4),
-                              ('travel', 3), ('food', 3), ('health', 3), ('demo', 7), ('kitago', 4), ('all', 26)]:
+        for sector, count in [('retail', 2), ('lifestyle', 3), ('business', 1), ('food', 1),
+                              ('demo', 7), ('kitago', 4), ('all', 11)]:
             tab.click(f'[data-sector={sector}]')
             assert visible.count() == count, (sector, visible.count())
             assert int(tab.inner_text('.find-website output b')) == count
             assert tab.locator('[data-sector][aria-pressed=true]').get_attribute('data-sector') == sector
-        query.fill('asia TrAVEl')
-        assert visible.locator('bdi').inner_text() == 'Infinity Asia Travel & Tours'
-        tab.click('[data-sector=demo]')
+        query.fill('global MArS')
+        assert visible.locator('bdi').inner_text() == 'GLOBAL MARS'
+        tab.click('[data-sector=kitago]')
         assert not visible.count() and tab.is_visible('.work-empty')
         tab.click('.work-empty button')
-        assert visible.count() == 26 and query.evaluate('el=>el===document.activeElement')
+        assert visible.count() == 11 and query.evaluate('el=>el===document.activeElement')
         query.fill('kennykitchendemo.cfd')
         assert visible.locator('bdi').inner_text() == 'KENNY KITCHEN'
         query.fill('')
@@ -84,7 +83,7 @@ with sync_playwright() as pw:
             assert zoom.get_attribute('aria-pressed') == 'false'
             tab.click('#close')
         tab.click('[data-sector=all]')
-        assert visible.count() == 26
+        assert visible.count() == 11
         if width == 1440:
             for entry in visible.filter(has=tab.locator('a[target=_blank]')).all():
                 url = entry.locator('a[target]').evaluate('a=>a.href')
@@ -94,17 +93,16 @@ with sync_playwright() as pw:
                 popup.wait_for_load_state()
                 assert popup.url == url and popup.evaluate('!window.opener')
                 popup.close()
-        tab.click('.work-head a[href="#projects"]')
-        tab.wait_for_url('**/work/index.html#projects')
-        tab.wait_for_function("document.querySelector('#projects').getBoundingClientRect().top<145")
+        tab.click('.work-head a[data-lab]')
+        tab.wait_for_url('**/lab/index.html')
         for key in ['shop', 'business']:
             tab.goto(base + lang + 'work/#demo-' + key)
-            tab.wait_for_function("document.querySelector('#projects').getBoundingClientRect().top<145")
+            tab.wait_for_url('**/lab/index.html#demo-' + key)
             assert tab.locator('#live-example .follow').get_attribute('href').endswith('?add=' + key)
         print(width, 'gallery covers, labels, filters, search, demo navigation OK', flush=True)
         tab.context.close()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(base + 'work/')
-    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 26
+    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 11
     browser.close()
 assert not errors, errors
