@@ -64,9 +64,9 @@
   // Both the original catalogue and its moving prints open the same preview.
   // The wall's first tap and drag handlers take precedence.
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[aria-haspopup="dialog"][href^="#kita-go-"]')
+    const link = event.target.closest('a[aria-haspopup="dialog"][href^="#kita-go-"],button.view-screen')
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    const row = document.getElementById(link.hash.slice(1))
+    const row = link.closest('.website') || document.getElementById(link.hash.slice(1))
     const modal = document.querySelector('dialog')
     if (!row || !modal?.showModal) return
     event.preventDefault()
@@ -76,13 +76,36 @@
     const summary = document.createElement('p')
     summary.textContent = row.querySelector('.website-desc').textContent
     const image = new Image()
-    image.src = row.querySelector('img').src
-    image.alt = ''
+    const source = row.querySelector('img')
+    image.src = source.src
+    image.alt = source.alt
+    image.width = Number(source.getAttribute('width'))
+    image.height = Number(source.getAttribute('height'))
+    const viewer = document.createElement('div')
+    viewer.className = 'screen-viewer'
+    const zoom = document.createElement('button')
+    zoom.type = 'button'
+    zoom.className = 'screen-zoom'
+    zoom.textContent = directory.dataset.zoom
+    zoom.setAttribute('aria-pressed', 'false')
+    zoom.setAttribute('aria-controls', 'screen-image')
+    viewer.id = 'screen-image'
+    // Allow keyboard scrolling and touch panning at original resolution.
+    function toggleZoom() {
+      const enlarged = viewer.classList.toggle('enlarged')
+      zoom.setAttribute('aria-pressed', String(enlarged))
+      viewer.tabIndex = enlarged ? 0 : -1
+      viewer.scrollTo(0, 0)
+    }
+    image.addEventListener('click', toggleZoom)
+    zoom.addEventListener('click', toggleZoom)
+    viewer.append(image)
     const action = row.querySelector('.use-style').cloneNode(true)
     action.className = 'pill lime'
     title.className = 'work-preview-title'
     const label = directory.querySelector('.cover-note').cloneNode(true)
-    modal.querySelector('#detail').replaceChildren(label, title, summary, image, action)
+    const media = row.dataset.screen ? [zoom, viewer] : [image]
+    modal.querySelector('#detail').replaceChildren(label, title, summary, ...media, action)
     modal.showModal()
     modal.scrollTop = 0
   })
@@ -244,6 +267,7 @@ function installArtwork(entries) {
     const vertical = height > width * 1.15
     const count = visible.length
     const series = count === 4 && visible.every((tile) => tile.row.dataset.kind === 'project')
+    const screens = series && visible.every((tile) => tile.row.dataset.screen)
     for (const [i, tile] of visible.entries()) {
       const [u, v, w, h] = slots[tile.index % slots.length]
       let cx = vertical ? v : u,
@@ -251,8 +275,14 @@ function installArtwork(entries) {
       let pixelW = (width * (vertical ? h : w)) / 100
       let pixelH = (height * (vertical ? w : h)) / 100
       // Small selections get their own balanced staggered composition.
-      if (series) {
-        // Keep the four illustrated titles in frame, even on portrait phones.
+      if (screens) {
+        // One desktop overview above three phone screens on narrow devices.
+        const wide = tile.row.dataset.screen === 'wide'
+        cx = vertical ? (wide ? 50 : 50 + (i - 2) * 32) : (wide ? 22 : 51 + (i - 1) * 19)
+        cy = vertical ? (wide ? 29 : i === 2 ? 71 : 65) : (i % 2 ? 46 : 54)
+        pixelW = width * (vertical ? (wide ? 0.87 : 0.29) : (wide ? 0.38 : 0.17))
+        pixelH = height * (vertical ? 0.36 : 0.72)
+      } else if (series) {
         cx = vertical ? (i % 2 ? 63 : 37) : (i % 2 ? 71 : 29)
         cy = vertical ? 12.5 + 25 * i : 23 + 50 * Math.floor(i / 2) + (i % 2) * 4
         pixelW = Math.min(width * (vertical ? 0.65 : 0.35), height * (vertical ? 0.21 : 0.39) * tile.ratio)
@@ -272,10 +302,9 @@ function installArtwork(entries) {
         height * 0.79 * tile.ratio,
         720,
       )
-      const thumbH = Math.min(
-        full / tile.ratio,
-        Math.max(pixelW / tile.ratio, Math.min(pixelH, pixelW * 1.28)),
-      )
+      const thumbH = tile.row.dataset.screen
+        ? Math.min(full / tile.ratio, pixelW / tile.ratio, pixelH)
+        : Math.min(full / tile.ratio, Math.max(pixelW / tile.ratio, Math.min(pixelH, pixelW * 1.28)))
       const thumbW = Math.min(thumbH * tile.ratio, pixelW)
       const scale = (thumbH * tile.ratio) / full
       Object.assign(tile, {

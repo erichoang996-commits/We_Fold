@@ -171,17 +171,18 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
     `<button type="button" aria-controls="website-list" data-sector="${id}" aria-pressed="${id === 'all'}">${name}</button>`
   const { project } = labels
   const entries = portfolio
-    .map(({ cover, height, name, url, category, number, kind, role }) => {
+    .map(({ cover, width = 1200, height, name, url, category, number, kind, role, screen }) => {
       const work = project[role]
+      const shape = width > height ? 'wide' : 'portrait'
       const title = escapeText(work?.title ?? name)
       const preview = url.startsWith('#')
       const badge = work ? (preview ? project.preview : project.open) : labels.reference
       const target = preview ? 'target="_self" aria-haspopup="dialog"' : 'rel="noopener noreferrer" target="_blank"'
       return `
-    <li class="website" data-category="${category}" data-kind="${kind}"${work ? ` id="kita-go-${role}"` : ''}>
+    <li class="website" data-category="${category}" data-kind="${kind}"${screen ? ` data-screen="${shape}"` : ''}${work ? ` id="kita-go-${role}"` : ''}>
       <a href="${escapeText(url)}" ${target}>
         <span ${role === 'owner' ? 'id="kita-go" ' : ''}class="website-cover${cover === '01-rs-antique.webp' ? ' logo-cover' : ''}">
-          <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="" width="1200" height="${height}" loading="lazy" decoding="async">
+          <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="${screen ? title : ''}" width="${width}" height="${height}" loading="lazy" decoding="async">
         </span>
         <span class="website-info">
           <span class="website-meta"><span class="website-no">${number}</span>
@@ -193,6 +194,7 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
           ${arrow()}
         </span>
       </a>
+      ${screen && !preview ? `<button class="view-screen" type="button" aria-haspopup="dialog" aria-label="${project.preview} · ${title}">${project.preview}</button>` : ''}
       <a class="use-style" href="${link('quote')}?ref=${cover.replace('.webp', '')}" aria-label="${d.useStyle} · ${title}">${d.useStyle} ${arrow()}</a>
     </li>`
     })
@@ -222,7 +224,7 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
       </button>
     </div>
   </section>
-  <section id="portfolio" aria-labelledby="portfolio-title">
+  <section id="portfolio" aria-labelledby="portfolio-title" data-zoom="${escapeText(project.zoom || project.preview)}">
     <div class="wrap">
       <div class="intro work-head">
         <div><h1 id="portfolio-title">${escapeText(labels.heading)}</h1>

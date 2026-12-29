@@ -687,3 +687,90 @@ body.page-work header.wrap:before {
     display: none;
   }
 }
+
+/* Keep the complete dashboard and the navigation bars on phone screenshots. */
+@media (min-width: 701px) {
+  #website-list:has([data-screen]) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #website-list:has([data-screen]) > .website {
+    grid-column: span 3;
+  }
+  #website-list:has([data-screen]) > [data-screen='wide'] {
+    grid-column: 1 / -1;
+  }
+  #website-list:has([data-screen]) > [data-screen='portrait'] {
+    grid-column: span 2;
+  }
+}
+.website[data-screen] a:is(:hover, :focus-visible) img {
+  transform: none;
+}
+.website[data-screen='portrait'] .website-cover img {
+  max-height: 78svh;
+  object-fit: contain;
+}
+.website[data-screen] .website-desc {
+  max-width: 72ch;
+}
+.view-screen {
+  min-height: 44px;
+  margin-inline-end: 1.25em;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  font-size: clamp(14px, 1.04vw, 20px);
+}
+@media (scripting: none) {
+  .view-screen {
+    display: none;
+  }
+}
+dialog:has(.screen-viewer) {
+  width: min(94%, 1250px);
+}
+#detail .screen-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  margin: 0 0 0.75em auto;
+  padding: 0.5em 1em;
+  border: 1px solid #b8b8b8;
+  border-radius: 2em;
+  font-size: 0.9em;
+}
+.screen-zoom::before {
+  content: '+';
+  font-size: 1.35em;
+}
+.screen-zoom[aria-pressed=true]::before {
+  content: '−';
+}
+.screen-zoom[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#detail .screen-viewer {
+  max-height: 68svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #ddd;
+  background: #eee;
+  border-radius: 10px;
+}
+#detail .screen-viewer img {
+  display: block;
+  margin-inline: auto;
+  max-height: 66svh;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border-radius: 0;
+  cursor: zoom-in;
+}
+#detail .screen-viewer.enlarged img {
+  max-height: none;
+  max-width: none;
+  min-width: 100%;
+  cursor: zoom-out;
+}
