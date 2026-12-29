@@ -215,6 +215,7 @@
 }
 #detail .work-preview-title {
   text-wrap: balance;
+  word-break: keep-all;
   overflow-wrap: anywhere;
   font-size: clamp(23px, 4.2vw, 48px);
   padding-right: 0;
@@ -689,6 +690,13 @@ body.page-work header.wrap:before {
 }
 
 /* Keep the complete dashboard and the navigation bars on phone screenshots. */
+.wall-piece .wall-print[data-screen] {
+  clip-path: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 0 0 1.5px #15192420, 0 12px 36px #132a441a;
+}
 @media (min-width: 701px) {
   #website-list:has([data-screen]) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -702,6 +710,22 @@ body.page-work header.wrap:before {
   #website-list:has([data-screen]) > [data-screen='portrait'] {
     grid-column: span 2;
   }
+  .website[data-screen='portrait'] .website-cover {
+    aspect-ratio: 560 / 905;
+    width: 100%;
+    max-height: 78svh;
+    background: transparent;
+  }
+  .website[data-screen='portrait'] .website-cover:after {
+    content: none;
+  }
+  .website[data-screen='portrait'] .website-cover img {
+    position: absolute;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    border-radius: inherit;
+  }
 }
 .website[data-screen] a:is(:hover, :focus-visible) img {
   transform: none;
@@ -712,6 +736,7 @@ body.page-work header.wrap:before {
 }
 .website[data-screen] .website-desc {
   max-width: 72ch;
+  text-wrap: pretty;
 }
 .view-screen {
   min-height: 44px;
@@ -773,4 +798,35 @@ dialog:has(.screen-viewer) {
   max-width: none;
   min-width: 100%;
   cursor: zoom-out;
+}
+/* Use the space alongside tall screenshots for the description and controls. */
+@media (min-width: 801px) {
+  dialog:has(.screen-viewer[data-screen='portrait']) {
+    width: min(92%, 980px);
+  }
+  #detail:has(.screen-viewer[data-screen='portrait']) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(24px, 3vw, 48px);
+    justify-items: start;
+    align-items: start;
+    padding: clamp(28px, 3vw, 42px);
+  }
+  #detail .screen-viewer[data-screen='portrait'] {
+    grid-area: 1 / 1 / 6 / 2;
+    justify-self: center;
+    align-self: center;
+    max-width: 100%;
+  }
+  #detail:has(.screen-viewer[data-screen='portrait']) .cover-note {
+    align-self: end;
+    padding-right: 40px;
+  }
+  #detail:has(.screen-viewer[data-screen='portrait']) .work-preview-title {
+    font-size: clamp(26px, 3vw, 38px);
+  }
+  #detail:has(.screen-viewer[data-screen='portrait']) .screen-zoom {
+    margin: 0;
+  }
 }

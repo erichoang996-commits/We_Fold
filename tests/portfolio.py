@@ -56,23 +56,32 @@ with sync_playwright() as pw:
         query.fill('')
         query.fill('Kita Go')
         assert visible.count() == 4
-        query.fill('kitago admin')
-        assert visible.get_attribute('id') == 'kita-go-admin'
+        query.fill('kitago driver')
+        assert visible.get_attribute('id') == 'kita-go-driver'
         tab.click('.work-head a[href="#kita-go"]')
         assert visible.count() == 4
         tab.goto(base + lang + 'work/index.html#kita-go')
         tab.reload()
         assert visible.count() == 4
         assert tab.locator('#kita-go-customer a[target=_blank]').get_attribute('href') == 'https://go.kitagota.my/ride1/customer/'
-        for role in ['owner', 'admin', 'support']:
+        assert tab.locator('.website[data-screen="wide"]').count() == 1
+        assert tab.locator('.website[data-screen="portrait"]').count() == 3
+        for role in ['owner', 'driver', 'merchant', 'customer']:
             row = tab.locator('#kita-go-' + role)
-            row.locator('a[target=_self]').click()
+            row.locator('button.view-screen' if role == 'customer' else 'a[target=_self]').click()
             assert tab.is_visible('dialog[open]')
             assert tab.inner_text('#detail h2') == row.locator('bdi').inner_text()
             assert tab.inner_text('#detail p') == row.locator('.website-desc').inner_text()
             assert tab.get_attribute('#detail img', 'src').endswith('kita-go-' + role + '.webp')
             assert tab.get_attribute('#detail a[href*="ref="]', 'href') == row.locator('a.use-style').get_attribute('href')
             assert tab.evaluate("document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth")
+            zoom = tab.locator('dialog .screen-zoom')
+            zoom.click()
+            assert zoom.get_attribute('aria-pressed') == 'true'
+            assert tab.locator('dialog img').evaluate('img=>img.getBoundingClientRect().width>=img.naturalWidth')
+            assert tab.locator('dialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            zoom.click()
+            assert zoom.get_attribute('aria-pressed') == 'false'
             tab.click('#close')
         tab.click('[data-sector=all]')
         assert visible.count() == 26

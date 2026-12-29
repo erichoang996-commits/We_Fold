@@ -123,13 +123,13 @@ const wording = {
     'Portfólio web e demos|Veja referências por setor e experimente quatro demos interativas. Os sites externos abrem em uma nova aba.|Buscar nome ou site|Nenhum resultado|Mostrar tudo|Varejo|Estilo de vida|Empresas|Turismo e transporte|Restaurantes|Saúde|Referência',
 }
 const galleryControls = {
-  en: ['Catalogue', 'Replay', 'Tap again to visit'],
-  'zh-Hans': ['作品目录', '重新播放', '再点一次打开网站'],
-  'zh-HK': ['作品目錄', '重新播放', '再按一下開啟網站'],
-  'zh-TW': ['作品目錄', '重新播放', '再點一下開啟網站'],
-  ms: ['Katalog', 'Ulang tayang', 'Ketik lagi untuk melawat'],
+  en: ['Catalogue', 'Replay', 'Tap again to open'],
+  'zh-Hans': ['作品目录', '重新播放', '再点一次打开'],
+  'zh-HK': ['作品目錄', '重新播放', '再按一下開啟'],
+  'zh-TW': ['作品目錄', '重新播放', '再點一下開啟'],
+  ms: ['Katalog', 'Ulang tayang', 'Ketik lagi untuk membuka'],
   ja: ['一覧', '再生し直す', 'もう一度タップして開く'],
-  ko: ['목록', '다시 재생', '다시 탭하여 방문'],
+  ko: ['목록', '다시 재생', '다시 탭하여 열기'],
   id: ['Katalog', 'Putar ulang', 'Ketuk lagi untuk membuka'],
   vi: ['Danh mục', 'Phát lại', 'Chạm lần nữa để mở'],
   th: ['แค็ตตาล็อก', 'เล่นซ้ำ', 'แตะอีกครั้งเพื่อเปิด'],
@@ -230,7 +230,7 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
         <div><h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
           <a href="#kita-go" class="under">Kita GO · ${escapeText(project.type)} ${arrow('down')}</a>
         </div>
-        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit} <span class="cover-note">Kita GO · ${escapeText(project.illustration)}</span></p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
+        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit} <span class="cover-note">Kita GO · ${escapeText(project.screenLabel)}</span></p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
         <a class="under" href="${link('studio')}#kitafold">${d.caseTitle} ${arrow()}</a></div>
       </div>
       <div class="work-toolbar">

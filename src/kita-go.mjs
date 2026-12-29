@@ -1,131 +1,139 @@
-// Owner, operations and support are staff-only. Link to their local showcases,
-// including in saved quotes. Only the customer app is a public destination.
-const roles = ['owner', 'admin', 'support', 'customer']
-export const kitaGo = roles.map((role, index) => ({
-  role,
-  category: 'kitago',
-  kind: 'project',
-  cover: `${25 + index}-kita-go-${role}.webp`,
-  height: 800,
-  name: 'Kita GO · ' + role[0].toUpperCase() + role.slice(1),
-  url: role === 'customer' ? 'https://go.kitagota.my/ride1/customer/' : '#kita-go-' + role,
-}))
+// Only the customer app has a public destination. Keep the catalogue and
+// shared briefs on this domain for the operational parts of the service.
+const screens = {
+  owner: [25, 1917, 926],
+  driver: [26, 560, 905],
+  merchant: [27, 532, 927],
+  customer: [28, 557, 899],
+}
+const roles = Object.keys(screens)
+export const kitaGo = roles.map((role) => {
+  const [number, width, height] = screens[role]
+  return {
+    role, width, height, screen: true,
+    category: 'kitago',
+    kind: 'project',
+    cover: `${number}-kita-go-${role}.webp`,
+    name: 'Kita GO · ' + role[0].toUpperCase() + role.slice(1),
+    url: role === 'customer' ? 'https://go.kitagota.my/ride1/customer/' : '#kita-go-' + role,
+  }
+})
 
-// Project type, cover disclosure, staff preview, public app, then title and
-// description for each role. Keep the same project identity in every language.
+// Project type, screenshot label, preview, public app, zoom, and the title
+// and description for each of the four views, in the order defined above.
 const copy = {
-  en: [
-    'Ride & food delivery platform', 'Illustrated covers', 'View staff role', 'Open web app',
-    'Owner console', 'The business owner approves access for operations and support staff. Each team has its own workspace.',
-    'Admin console', 'The operations team uses a dedicated dashboard for day-to-day ride and food delivery operations.',
-    'Support desk', 'Support agents help customers with questions about a ride or a food order in a dedicated workspace.',
-    'Customer web app', 'Choose a pickup point, compare ride prices, order food and check your orders in a mobile browser.',
+  'en': [
+    'Ride & food delivery platform', 'Product screenshots', 'View screenshot', 'Open web app', 'Zoom',
+    'Owner console', 'The owner can review orders and tickets, track the last seven days of orders and check which payments or refunds need attention.',
+    'Driver app', 'Drivers can go online, find orders and check earnings, wallet activity and messages from one home screen.',
+    'Merchant onboarding', 'Restaurants enter their city, address and cuisine, add a storefront photo and review the delivery and pickup fees before applying.',
+    'Customer web app', 'Customers can book a ride or airport transfer, send a parcel, order food or schedule a pickup. Orders and wallet details are a tap away.',
   ],
   'zh-Hans': [
-    '叫车与外卖配送平台', '封面为示意图', '查看后台介绍', '体验网页版',
-    '老板管理后台', '老板在这里审批运营和客服人员的账号，让不同团队进入各自的工作台。',
-    '运营管理后台', '叫车和外卖共用一个运营入口，方便运营团队在同一后台处理两类业务的日常工作。',
-    '客服工作台', '客服人员在专用工作台跟进顾客的行程和外卖订单问题，例如上车地点或送餐进度。',
-    '顾客端网页应用', '在手机浏览器里选上车点和目的地、比较车型与车费，也可以点外卖、查看订单。',
+    '叫车与外卖配送平台', '真实界面截图', '查看原图', '体验网页版', '放大查看',
+    '老板管理后台', '老板可查看近 7 天的订单趋势、班次汇总和客服进度，跟进待回复工单、付款审核与退款。',
+    '司机接单端', '司机可以上线接单、查找订单，随时查看收入、钱包和消息，还能从首页进入安全中心。',
+    '商家入驻系统', '商家填写城市和店铺地址，选择餐饮类型、上传店面照片，确认配送与自取费率后提交审核。',
+    '顾客端网页应用', '顾客可以叫车、预约机场接送、同城送件或点外卖，也能在底部导航查看订单、钱包和消息。',
   ],
   'zh-HK': [
-    '叫車及外賣平台', '封面為示意圖', '查看後台介紹', '試用網頁版',
-    '東主管理後台', '東主在這裏審批營運及客服人員的帳戶，讓各團隊使用自己的工作台。',
-    '營運管理後台', '營運人員透過獨立後台，處理叫車及外賣配送的日常營運工作。',
-    '客服工作台', '客服人員在專用工作台跟進乘客的行程查詢，以及顧客的外賣訂單問題。',
-    '顧客網頁版', '用手機瀏覽器選擇上車點和目的地、比較車種及車費，亦可叫外賣和查看訂單。',
+    '叫車及外賣平台', '實際介面截圖', '查看原圖', '試用網頁版', '放大檢視',
+    '東主管理後台', '東主可查看過去 7 天的訂單走勢、待回覆的查詢、待審核付款及退款事項，亦可查看更次摘要和客服工作情況。',
+    '司機接單平台', '司機可上線接單、搜尋訂單，並在首頁查看收入、錢包、安全功能及訊息。',
+    '商戶入駐系統', '商戶填寫城市和店舖地址、選擇菜式及上載店面相片，確認外賣配送和自取費率後提交審批。',
+    '顧客網頁版', '顧客可以叫車、預約機場接送、安排同城送件或叫外賣，亦可查看訂單、錢包及訊息。',
   ],
   'zh-TW': [
-    '叫車與外送平台', '封面為示意圖', '查看後台介紹', '體驗網頁版',
-    '負責人管理後台', '負責人在這裡審核營運及客服人員的帳號，讓各團隊使用專屬工作區。',
-    '營運管理後台', '營運人員透過獨立後台，處理叫車和餐點外送兩項服務的日常營運工作。',
-    '客服工作台', '客服人員在專屬工作區處理乘客的行程問題，以及顧客的外送訂單查詢。',
-    '顧客網頁版', '用手機瀏覽器選擇上車地點和目的地、比較車種與車資，也能訂餐及查看訂單。',
+    '叫車與外送平台', '實際介面截圖', '查看原圖', '體驗網頁版', '放大檢視',
+    '負責人管理後台', '負責人可以查看近 7 天的訂單趨勢、待回覆工單、待審核款項和待退款項目，也能查看班次摘要與客服工作狀況。',
+    '司機接單平台', '司機可以上線接單、搜尋訂單，並從首頁查看收入、錢包、安全功能及訊息。',
+    '商家入駐系統', '商家填寫所在城市與店面地址、選擇餐飲類型並上傳店面照片，確認外送與自取費率後送出申請。',
+    '顧客網頁版', '顧客可以叫車、預約機場接送、安排市內快遞或訂餐，也能查看訂單、錢包及訊息。',
   ],
-  ms: [
-    'Platform e-panggilan dan penghantaran makanan', 'Ilustrasi antara muka', 'Lihat peranan staf', 'Buka aplikasi web',
-    'Panel pemilik', 'Pemilik meluluskan akses untuk kakitangan operasi dan khidmat pelanggan. Setiap pasukan mempunyai ruang kerja sendiri.',
-    'Panel pentadbir', 'Pasukan operasi mengurus urusan harian bagi tempahan perjalanan dan penghantaran makanan melalui panel khusus.',
-    'Khidmat pelanggan', 'Ejen membantu pelanggan yang mempunyai pertanyaan tentang perjalanan atau pesanan makanan melalui ruang kerja khusus.',
-    'Aplikasi web pelanggan', 'Pilih lokasi jemputan, bandingkan tambang, pesan makanan dan semak pesanan melalui pelayar telefon.',
+  'ms': [
+    'Platform e-panggilan dan penghantaran makanan', 'Paparan sebenar aplikasi', 'Lihat tangkapan skrin', 'Buka aplikasi web', 'Zum',
+    'Panel pemilik', 'Pemilik boleh menyemak trend pesanan tujuh hari, tiket yang menunggu balasan, pembayaran yang perlu disemak dan bayaran balik yang belum selesai.',
+    'Aplikasi pemandu', 'Pemandu boleh mula menerima tempahan, mencari pesanan serta menyemak pendapatan, dompet dan mesej di skrin utama.',
+    'Pendaftaran peniaga', 'Peniaga mengisi bandar dan alamat, memilih jenis masakan, memuat naik foto kedai dan menyemak kadar penghantaran serta ambil sendiri sebelum menghantar permohonan.',
+    'Aplikasi web pelanggan', 'Pelanggan boleh menempah perjalanan atau pengangkutan lapangan terbang, menghantar bungkusan, memesan makanan dan menyemak pesanan serta dompet.',
   ],
-  ja: [
-    '配車・フードデリバリーサービス', '画面はイメージです', 'スタッフ向け機能を見る', 'ウェブ版を開く',
-    'オーナー管理画面', 'オーナーが運営担当者とサポート担当者のアカウントを承認し、各チームが専用画面を使えるようにします。',
-    '運営管理画面', '運営チームが配車とフードデリバリーの日常業務を行うための専用管理画面です。',
-    'サポートデスク', '担当者が乗車や料理の注文に関する利用者からの問い合わせに対応する専用画面です。',
-    '利用者向けウェブアプリ', 'スマホのブラウザで乗車場所を選び、料金を比較できます。料理の注文や注文履歴の確認もできます。',
+  'ja': [
+    '配車・フードデリバリーサービス', '実際の画面', '画面を拡大', 'ウェブ版を開く', '拡大',
+    'オーナー管理画面', 'オーナーは直近7日間の注文推移、未返信の問い合わせ、確認待ちの支払い、返金が必要な注文を一覧で把握できます。',
+    'ドライバー向けアプリ', 'ホーム画面から受付を開始し、注文の検索、収入やウォレット、メッセージの確認ができます。',
+    '加盟店の登録申請', '店舗の所在都市と住所、料理のジャンルを入力し、外観の写真を登録。配達と店頭受取の手数料を確認して審査を申請できます。',
+    '利用者向けウェブアプリ', '配車や空港送迎の予約、市内の荷物配送、料理の注文ができ、注文履歴やウォレットもすぐに確認できます。',
   ],
-  ko: [
-    '차량 호출 및 음식 배달 플랫폼', '화면 예시', '직원용 기능 보기', '웹 앱 열기',
-    '사업주 관리 화면', '사업주가 운영 및 고객 지원 담당자의 계정을 승인하면 각 팀이 전용 업무 화면을 사용할 수 있습니다.',
-    '운영 관리 화면', '운영팀이 전용 관리 화면에서 차량 호출 및 음식 배달 서비스의 일상 업무를 처리합니다.',
-    '고객 지원 데스크', '상담원이 전용 업무 화면에서 고객의 차량 이용 및 음식 주문 문의에 응대합니다.',
-    '고객용 웹 앱', '모바일 브라우저에서 탑승 위치를 선택하고 요금을 비교하거나 음식을 주문하고 주문 내역을 확인할 수 있습니다.',
+  'ko': [
+    '차량 호출 및 음식 배달 플랫폼', '실제 서비스 화면', '화면 확대', '웹 앱 열기', '확대',
+    '사업주 관리 화면', '사업주는 최근 7일간의 주문 추이, 답변 대기 중인 문의, 검토가 필요한 결제와 환불할 주문을 한눈에 볼 수 있습니다.',
+    '기사용 앱', '홈 화면에서 운행을 시작하고 주문을 검색하거나 수입, 지갑 및 메시지를 확인할 수 있습니다.',
+    '가맹점 입점 신청', '도시와 매장 주소, 음식 종류를 입력하고 매장 사진을 첨부한 후 배달 및 포장 수수료를 확인하고 심사를 신청합니다.',
+    '고객용 웹 앱', '차량 호출과 공항 픽업 예약, 시내 배송, 음식 주문을 한곳에서 이용하고 주문 내역과 지갑도 확인할 수 있습니다.',
   ],
-  vi: [
-    'Nền tảng đặt xe và giao đồ ăn', 'Ảnh minh họa', 'Xem vai trò nhân viên', 'Mở ứng dụng web',
-    'Trang quản lý của chủ doanh nghiệp', 'Chủ doanh nghiệp duyệt quyền truy cập của nhân viên vận hành và hỗ trợ để từng nhóm sử dụng không gian làm việc riêng.',
-    'Trang quản trị vận hành', 'Đội ngũ vận hành quản lý hoạt động đặt xe và giao đồ ăn hằng ngày trên trang quản trị riêng.',
-    'Bàn hỗ trợ khách hàng', 'Nhân viên hỗ trợ xử lý thắc mắc của khách về chuyến đi hoặc đơn đồ ăn trong không gian làm việc riêng.',
-    'Ứng dụng web cho khách', 'Chọn điểm đón, so sánh giá xe, đặt món và xem đơn hàng ngay trên trình duyệt điện thoại.',
+  'vi': [
+    'Nền tảng đặt xe và giao đồ ăn', 'Ảnh chụp giao diện thực tế', 'Xem ảnh gốc', 'Mở ứng dụng web', 'Phóng to',
+    'Trang quản lý của chủ doanh nghiệp', 'Chủ doanh nghiệp xem xu hướng đơn hàng trong 7 ngày qua, yêu cầu chờ trả lời, thanh toán cần kiểm tra và khoản cần hoàn tiền.',
+    'Ứng dụng tài xế', 'Tài xế có thể bật trạng thái nhận đơn, tìm đơn và kiểm tra thu nhập, ví cùng tin nhắn ngay trên màn hình chính.',
+    'Đăng ký cửa hàng', 'Chủ quán nhập thành phố và địa chỉ, chọn loại món ăn, tải ảnh mặt tiền và kiểm tra phí giao hàng cũng như phí tự lấy trước khi gửi duyệt.',
+    'Ứng dụng web cho khách', 'Khách có thể đặt xe, hẹn đón tại sân bay, gửi hàng nội thành hoặc đặt món và xem đơn hàng, ví hay tin nhắn.',
   ],
-  th: [
-    'แพลตฟอร์มเรียกรถและสั่งอาหาร', 'ภาพประกอบ', 'ดูบทบาทพนักงาน', 'เปิดเว็บแอป',
-    'ระบบสำหรับเจ้าของกิจการ', 'เจ้าของอนุมัติบัญชีของทีมปฏิบัติการและทีมบริการลูกค้า เพื่อให้แต่ละทีมเข้าใช้พื้นที่ทำงานของตนเอง',
-    'ระบบจัดการงานปฏิบัติการ', 'ทีมปฏิบัติการดูแลงานเรียกรถและส่งอาหารประจำวันผ่านแผงควบคุมเฉพาะ',
-    'ระบบบริการลูกค้า', 'เจ้าหน้าที่ใช้พื้นที่ทำงานเฉพาะเพื่อตอบคำถามเกี่ยวกับการเดินทางและคำสั่งซื้ออาหารของลูกค้า',
-    'เว็บแอปสำหรับลูกค้า', 'เลือกจุดรับ เปรียบเทียบค่าโดยสาร สั่งอาหาร และตรวจสอบคำสั่งซื้อผ่านเบราว์เซอร์บนมือถือ',
+  'th': [
+    'แพลตฟอร์มเรียกรถและสั่งอาหาร', 'ภาพหน้าจอจริง', 'ดูภาพขนาดเต็ม', 'เปิดเว็บแอป', 'ขยาย',
+    'ระบบสำหรับเจ้าของกิจการ', 'เจ้าของดูแนวโน้มคำสั่งซื้อในช่วง 7 วันที่ผ่านมา คำถามที่รอตอบ การชำระเงินที่รอตรวจสอบ และรายการที่รอคืนเงินได้ในหน้าเดียว',
+    'แอปสำหรับคนขับ', 'คนขับเปิดรับงาน ค้นหาคำสั่งซื้อ ตรวจสอบรายได้ กระเป๋าเงิน และข้อความได้จากหน้าหลัก',
+    'ระบบสมัครร้านค้า', 'ร้านค้ากรอกเมืองและที่อยู่ เลือกประเภทอาหาร เพิ่มรูปหน้าร้าน และตรวจสอบค่าธรรมเนียมการจัดส่งและการรับเองก่อนส่งใบสมัคร',
+    'เว็บแอปสำหรับลูกค้า', 'ลูกค้าเรียกรถ จองรถรับส่งสนามบิน ส่งพัสดุในเมือง หรือสั่งอาหารได้ พร้อมดูรายการสั่งซื้อ กระเป๋าเงิน และข้อความ',
   ],
-  km: [
-    'វេទិកាហៅឡាន និងដឹកអាហារ', 'រូបភាពបង្ហាញជាឧទាហរណ៍', 'មើលតួនាទីបុគ្គលិក', 'បើកកម្មវិធីវេប',
-    'ផ្ទាំងគ្រប់គ្រងសម្រាប់ម្ចាស់', 'ម្ចាស់អនុម័តគណនីបុគ្គលិកប្រតិបត្តិការ និងបុគ្គលិកសេវាអតិថិជន ដើម្បីឱ្យក្រុមនីមួយៗប្រើកន្លែងធ្វើការផ្ទាល់ខ្លួន។',
-    'ផ្ទាំងគ្រប់គ្រងប្រតិបត្តិការ', 'ក្រុមប្រតិបត្តិការប្រើផ្ទាំងគ្រប់គ្រងដាច់ដោយឡែកសម្រាប់ការហៅឡាន និងការដឹកអាហារប្រចាំថ្ងៃ។',
-    'ផ្នែកសេវាអតិថិជន', 'បុគ្គលិកជួយឆ្លើយសំណួររបស់អតិថិជនអំពីការធ្វើដំណើរ ឬការបញ្ជាទិញអាហារនៅក្នុងកន្លែងធ្វើការផ្ទាល់ខ្លួន។',
-    'កម្មវិធីវេបសម្រាប់អតិថិជន', 'ជ្រើសរើសកន្លែងមកយក ប្រៀបធៀបថ្លៃធ្វើដំណើរ បញ្ជាទិញអាហារ និងពិនិត្យការបញ្ជាទិញតាមកម្មវិធីរុករកលើទូរសព្ទ។',
+  'km': [
+    'វេទិកាហៅឡាន និងដឹកអាហារ', 'រូបថតអេក្រង់ពិត', 'មើលរូបភាពធំ', 'បើកកម្មវិធីវេប', 'ពង្រីក',
+    'ផ្ទាំងគ្រប់គ្រងសម្រាប់ម្ចាស់', 'ម្ចាស់អាចពិនិត្យមើលការបញ្ជាទិញក្នុងរយៈពេល ៧ ថ្ងៃចុងក្រោយ សំណើដែលរង់ចាំការឆ្លើយតប ការទូទាត់ដែលត្រូវពិនិត្យ និងប្រាក់ដែលត្រូវបង្វិលសង។',
+    'កម្មវិធីសម្រាប់អ្នកបើកបរ', 'អ្នកបើកបរអាចបើកទទួលការងារ ស្វែងរកការបញ្ជាទិញ និងមើលប្រាក់ចំណូល កាបូបប្រាក់ និងសារនៅលើទំព័រដើម។',
+    'ការចុះឈ្មោះហាង', 'ម្ចាស់ហាងបញ្ចូលក្រុង អាសយដ្ឋាន និងប្រភេទម្ហូប បន្ថែមរូបថតមុខហាង និងពិនិត្យថ្លៃសេវាដឹកជញ្ជូននិងមកយកផ្ទាល់ មុនផ្ញើពាក្យស្នើសុំ។',
+    'កម្មវិធីវេបសម្រាប់អតិថិជន', 'អតិថិជនអាចហៅឡាន កក់សេវាដឹកទៅព្រលានយន្តហោះ ផ្ញើកញ្ចប់ក្នុងក្រុង បញ្ជាទិញអាហារ និងមើលការបញ្ជាទិញ កាបូបប្រាក់ និងសារ។',
   ],
-  id: [
-    'Platform transportasi dan pesan antar makanan', 'Ilustrasi tampilan', 'Lihat peran staf', 'Buka aplikasi web',
-    'Panel pemilik', 'Pemilik menyetujui akses staf operasional dan layanan pelanggan agar setiap tim dapat menggunakan ruang kerjanya sendiri.',
-    'Panel operasional', 'Tim operasional menggunakan dasbor khusus untuk mengelola kegiatan harian layanan transportasi dan pengantaran makanan.',
-    'Layanan pelanggan', 'Staf membantu pelanggan menjawab pertanyaan tentang perjalanan atau pesanan makanan melalui ruang kerja khusus.',
-    'Aplikasi web pelanggan', 'Pilih lokasi penjemputan, bandingkan tarif, pesan makanan, dan periksa pesanan melalui peramban ponsel.',
+  'id': [
+    'Platform transportasi dan pesan antar makanan', 'Tangkapan layar aplikasi', 'Lihat layar penuh', 'Buka aplikasi web', 'Perbesar',
+    'Panel pemilik', 'Pemilik dapat melihat tren pesanan selama tujuh hari terakhir, tiket yang belum dijawab, pembayaran yang perlu diperiksa, dan pengembalian dana yang tertunda.',
+    'Aplikasi pengemudi', 'Pengemudi dapat mengaktifkan penerimaan pesanan, mencari pesanan, dan melihat penghasilan, dompet, serta pesan dari layar utama.',
+    'Pendaftaran mitra usaha', 'Pemilik usaha mengisi kota dan alamat, memilih jenis masakan, mengunggah foto toko, lalu memeriksa biaya pengantaran dan pengambilan sebelum mengajukan pendaftaran.',
+    'Aplikasi web pelanggan', 'Pelanggan dapat memesan kendaraan, antar jemput bandara atau makanan, mengirim paket dalam kota serta memeriksa pesanan dan dompet.',
   ],
-  es: [
-    'Plataforma de transporte y comida a domicilio', 'Imágenes ilustrativas', 'Ver función del equipo', 'Abrir aplicación web',
-    'Panel del propietario', 'El propietario aprueba el acceso de los equipos de operaciones y atención al cliente. Cada uno tiene su propio espacio de trabajo.',
-    'Panel de operaciones', 'El equipo gestiona las operaciones diarias de transporte y reparto de comida desde un panel específico.',
-    'Atención al cliente', 'Los agentes atienden consultas sobre trayectos y pedidos de comida en un espacio dedicado a la asistencia.',
-    'Aplicación web para clientes', 'Elige un punto de recogida, compara tarifas, pide comida y consulta tus pedidos desde el navegador del móvil.',
+  'es': [
+    'Plataforma de transporte y comida a domicilio', 'Capturas de pantalla reales', 'Ver captura', 'Abrir aplicación web', 'Ampliar',
+    'Panel del propietario', 'El propietario puede consultar los pedidos de los últimos siete días, las consultas sin responder, los pagos pendientes de revisión y los reembolsos por tramitar.',
+    'Aplicación para conductores', 'Los conductores se conectan para recibir solicitudes, buscan pedidos y consultan ingresos, saldo y mensajes desde la pantalla de inicio.',
+    'Registro de comercios', 'El restaurante indica la ciudad, la dirección y el tipo de cocina, sube una foto del local y revisa las tarifas de entrega y recogida antes de enviar la solicitud.',
+    'Aplicación web para clientes', 'Los clientes pueden reservar viajes o traslados al aeropuerto, enviar paquetes, pedir comida y consultar sus pedidos y su saldo.',
   ],
-  fr: [
-    'Plateforme de transport et de livraison de repas', 'Visuels illustratifs', 'Découvrir ce rôle', 'Ouvrir l’application web',
-    'Espace propriétaire', 'Le propriétaire valide l’accès des équipes d’exploitation et d’assistance à leurs espaces de travail respectifs.',
-    'Gestion des opérations', 'L’équipe gère les activités quotidiennes de transport et de livraison de repas depuis un tableau de bord dédié.',
-    'Service client', 'Les conseillers répondent aux questions sur les trajets et les commandes de repas depuis un espace dédié.',
-    'Application web client', 'Choisissez un lieu de prise en charge, comparez les tarifs, commandez un repas et consultez vos commandes sur votre navigateur mobile.',
+  'fr': [
+    'Plateforme de transport et de livraison de repas', 'Captures d’écran du service', 'Agrandir la capture', 'Ouvrir l’application web', 'Agrandir',
+    'Espace propriétaire', 'Le propriétaire peut suivre les commandes des sept derniers jours, les demandes en attente de réponse, les paiements à vérifier et les remboursements à effectuer.',
+    'Application chauffeur', 'Les chauffeurs se rendent disponibles, recherchent des commandes et consultent leurs revenus, leur portefeuille et leurs messages depuis l’accueil.',
+    'Inscription des restaurants', 'Le restaurant indique sa ville, son adresse et sa spécialité, ajoute une photo de la devanture et vérifie les frais de livraison et de retrait avant d’envoyer sa demande.',
+    'Application web client', 'Les clients peuvent réserver un trajet ou un transfert aéroport, envoyer un colis et commander un repas. Ils retrouvent aussi leurs commandes et leur portefeuille.',
   ],
-  de: [
-    'Plattform für Fahrten und Essenslieferungen', 'Beispielansichten', 'Rolle ansehen', 'Web-App öffnen',
-    'Inhaberbereich', 'Der Inhaber gibt die Zugänge für Betrieb und Kundenservice frei. Jedes Team hat seinen eigenen Arbeitsbereich.',
-    'Betriebsverwaltung', 'Das Betriebsteam organisiert das Tagesgeschäft für Fahrten und Essenslieferungen über eine eigene Verwaltungsoberfläche.',
-    'Kundenservice', 'Das Serviceteam beantwortet in einem eigenen Arbeitsbereich Fragen zu Fahrten und Essensbestellungen.',
-    'Web-App für Kunden', 'Im mobilen Browser lassen sich Abholort und Fahrpreis auswählen, Essen bestellen und Bestellungen einsehen.',
+  'de': [
+    'Plattform für Fahrten und Essenslieferungen', 'Originalansichten', 'Bild vergrößern', 'Web-App öffnen', 'Vergrößern',
+    'Inhaberbereich', 'Der Inhaber sieht die Bestellungen der letzten sieben Tage, offene Anfragen, zu prüfende Zahlungen und ausstehende Erstattungen.',
+    'Fahrer-App', 'Fahrer können sich verfügbar melden, Aufträge suchen und auf der Startseite Einnahmen, Guthaben und Nachrichten einsehen.',
+    'Händlerregistrierung', 'Restaurants geben Ort, Adresse und Küchenrichtung an, laden ein Foto hoch und prüfen vor dem Absenden die Gebühren für Lieferung und Abholung.',
+    'Web-App für Kunden', 'Kunden können Fahrten und Flughafentransfers buchen, Pakete verschicken, Essen bestellen und ihre Bestellungen und ihr Guthaben einsehen.',
   ],
   'pt-BR': [
-    'Plataforma de corridas e entrega de refeições', 'Imagens ilustrativas', 'Conhecer a função', 'Abrir aplicativo web',
-    'Painel do proprietário', 'O proprietário aprova o acesso das equipes de operações e atendimento aos respectivos espaços de trabalho.',
-    'Painel de operações', 'A equipe gerencia as atividades diárias de corridas e entregas de refeições em um painel próprio.',
-    'Atendimento ao cliente', 'Os atendentes esclarecem dúvidas sobre corridas e pedidos de comida em um espaço de trabalho dedicado.',
-    'Aplicativo web do cliente', 'Escolha o local de embarque, compare tarifas, peça comida e consulte seus pedidos no navegador do celular.',
+    'Plataforma de corridas e entrega de refeições', 'Capturas de tela do aplicativo', 'Ampliar imagem', 'Abrir aplicativo web', 'Ampliar',
+    'Painel do proprietário', 'O proprietário acompanha os pedidos dos últimos sete dias, os chamados sem resposta, os pagamentos em análise e os reembolsos pendentes.',
+    'Aplicativo do motorista', 'O motorista fica disponível para receber pedidos, busca corridas e consulta ganhos, carteira e mensagens na tela inicial.',
+    'Cadastro de estabelecimentos', 'O restaurante informa a cidade, o endereço e a culinária, envia uma foto da fachada e confere as taxas de entrega e retirada antes de solicitar a aprovação.',
+    'Aplicativo web do cliente', 'O cliente pode pedir uma corrida, agendar um traslado para o aeroporto, enviar encomendas, pedir comida e consultar pedidos e saldo.',
   ],
 }
 
 export function kitaGoLabels(lang) {
-  const [type, illustration, preview, open, ...strings] = copy[lang]
+  const [type, screenLabel, preview, open, zoom, ...strings] = copy[lang]
   if (strings.length !== roles.length * 2) throw Error('Incomplete Kita GO copy for ' + lang)
   return {
-    type, illustration, preview, open,
+    type, screenLabel, preview, open, zoom,
     ...Object.fromEntries(roles.map((role, i) => [
       role, { title: 'Kita GO · ' + strings[i * 2], body: strings[i * 2 + 1] },
     ])),

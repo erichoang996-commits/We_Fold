@@ -83,6 +83,7 @@
     image.height = Number(source.getAttribute('height'))
     const viewer = document.createElement('div')
     viewer.className = 'screen-viewer'
+    viewer.dataset.screen = row.dataset.screen
     const zoom = document.createElement('button')
     zoom.type = 'button'
     zoom.className = 'screen-zoom'
@@ -173,6 +174,7 @@ function installArtwork(entries) {
     const paper = lead ? link.querySelector('.wall-print') : document.createElement('span')
     paper.className =
       'wall-print' + (source.parentElement.classList.contains('logo-cover') ? ' logo-cover' : '')
+    if (row.dataset.screen) paper.dataset.screen = row.dataset.screen
     const caption = document.createElement('span')
     caption.className = 'wall-caption'
     caption.dataset.visit = board.dataset.visit
