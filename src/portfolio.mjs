@@ -1,5 +1,7 @@
+import { kitaGo, kitaGoLabels } from './kita-go.mjs'
+
 // Keep the supplied order, including the original query strings and fragment.
-export const portfolio = [
+const directory = [
   [
     '01-rs-antique.webp',
     800,
@@ -81,13 +83,17 @@ export const portfolio = [
   ['22-hamburger-america.webp', 638, 'Hamburger America', 'https://www.hamburgeramerica.com/', 'food'],
   ['23-prince-court.webp', 633, 'Prince Court', 'https://princecourt.com/', 'health'],
   ['24-london-medical.webp', 651, 'London Medical', 'https://londonmedical.co.uk/', 'health'],
-].map(([cover, height, name, url, category, demo = false], index) => ({
+].map(([cover, height, name, url, category, demo = false]) => ({
   cover,
   height,
   name,
   url,
   category,
-  demo,
+  kind: demo ? 'demo' : 'reference',
+}))
+
+export const portfolio = [...directory, ...kitaGo].map((entry, index) => ({
+  ...entry,
   number: String(index + 1).padStart(2, '0'),
 }))
 
@@ -98,7 +104,7 @@ export const openingPrint = portfolio[3]
 const wording = {
   en: 'Website portfolio & demos|Explore website references by industry or try four interactive demos here. External sites open in a new tab.|Search by name or website|No matches|Show all|Retail|Lifestyle|Business|Travel & transport|Dining|Healthcare|Reference site',
   'zh-Hans':
-    '网站作品集|按行业找设计灵感，点击封面在新标签页查看原站。也可以在这里试用购物袋，预览搜索结果。|搜索名称或网址|没有匹配的网站|显示全部|零售电商|生活与创意|企业服务|旅游交通|餐饮|医疗健康|网站参考',
+    '网站作品集|按行业找设计灵感，点击封面查看项目介绍或访问原站。也可以在这里试用购物袋，预览搜索结果。|搜索名称或网址|没有匹配的网站|显示全部|零售电商|生活与创意|企业服务|旅游交通|餐饮|医疗健康|网站参考',
   'zh-HK':
     '網頁設計作品集|按行業瀏覽網站參考，或試用四個互動示範。外部網站會在新分頁開啟。|搜尋名稱或網址|找不到相符網站|顯示全部|零售電商|生活與創意|企業服務|旅遊交通|餐飲|醫療健康|網站參考',
   'zh-TW':
@@ -149,7 +155,7 @@ const fields = [
 export function portfolioLabels(lang) {
   const values = [...wording[lang].split('|'), ...galleryControls[lang]]
   if (values.length !== fields.length) throw Error('Incomplete portfolio translation ' + lang)
-  return Object.fromEntries(fields.map((field, i) => [field, values[i]]))
+  return { ...Object.fromEntries(fields.map((field, i) => [field, values[i]])), project: kitaGoLabels(lang) }
 }
 
 function escapeText(value) {
@@ -163,28 +169,35 @@ function escapeText(value) {
 export function portfolioSection({ labels, t, arrow, root, d, link }) {
   const button = (id, name) =>
     `<button type="button" aria-controls="website-list" data-sector="${id}" aria-pressed="${id === 'all'}">${name}</button>`
+  const { project } = labels
   const entries = portfolio
-    .map(
-      ({ cover, height, name, url, category, number, demo }) => `
-    <li class="website" data-category="${category}" data-kind="${demo ? 'demo' : 'reference'}">
-      <a href="${escapeText(url)}" rel="noopener noreferrer" target="_blank">
-        <span class="website-cover${cover === '01-rs-antique.webp' ? ' logo-cover' : ''}">
+    .map(({ cover, height, name, url, category, number, kind, role }) => {
+      const work = project[role]
+      const title = escapeText(work?.title ?? name)
+      const preview = url.startsWith('#')
+      const badge = work ? (preview ? project.preview : project.open) : labels.reference
+      const target = preview ? 'target="_self" aria-haspopup="dialog"' : 'rel="noopener noreferrer" target="_blank"'
+      return `
+    <li class="website" data-category="${category}" data-kind="${kind}"${work ? ` id="kita-go-${role}"` : ''}>
+      <a href="${escapeText(url)}" ${target}>
+        <span ${role === 'owner' ? 'id="kita-go" ' : ''}class="website-cover${cover === '01-rs-antique.webp' ? ' logo-cover' : ''}">
           <img src="${root}assets/portfolio/${cover}" srcset="${root}assets/thumbs/${cover} 1x" alt="" width="1200" height="${height}" loading="lazy" decoding="async">
         </span>
         <span class="website-info">
           <span class="website-meta"><span class="website-no">${number}</span>
-            ${demo ? '<small lang="en">DEMO</small>' : `<small>${labels.reference}</small>`}
-            <span>${escapeText(labels[category])}</span>
+            ${kind === 'demo' ? '<small lang="en">DEMO</small>' : `<small>${escapeText(badge)}</small>`}
+            <span>${escapeText(work ? project.type : labels[category])}</span>
           </span>
-          <bdi>${escapeText(name)}</bdi>
+          <bdi>${title}</bdi>
+          ${work ? `<span class="website-desc">${escapeText(work.body)}</span>` : ''}
           ${arrow()}
         </span>
       </a>
-      <a class="use-style" href="${link('quote')}?ref=${cover.replace('.webp', '')}" aria-label="${d.useStyle} · ${escapeText(name)}">${d.useStyle} ${arrow()}</a>
-    </li>`,
-    )
+      <a class="use-style" href="${link('quote')}?ref=${cover.replace('.webp', '')}" aria-label="${d.useStyle} · ${title}">${d.useStyle} ${arrow()}</a>
+    </li>`
+    })
     .join('')
-  const demos = portfolio.filter((entry) => entry.demo).length
+  const demos = directory.filter((entry) => entry.kind === 'demo').length
   const group = (id, label, n) =>
     `<button type="button" data-wall-filter="${id}" aria-pressed="${id === 'all'}" aria-controls="wall-stage website-list">${label}<sup>${n}</sup></button>`
   return `<section class="work-wall" aria-label="${t.work}">
@@ -199,8 +212,9 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
         <span>${labels.catalogue}</span></a>
       <div role="group" aria-label="${t.work}">
         ${group('all', t.all, portfolio.length)}
+        ${group('kitago', 'Kita GO', kitaGo.length)}
         ${group('demo', 'DEMO', demos)}
-        ${group('reference', labels.reference, portfolio.length - demos)}
+        ${group('reference', labels.reference, directory.length - demos)}
       </div>
       <button type="button" class="wall-replay" aria-label="${labels.replay}">
         <svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 2v6h6M2 8a8 8 0 1 1 1 7"/></svg>
@@ -211,13 +225,15 @@ export function portfolioSection({ labels, t, arrow, root, d, link }) {
   <section id="portfolio" aria-labelledby="portfolio-title">
     <div class="wrap">
       <div class="intro work-head">
-        <h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
-        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit}</p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
+        <div><h1 id="portfolio-title">${escapeText(labels.heading)}</h1>
+          <a href="#kita-go" class="under">Kita GO · ${escapeText(project.type)} ${arrow('down')}</a>
+        </div>
+        <div><p>${escapeText(labels.description)}</p><p class="credits">${d.credit} <span class="cover-note">Kita GO · ${escapeText(project.illustration)}</span></p><a href="#projects" class="under">${t.tryDemos} ${arrow('down')}</a>
         <a class="under" href="${link('studio')}#kitafold">${d.caseTitle} ${arrow()}</a></div>
       </div>
       <div class="work-toolbar">
         <div class="sectors" role="group" aria-label="${t.work}">
-          ${button('all', t.all)}${button('demo', 'DEMO')}${button('reference', labels.reference)}${sectors.map((k) => button(k, escapeText(labels[k]))).join('')}
+          ${button('all', t.all)}${button('kitago', 'Kita GO')}${button('demo', 'DEMO')}${button('reference', labels.reference)}${sectors.map((k) => button(k, escapeText(labels[k]))).join('')}
         </div>
         <div class="find-website">
           <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>

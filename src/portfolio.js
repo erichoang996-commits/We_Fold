@@ -8,7 +8,8 @@
   const normalize = (text) => text.normalize('NFKC').toLowerCase().trim()
   const entries = Array.from(directory.querySelectorAll('.website'), (row) => {
     const link = row.querySelector('a[target]')
-    return { row, keywords: normalize(link.textContent + ' ' + link.href) }
+    const keywords = normalize([link.textContent, link.getAttribute('href'), row.id, row.dataset.category].join(' '))
+    return { row, keywords }
   })
   const groups = document.querySelectorAll('[data-wall-filter]')
   const refreshWall = installArtwork(entries)
@@ -44,7 +45,47 @@
     select('all')
     search.focus()
   })
-  update()
+  // A shared project link must also work if a previous filter hid its cards.
+  function showProject() {
+    search.value = ''
+    select('kitago')
+  }
+  function followProjectLink() {
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target?.closest('.website[data-category="kitago"]')) return false
+    showProject()
+    target.scrollIntoView()
+    return true
+  }
+  directory.querySelector('a[href="#kita-go"]').addEventListener('click', showProject)
+  window.addEventListener('hashchange', followProjectLink)
+  if (!followProjectLink()) update()
+
+  // Both the original catalogue and its moving prints open the same preview.
+  // The wall's first tap and drag handlers take precedence.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[aria-haspopup="dialog"][href^="#kita-go-"]')
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const row = document.getElementById(link.hash.slice(1))
+    const modal = document.querySelector('dialog')
+    if (!row || !modal?.showModal) return
+    event.preventDefault()
+    const title = document.createElement('h2')
+    title.id = 'title'
+    title.textContent = row.querySelector('bdi').textContent
+    const summary = document.createElement('p')
+    summary.textContent = row.querySelector('.website-desc').textContent
+    const image = new Image()
+    image.src = row.querySelector('img').src
+    image.alt = ''
+    const action = row.querySelector('.use-style').cloneNode(true)
+    action.className = 'pill lime'
+    title.className = 'work-preview-title'
+    const label = directory.querySelector('.cover-note').cloneNode(true)
+    modal.querySelector('#detail').replaceChildren(label, title, summary, image, action)
+    modal.showModal()
+    modal.scrollTop = 0
+  })
 }
 
 // The catalogue is the source for both views. Each slot gives the centre and
@@ -77,6 +118,10 @@ function installArtwork(entries) {
     [23, 39, 10, 17],
     [81, 25, 11, 18],
     [62, 34, 10, 17],
+    [35, 9, 9, 12],
+    [49, 69, 11, 14],
+    [78, 70, 10, 13],
+    [50, 32, 9, 11],
   ]
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
   let width,
@@ -198,6 +243,7 @@ function installArtwork(entries) {
     if (!width || !height) return
     const vertical = height > width * 1.15
     const count = visible.length
+    const series = count === 4 && visible.every((tile) => tile.row.dataset.kind === 'project')
     for (const [i, tile] of visible.entries()) {
       const [u, v, w, h] = slots[tile.index % slots.length]
       let cx = vertical ? v : u,
@@ -205,7 +251,13 @@ function installArtwork(entries) {
       let pixelW = (width * (vertical ? h : w)) / 100
       let pixelH = (height * (vertical ? w : h)) / 100
       // Small selections get their own balanced staggered composition.
-      if (count <= 9) {
+      if (series) {
+        // Keep the four illustrated titles in frame, even on portrait phones.
+        cx = vertical ? (i % 2 ? 63 : 37) : (i % 2 ? 71 : 29)
+        cy = vertical ? 12.5 + 25 * i : 23 + 50 * Math.floor(i / 2) + (i % 2) * 4
+        pixelW = Math.min(width * (vertical ? 0.65 : 0.35), height * (vertical ? 0.21 : 0.39) * tile.ratio)
+        pixelH = pixelW / tile.ratio
+      } else if (count <= 9) {
         const columns = Math.ceil(Math.sqrt((count * width) / height))
         const rows = Math.ceil(count / columns)
         const line = Math.floor(i / columns)

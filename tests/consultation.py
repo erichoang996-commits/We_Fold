@@ -68,7 +68,7 @@ with sync_playwright() as pw:
 
     tab.fill('#brief-note','A'*600)
     tab.goto(base+'work/#portfolio')
-    assert tab.locator('a.use-style').count()==22
+    assert tab.locator('a.use-style').count()==26
     tab.click('a.use-style[href$="ref=13-infinity-asia"]')
     assert tab.inner_text('#chosen-style bdi')=='Infinity Asia Travel & Tours'
     assert tab.input_value('#brief-note')=='A'*600
@@ -80,6 +80,14 @@ with sync_playwright() as pw:
     assert tab.is_hidden('#chosen-style')
     assert tab.input_value('#brief-note')=='A'*600
     assert 'infinityasiatraveltours.biz' not in unquote(share_target(tab))
+    tab.goto(base+'zh-Hans/work/#kita-go')
+    tab.click('#kita-go-owner a[aria-haspopup]')
+    tab.click('dialog a[href*="ref="]')
+    assert 'Kita GO' in tab.inner_text('#chosen-style bdi')
+    assert tab.input_value('#brief-note')=='A'*600
+    assert tab.input_value('[name=siteType]:checked')=='catalog'
+    summary=unquote(share_target(tab))
+    assert 'https://kitafold.com/zh-Hans/work/#kita-go-owner' in summary and 'kitagota.my' not in summary
     print('Reference added, preserved across languages, unknown input ignored and removal saved',flush=True)
     browser.close()
 assert not errors,errors

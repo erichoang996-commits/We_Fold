@@ -24,6 +24,15 @@ function checkRoutes(dir) {
       html.split('<script type="application/json" id="state">')[0],
       /\{provider\}|undefined|Cuberto/,
     )
+    // A public portfolio or quote must never advertise an internal sign-in URL.
+    assert.doesNotMatch(html, /kitagota\.my\/ride1\/(?:owner|admin|support)/i)
+    if (path.endsWith('/work/index.html')) {
+      assert.equal((html.match(/data-kind="project"/g) || []).length, 4)
+      assert.equal((html.match(/class="website-desc"/g) || []).length, 4)
+      assert.match(html, /href="https:\/\/go\.kitagota\.my\/ride1\/customer\/"/)
+      for (const role of ['owner', 'admin', 'support'])
+        assert.ok(html.includes(`href="#kita-go-${role}"`))
+    }
     pages.set(path, html)
   }
   assert.equal(pages.size, Object.keys(locales).length * 19 + 24 + 15)

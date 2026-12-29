@@ -6,8 +6,8 @@ base = getenv('TEST_URL', 'http://127.0.0.1:3000/')
 errors = []
 
 def ready(page):
-    page.wait_for_function("document.querySelectorAll('.wall-print img').length === 22")
-    page.wait_for_function("document.querySelectorAll('.wall-piece').length === 22")
+    page.wait_for_function("document.querySelectorAll('.wall-print img').length === 26")
+    page.wait_for_function("document.querySelectorAll('.wall-piece').length === 26")
     page.evaluate("Promise.all([...document.querySelectorAll('.wall-piece')].flatMap(t=>t.getAnimations().map(a=>a.finished)))")
 
 with sync_playwright() as pw:
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang + 'work/')
         # The initial stack must animate on a fresh visit, not just on replay.
-        tab.wait_for_function("document.querySelectorAll('.wall-piece').length === 22")
+        tab.wait_for_function("document.querySelectorAll('.wall-piece').length === 26")
         tab.wait_for_function('''[...document.querySelectorAll('.wall-piece')].every(t=>
              t.getAnimations().some(a=>a.effect.getKeyframes().length>=3))''')
         ready(tab)
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
             return Math.abs(r.x+r.width/2-innerWidth/2)<innerWidth*.12
         })""")
         ready(tab)
-        for name, expected in [('demo',7),('reference',15),('all',22)]:
+        for name, expected in [('demo',7),('reference',15),('kitago',4),('all',26)]:
             tab.click(f'[data-wall-filter="{name}"]')
             assert tab.locator('.wall-piece:visible').count()==expected
             assert tab.locator('.website:visible').count()==expected

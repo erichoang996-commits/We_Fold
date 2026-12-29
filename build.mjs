@@ -574,7 +574,9 @@ for (const lang of langs)
         lang,
         connect: connect ? { words, goal: c.goal, consultURL: canonical(lang, 'consultation') } : undefined,
         references:
-          page === 'quote' ? portfolio.map(({ cover, name, url }) => ({ cover, name, url })) : undefined,
+          page === 'quote' ? portfolio.map(({ cover, name, url }) => ({
+            cover, name, url: url.startsWith('#') ? canonical(lang, 'work') + url : url,
+          })) : undefined,
       }),
     }
     save(
@@ -599,7 +601,7 @@ save('market.json', JSON.stringify(config.market))
 const revised = new Set(['home', 'services', 'quote', 'web-design', 'ecommerce', 'seo'])
 const entries = urls.map(({ url, page, lang }) => {
   const updated = industryRoutes.includes(page) || page==='quote' || page==='home' || (wordsFor(lang) && ['services','lab'].includes(page))
-  const modified = updated ? '<lastmod>2026-12-27</lastmod>' : revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
+  const modified = page === 'work' ? '<lastmod>2026-12-29</lastmod>' : updated ? '<lastmod>2026-12-27</lastmod>' : revised.has(page) || marketRoutes.includes(page) || (page === 'pricing' && marketLanguages.includes(lang))
     ? `<lastmod>${published}</lastmod>` : ''
   return `<url><loc>${url}</loc>${modified}</url>`
 })
