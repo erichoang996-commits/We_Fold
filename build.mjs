@@ -114,6 +114,7 @@ for (const file of [
   'inter-latin-wght-normal.woff2',
   'opening.m4a',
   'meet-eric.mp4',
+  'tour-en.mp4', 'tour-zh.mp4', 'tour-en.vtt', 'tour-zh.vtt',
   'fold.mp4',
   'mobile.mp4',
   'fold-small.webp',
@@ -221,7 +222,7 @@ for (const lang of langs)
     const front =
       home &&
       homeSections({
-        t,
+        lang, t,
         d,
         root,
         link,
@@ -264,7 +265,7 @@ for (const lang of langs)
     const items = (home ? ['web', 'shop', 'landing', 'seo'] : coreServices)
       .map(
         (k, i) =>
-          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true"></span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body">${scope.overview(k)}<p>${k === 'seo' ? scope.w.seoWork : t[k + 'D']}</p>${price(k)}
+          `<details${page === 'home' ? '' : ' name="service"'}><summary>${home ? `<span class="service-preview art-${k}" aria-hidden="true">${icon(k)}</span><small>${icon(k)} ${twoDigits(i + 1)}</small><span>${t[k]}</span>${arrow()}` : `<small>/ ${twoDigits(i + 1)}</small>${t[k]}<i></i>`}</summary><div class="service-body">${scope.overview(k)}<p>${k === 'seo' ? scope.w.seoWork : t[k + 'D']}</p>${price(k)}
           <div class="service-next"><a class="under" href="${link('quote')}?add=${k}">${t.quote} ${arrow()}</a>${guideLink(guideTools,k)}</div></div></details>`,
       )
       .join('')
@@ -481,7 +482,7 @@ for (const lang of langs)
     }[page]
     const footer = `<footer class="dark" id="contact"><div class="wrap block">
     <div class="spread"><h2>${page === 'contact' ? t.quote : t.contact}</h2>${page === 'quote' ? btn('contact', c.contactTitle, 'lime') : btn('quote', t.project, 'lime')}</div>
-    ${home ? `<div class="footer-direct"><a href="mailto:${businessContact.email}">${icon('mail')}${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}">${icon('whatsapp')}WhatsApp</a></div>` : ''}
+    <div class="footer-direct"><a href="mailto:${businessContact.email}">${icon('mail')}${businessContact.email}</a><a href="https://wa.me/${businessContact.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a></div>
     <div class="footer-links">${reach ? `<a href="${link('industries')}">${reach.view} ${arrow()}</a>` : `<a lang="en" href="${link('industries','en')}">Industry demos (EN) ${arrow()}</a>`}${clientRoutes.map((p) => `<a href="${link(p)}">${c[p + 'Title']}${arrow()}</a>`).join('')}${analytics.settings}</div>
     <div class="footer-links connect-footer">${['consultation','meeting','partners','join','referral'].map((key) => `<a href="${link(key)}">${words[key].title} ${arrow()}</a>`).join('')}</div>
     <div class="spread base">${logo}<a href="${guide ? '' : link('home')}#blog">${t.journal}</a><a href="#top">${t.top} ↑</a></div>

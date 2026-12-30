@@ -14,6 +14,12 @@
   const guideCampaign = campaign.get('utm_campaign') === 'kitafold_guides' &&
     campaign.get('utm_medium') === 'social' &&
     ['facebook', 'instagram', 'linkedin', 'whatsapp', 'wechat', 'xiaohongshu', 'zalo', 'line', 'tiktok'].includes(channel)
+  // Classify paid visits without transmitting click IDs or arbitrary UTM values.
+  const searchCampaign = channel === 'google' && campaign.get('utm_medium') === 'cpc' &&
+    campaign.get('utm_campaign') === 'kitafold_my_web'
+  const googleClick = ['gclid', 'wbraid', 'gbraid'].some(key =>
+    /^[A-Za-z0-9_-]{12,256}$/.test(campaign.get(key) || ''),
+  )
   const loader = document.head.querySelector('script[src*="googletagmanager.com/gtm.js"]')
   if (!loader || typeof window.gtag !== 'function') return
   const disabled = 'ga-disable-' + id
@@ -55,6 +61,8 @@
     const options = {
       page_location: canonical, page_title: title, page_referrer: source,
       ...(guideCampaign ? { campaign_name: 'kitafold_guides', campaign_source: channel, campaign_medium: 'social' } : {}),
+      ...(!guideCampaign && (searchCampaign || googleClick) ? { campaign_source: 'google', campaign_medium: 'cpc' } : {}),
+      ...(searchCampaign ? { campaign_name: 'kitafold_my_web' } : {}),
       send_page_view: false, cookie_expires: 15552000, cookie_update: false,
     }
     window.gtag('set', options)
@@ -123,7 +131,10 @@
     if (['web-design', 'ecommerce', 'seo'].includes(guide))
       report('service_guide_click', { content_id: guide })
     if (services.includes(estimate)) report('guide_quote_click', { content_id: estimate })
-    if (e.target.closest('a[href^="https://wa.me/"], #send, #review-wa, [data-discuss]')) report('whatsapp_click')
+    // A visitor sharing a package to a friend is not contacting the studio.
+    const chat = e.target.closest('a[href^="https://wa.me/"]')
+    if ((chat && chat.pathname === '/' + config.whatsapp) ||
+        e.target.closest('#send, #review-wa, [data-discuss]')) report('whatsapp_click')
     if (e.target.closest('a[href^="mailto:"], #backup-email')) report('email_click')
     if (e.target.closest('.qty button:last-child')) service(e.target.closest('.qty').dataset.key)
   })

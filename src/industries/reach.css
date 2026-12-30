@@ -172,3 +172,20 @@ html[lang="zh-Hans"] .reach-lead h1 {max-width:30ch}
   .reach-lead {padding-block:32px}
   .studio-kit {padding-top:20px}
 }
+
+/* Reserve the industry illustration for the interactive preview on this page. */
+.sector-tile > div:not(:has(img)) {
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  min-height: clamp(84px, 9vw, 144px);
+}
+.sector-tile > div:not(:has(img)) span {
+  background: none;
+  position: static;
+  font-size: clamp(28px, 4.4vw, 82px);
+  letter-spacing: -.07em;
+  padding: 0;
+}
+.sector-tile[data-sector="beauty"] > div:not(:has(img)) span {color:#ffc7c0}
+.sector-tile[data-sector="furniture"] > div:not(:has(img)) span {color:#c7beff}

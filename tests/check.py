@@ -14,7 +14,7 @@ assert len(set(urls))==len(urls)==len(languages)*len(routes)+len(editions)*len(r
 portfolio=json.loads(check_output(['node','--input-type=module','-e',
     "import {portfolio} from './src/portfolio.mjs';console.log(JSON.stringify(portfolio))"]))
 external=[e['url'] for e in portfolio if e['url'].startswith('https://')]
-assert len(set(external))==8 and len(portfolio)==11
+assert len(set(external))==9 and len(portfolio)==12
 assert {file.name for file in (root/'assets/portfolio').glob('*.webp')}=={e['cover'] for e in portfolio}
 titles,descriptions=set(),set()
 errors=[]
@@ -57,17 +57,18 @@ with sync_playwright() as p:
             if route=='work/':
                 links=t.locator('.website a[target="_blank"][rel~="noopener"][rel~="noreferrer"]')
                 assert links.evaluate_all('els=>els.map(el=>el.getAttribute("href"))')==external
-                assert t.locator('.website[data-kind=demo]').count()==7
+                assert t.locator('.website[data-kind=demo]').count()==8
                 assert t.locator('.website[data-kind=reference]').count()==0
                 assert t.locator('.website[data-kind=project] .website-desc').count()==4
                 assert t.locator('.website[data-kind=project] a[aria-haspopup=dialog]').count()==3
-                images=t.locator('.website img').evaluate_all('els=>els.map(el=>el.src)')
+                images=t.locator('.wall-print img').evaluate_all('els=>els.map(el=>el.src)')
                 assert images==[site+'assets/portfolio/'+e['cover'] for e in portfolio]
             for raw,href in t.locator('a[href]').evaluate_all('els=>els.map(el=>[el.getAttribute("href"),el.href.split(/[?#]/)[0]])'):
                 if route=='work/' and raw in external:continue
                 if href=='https://wa.me/601128347635' and route.startswith('industries/'):continue
                 if href in ('mailto:Sales@kitafold.com','https://wa.me/601128347635'):
-                    assert route in ('','contact/','privacy/'), (path,href)
+                    assert route in ('','contact/','privacy/') or t.locator(
+                        f'.footer-direct a[href="{href}"]').count()==1, (path,href)
                     continue
                 assert href.startswith(site) and (root/href[len(site):]).exists(),href
             for width in [320,390,768,1024,1440]:

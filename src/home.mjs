@@ -7,7 +7,7 @@ export function ribbon(label, arrow, heading = 'h2') {
 }
 
 export function homeSections({
-  t,
+  lang, t,
   d,
   root,
   link,
@@ -21,6 +21,10 @@ export function homeSections({
   const wa = `https://wa.me/${contact.whatsapp}`
   const phone = '+' + contact.whatsapp.replace(/^(60)(11)(\d{4})(\d{4})$/, '$1 $2-$3 $4')
   const diagonal = `<svg viewBox="0 0 100 100" aria-hidden="true" class="diagonal"><path d="M6 79 57 28H14V6H94V86H72V43L21 94Z"/></svg>`
+  const audio = lang.startsWith('zh') ? 'zh' : 'en'
+  const count = portfolio.length
+  const tour = lang === 'zh-Hans' ? `看全部 ${count} 项作品` : audio === 'zh' ? `看全部 ${count} 項作品`
+    : lang === 'en' ? `Watch all ${count} projects` : t.play + ' · ' + t.work
   const hero = `<section class="hero ruled" aria-labelledby="welcome">
       <div class="hero-scene" aria-hidden="true"><img src="${root}assets/hero.webp" width="621" height="621" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
@@ -44,9 +48,9 @@ export function homeSections({
           ${reach?`<a href="#industries"><b>${icon('lab')}12</b>${reach.view}</a>`:`<a href="${link('lab')}"><b>${icon('lab')}05</b>${t.lab}</a>`}
         </div>
       </div>
-      <button class="watch" aria-haspopup="dialog" aria-label="Play showreel • KitaFold • ${labels.heading}">
+      <button class="watch" aria-haspopup="dialog" aria-label="${tour} · 00:48">
         <svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="orbit" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
-          <text id="reel-type"><textPath href="#orbit" textLength="150.5">PLAY SHOWREEL • KITAFOLD • </textPath></text><use href="#reel-type" transform="rotate(180 60 60)"/></svg>
+          <text><textPath href="#orbit" textLength="296" lengthAdjust="spacing">PLAY SHOWREEL • 00:48 • PLAY SHOWREEL • 00:48 •</textPath></text></svg>
         <span></span>
       </button>
       <div class="hero-foot">
@@ -97,24 +101,41 @@ export function homeSections({
       </div>
     </div>`
   const work = `<div class="all-work"><a href="${link('work')}#portfolio">${t.work} ${diagonal}</a></div>`
-  // Still prints, the reel and the catalogue all use the same original screens.
-  const print = (id, side = '') => {
+  // One card per project on every viewport.
+  const print = (id) => {
     const item = portfolio.find(entry => entry.cover.startsWith(id + '-'))
     const { cover, name, role, category, height, width = 1200 } = item
     const title = role ? labels.project[role].title : name
     const caption = role ? labels.project[role].body : labels[category] + ' · DEMO'
     const href = link('work') + '#' + (role ? 'kita-go-' + role : cover.slice(0, -5))
     const image = `<img class="work-photo" loading="lazy" src="${root}assets/portfolio/${cover}" width="${width}" height="${height}" alt="">`
-    if (side) return `<a class="print ${side}" href="${href}" aria-label="${title} · DEMO">${image}${arrow()}</a>`
-    return `<a class="project" href="${href}" data-caption="${caption}">
+    return `<a class="project" href="${href}" aria-label="${title} · ${caption}">
         <div><div class="sample">${image}</div></div>
         <strong>${title}</strong><span>${role ? 'Kita GO' : 'DEMO'} ${arrow()}</span></a>`
   }
   const gallery = `<section id="projects" class="dark ruled">
       ${ribbon(labels.heading, arrow)}
+      <button class="tour-link" id="showreel" type="button" aria-haspopup="dialog" data-audio="${audio}" data-path="${root}assets/tour-">
+        ${icon('motionWeb')}${tour}<small>00:48</small>
+      </button>
+      <template id="tour-player">
+        <div class="reel">
+          <h2>${tour} <small>00:48</small></h2>
+          <video width="1280" height="720" controls playsinline preload="metadata" aria-label="${tour}"></video>
+          <div class="reel-panel">
+            <div class="tour-languages" role="group" aria-label="Audio">
+              <button type="button" data-voice="en" lang="en">EN</button>
+              <button type="button" data-voice="zh" lang="zh">中文</button>
+            </div>
+            <a class="under" href="${wa}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}WhatsApp</a>
+            ${btn('quote', t.quote, 'lime')}
+          </div>
+        </div>
+      </template>
       <div class="works">
-        <div class="lane">${print('09','laptop')}${print('06')}${print('04')}${print('05','phones')}</div>
-        <div class="lane">${fold}${print('28')}${print('02')}${work}</div>
+        <div class="lane">${['09', '06', '04', '05'].map(print).join('')}</div>
+        <div class="lane">${['01', '03', '08', '02'].map(print).join('')}</div>
+        <div class="lane system-lane">${fold}${['28', '25', '27', '26'].map(print).join('')}${work}</div>
       </div>
     </section>`
 

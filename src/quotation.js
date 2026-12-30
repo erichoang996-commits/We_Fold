@@ -18,6 +18,7 @@ function installQuotation(fx, scopes = {}) {
     saved = [],
     inView = false
   let submitted = null,
+    unconfirmed = null,
     pending = false,
     attempt = null
   $('[data-via] button')?.addEventListener('click', () => refresh())
@@ -63,6 +64,7 @@ function installQuotation(fx, scopes = {}) {
     customer.value = sessionStorage.getItem(prefix + 'customer') || ''
     reply.value = sessionStorage.getItem(prefix + 'reply') || ''
     submitted = JSON.parse(sessionStorage.getItem(prefix + 'submitted') || 'null')
+    unconfirmed = JSON.parse(sessionStorage.getItem(prefix + 'unconfirmed') || 'null')
   } catch {}
   try {
     const entries = JSON.parse(localStorage.getItem(historyKey))
@@ -306,9 +308,10 @@ function installQuotation(fx, scopes = {}) {
     siteType = ''
     customer.value = reply.value = note.value = ''
     reply.setCustomValidity('')
-    attempt = submitted = null
+    attempt = submitted = unconfirmed = null
     try {
       sessionStorage.removeItem(prefix + 'submitted')
+      sessionStorage.removeItem(prefix + 'unconfirmed')
     } catch {}
     $('#fallback').hidden = true
     refresh()
@@ -400,7 +403,9 @@ function installQuotation(fx, scopes = {}) {
   }
   $('#send').onclick = () => {
     const receipt = snapshot()
-    if (submitted?.key === fingerprint(receipt)) receipt.id = submitted.id
+    const key = fingerprint(receipt)
+    if (submitted?.key === key) receipt.id = submitted.id
+    else if (unconfirmed?.key === key) receipt.id = unconfirmed.id
     share(receipt)
   }
   // A click opens a review. No personal data is sent until the customer explicitly confirms.
@@ -434,6 +439,7 @@ function installQuotation(fx, scopes = {}) {
     const receipt = attempt.receipt
     const done = submitted?.key === key
     if (done) receipt.id = submitted.id
+    else if (unconfirmed?.key === key) receipt.id = unconfirmed.id
     open(t.review)
     const ref = document.createElement('p')
     ref.className = 'inquiry-ref'
@@ -501,7 +507,15 @@ function installQuotation(fx, scopes = {}) {
       }
       if (provider) {
         controls.append(consent, send, status, backup)
+        const showUnconfirmed = () => {
+          if (backup.onclick) backup.hidden = false
+          status.className = 'unconfirmed'
+          status.textContent = t.failedBrief + ' ' + receipt.id
+          wa.className = 'pill lime'
+          send.className = 'pill ink'
+        }
         if (done) success()
+        else if (unconfirmed?.key === key) showUnconfirmed()
         send.disabled = true
         send.textContent = t.submitBrief
         box.onchange = () => {
@@ -510,29 +524,39 @@ function installQuotation(fx, scopes = {}) {
         send.onclick = async () => {
           if (!box.checked || pending || submitted?.key === key) return
           pending = true
-          send.disabled = box.disabled = true
+          send.disabled = box.disabled = wa.disabled = true
+          backup.hidden = true
           send.textContent = t.submitting
           $('#close').disabled = true
-          status.textContent = ''
+          status.className = ''
+          status.textContent = t.waitBrief
+          // Keep the same reference if the sender reloads before the reply arrives.
+          unconfirmed = { id: receipt.id, key }
+          try {
+            sessionStorage.setItem(prefix + 'unconfirmed', JSON.stringify(unconfirmed))
+          } catch {}
           try {
             await deliverInquiry(config.inquiry, receipt)
-            document.dispatchEvent(new Event('kf-lead'))
-            submitted = { id: receipt.id, key }
-            try {
-              sessionStorage.setItem(prefix + 'submitted', JSON.stringify(submitted))
-            } catch {}
-            save(receipt)
-            success()
-            wa.focus()
           } catch {
-            if (backup.onclick) backup.hidden = false
-            status.textContent = t.failedBrief
+            showUnconfirmed()
             send.textContent = t.submitBrief
             send.disabled = box.disabled = false
+            return
           } finally {
-            pending = false
+            pending = wa.disabled = false
             $('#close').disabled = false
           }
+          // An accepted submission must not become retryable if local history fails.
+          submitted = { id: receipt.id, key }
+          unconfirmed = null
+          success()
+          try {
+            sessionStorage.setItem(prefix + 'submitted', JSON.stringify(submitted))
+            sessionStorage.removeItem(prefix + 'unconfirmed')
+          } catch {}
+          document.dispatchEvent(new Event('kf-lead'))
+          save(receipt)
+          wa.focus()
         }
       }
       controls.append(wa, hint)

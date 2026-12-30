@@ -12,7 +12,7 @@ export function directory({lang,link,arrow,root}, compact = false) {
   const w = wordsFor(lang)
   if (!w) return ''
   const cards = sectors.slice(0,3).map((key,i)=>`<a class="sector-tile" href="${link(routes[i+1])}" data-sector="${key}">
-    <div><img src="${root}assets/industries/${key}.svg" alt="" width="640" height="480" loading="lazy">
+    <div>${compact ? `<img src="${root}assets/industries/${key}.svg" alt="" width="640" height="480" loading="lazy">` : ''}
     <span>0${i+1}</span></div>
     <h3>${w.names[i]} ${arrow()}</h3><p>${w.cards[i]}</p></a>`).join('')
   return `<section class="wrap kf-reach directory" id="industries">

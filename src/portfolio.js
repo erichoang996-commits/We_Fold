@@ -16,7 +16,7 @@
   const entries = Array.from(directory.querySelectorAll('.website'), (row) => {
     const link = row.querySelector('a[target]')
     const keywords = normalize([link.textContent, link.getAttribute('href'), row.id, row.dataset.category].join(' '))
-    return { row, keywords }
+    return { row, keywords, source: row.querySelector('img') }
   })
   const groups = document.querySelectorAll('[data-wall-filter]')
   const refreshWall = installArtwork(entries)
@@ -86,16 +86,16 @@
     title.id = 'title'
     title.textContent = row.querySelector('bdi').textContent
     const summary = document.createElement('p')
-    summary.textContent = row.querySelector('.website-desc').textContent
+    summary.textContent = (row.querySelector('.website-desc') || row.querySelector('.website-meta span:last-child')).textContent
     const image = new Image()
-    const source = row.querySelector('img')
+    const { source } = entries.find(entry => entry.row === row)
     image.src = source.src
     image.alt = source.alt
     image.width = Number(source.getAttribute('width'))
     image.height = Number(source.getAttribute('height'))
     const viewer = document.createElement('div')
     viewer.className = 'screen-viewer'
-    viewer.dataset.screen = row.dataset.screen
+    viewer.dataset.screen = row.dataset.screen || 'wide'
     const zoom = document.createElement('button')
     zoom.type = 'button'
     zoom.className = 'screen-zoom'
@@ -117,8 +117,8 @@
     action.className = 'pill lime'
     title.className = 'work-preview-title'
     const label = directory.querySelector('.cover-note').cloneNode(true)
-    const media = row.dataset.screen ? [zoom, viewer] : [image]
-    modal.querySelector('#detail').replaceChildren(label, title, summary, ...media, action)
+    if (!row.dataset.screen) label.textContent = 'DEMO'
+    modal.querySelector('#detail').replaceChildren(label, title, summary, zoom, viewer, action)
     modal.showModal()
     modal.scrollTop = 0
   })
@@ -131,16 +131,16 @@ function installArtwork(entries) {
   const board = wall.querySelector('#wall-stage')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const opening = board.querySelector('.opening-print')
-  // Centre and bounds in percent. Reserve the last row for the three phone screens.
+  // Eight sites, then the dashboard and three phone screens.
   const desktop = [
     [12, 19, 18, 22], [36, 14, 15, 20], [60, 18, 19, 23], [86, 15, 17, 22],
     [15, 53, 21, 23], [40, 46, 19, 23], [63, 52, 19, 24], [87, 48, 21, 26],
-    [24, 81, 18, 30], [50, 82, 18, 30], [76, 81, 18, 30],
+    [18, 82, 24, 25], [43, 81, 16, 30], [65, 82, 16, 30], [86, 81, 16, 30],
   ]
   const portrait = [
-    [24, 10, 39, 15], [73, 12, 39, 15], [27, 31, 40, 14], [76, 30, 38, 15],
-    [22, 49, 39, 14], [71, 49, 41, 15], [27, 67, 39, 14], [76, 66, 43, 15],
-    [18, 87, 26, 21], [50, 88, 26, 21], [82, 87, 26, 21],
+    [24, 8, 39, 13], [74, 9, 38, 13], [27, 25, 38, 13], [75, 26, 41, 13],
+    [22, 41, 38, 13], [72, 42, 40, 13], [26, 58, 41, 13], [76, 57, 37, 13],
+    [24, 80, 43, 23], [55, 81, 16, 25], [72, 81, 16, 25], [89, 81, 16, 25],
   ]
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
   let width,
@@ -162,13 +162,16 @@ function installArtwork(entries) {
   const leadIndex = entries.findIndex(
     ({ row }) => row.querySelector('.website-no').textContent === board.dataset.opening,
   )
-  const tiles = entries.map(({ row }, index) => {
+  const tiles = entries.map(({ row, source }, index) => {
     const lead = index === leadIndex
     const link = lead ? opening : row.querySelector('a[target]').cloneNode(false)
-    const source = row.querySelector('img')
     const paper = lead ? link.querySelector('.wall-print') : document.createElement('span')
-    paper.className =
-      'wall-print' + (source.parentElement.classList.contains('logo-cover') ? ' logo-cover' : '')
+    paper.className = 'wall-print'
+    // Move the one original cover into the wall. The searchable index has
+    // its own preview controls and never paints a second set of photos.
+    source.draggable = false
+    if (lead) source.fetchPriority = 'high'
+    paper.append(source)
     if (row.dataset.screen) paper.dataset.screen = row.dataset.screen
     const caption = document.createElement('span')
     caption.className = 'wall-caption'
@@ -467,18 +470,7 @@ function installArtwork(entries) {
     }
   }
   wall.querySelector('.wall-replay').onclick = () => scatter(true)
-  // Keep full screenshots out of the initial scatter and the lazy-load margin.
-  const fullSize = new IntersectionObserver(
-    (changes) => {
-      for (const { target, isIntersecting } of changes) {
-        if (!isIntersecting) continue
-        target.removeAttribute('srcset')
-        fullSize.unobserve(target)
-      }
-    },
-    { rootMargin: '80px 0px' },
-  )
-  for (const { source } of tiles) fullSize.observe(source)
+  document.querySelector('#website-list').classList.add('project-index')
   new ResizeObserver(() => {
     if (ready) layout()
   }).observe(board)
@@ -490,13 +482,7 @@ function installArtwork(entries) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     observer.disconnect()
-    for (const tile of tiles) {
-      if (tile.lead) continue
-      const image = tile.source.cloneNode()
-      image.loading = 'eager'
-      image.draggable = false
-      tile.paper.prepend(image)
-    }
+    for (const tile of tiles) tile.source.loading = 'eager'
     opening.classList.remove('opening-print')
     initialized = true
     refresh(true)

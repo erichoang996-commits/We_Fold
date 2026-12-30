@@ -86,7 +86,7 @@ with sync_playwright() as pw:
     assert not row.evaluate('el=>el.open')
     page.locator('.all-work a').click()
     page.wait_for_url('**/work/index.html#portfolio')
-    assert page.locator('.website:visible').count() == 11
+    assert page.locator('.website:visible').count() == 12
     assert page.locator('h1 .slice').count() == 4
     page.wait_for_function("!document.body.classList.contains('arriving')")
     page.goto(site+'lab/')

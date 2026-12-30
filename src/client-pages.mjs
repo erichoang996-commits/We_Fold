@@ -12,7 +12,9 @@ export function clientPages({ analytics, scope, t, c, price, link, arrow, root, 
         <div class="goal-choices" role="group" aria-labelledby="goal-heading">
         ${goals.map((k, i) => `<button data-goal="${k}" aria-pressed="${i === 0}" aria-controls="goal-${k}">${icon(k === 'business' ? 'contact' : k)}${c.targets[i]}</button>`).join('')}</div>
       </div>
-      ${home ? `<div class="goal-visual art-business" aria-hidden="true"></div>` : ''}
+      ${home ? `<div class="goal-visual art-business" aria-hidden="true">
+        ${['web', 'shop', 'lab', 'seo'].map(icon).join('')}
+      </div>` : ''}
       <div class="goal-result dark" aria-live="polite">
         ${goals
           .map(

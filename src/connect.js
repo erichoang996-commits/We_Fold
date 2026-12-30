@@ -130,21 +130,23 @@ function installConnection() {
     if (!canSend()) return
     if (via) via.disabled = true
     sending = send.disabled = chat.disabled = edit.disabled = consent.disabled = true
-    tell(t.submitting)
+    tell(t.waitBrief)
     try {
       await deliverContact(config.inquiry, message)
-      if (kind === 'consultation' || kind === 'meeting') document.dispatchEvent(new Event('kf-lead'))
       done = true
-      review.hidden = true
-      tell(words.sent + ' ' + reference)
-      showInvite()
     } catch {
-      tell(t.failedBrief, true)
+      tell(t.failedBrief + ' ' + reference, true)
+      status.focus()
+      return
     } finally {
       sending = send.disabled = chat.disabled = edit.disabled = consent.disabled = false
       if (via && !done) via.disabled = false
-      status.focus()
     }
+    review.hidden = true
+    tell(words.sent + ' ' + reference)
+    if (kind === 'consultation' || kind === 'meeting') document.dispatchEvent(new Event('kf-lead'))
+    showInvite()
+    status.focus()
   }
   entry.disabled = false
   const via = $('[data-via] button')

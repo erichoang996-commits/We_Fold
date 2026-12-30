@@ -84,8 +84,21 @@ with sync_playwright() as playwright:
         assert 'generate_lead' not in events()
         assert not p.locator('a[href*="?text="], a[href*="&body="]').count()
         assert 'Private project brief' in unquote(share_target(p,'#backup-email'))
+        # Hold the provider acknowledgement while the user tries to submit again.
+        p.evaluate('''() => {
+          const send = window.fetch
+          window.fetch = (...args) => new Promise((resolve, reject) => {
+            window.confirmPost = () => send(...args).then(resolve, reject)
+          })
+        }''')
         p.click('#deliver')
+        assert p.locator('#review-wa').is_disabled() and p.is_disabled('#deliver')
+        assert p.inner_text('#submission-status') and p.is_hidden('#backup-email')
+        p.evaluate("document.querySelector('#deliver').click()")
+        assert 'generate_lead' not in events()
+        p.evaluate("window.confirmPost()")
         expect(p.locator('#submission-status')).to_have_class('delivered')
+        assert events().count('generate_lead')==1 and p.is_enabled('#review-wa')
         assert 'Private customer' in unquote(share_target(p,'#review-wa'))
         p.keyboard.press('Escape')
         p.click('#review')
@@ -130,5 +143,31 @@ with sync_playwright() as playwright:
         p.click('[data-estimate=business]')
         assert events()==['page_view','guide_quote_click'] and not errors
         print(width, 'guide attribution, clicks and consent passed', flush=True)
+        # Forwarding a package to friends is not a WhatsApp enquiry to the studio.
+        landing=origin+language+'/pricing/?utm_source=google&utm_medium=cpc&utm_campaign=kitafold_my_web&gclid=Private-Click-12345&email=canary'
+        p.goto(landing)
+        assert not events()
+        p.click('#analytics-settings')
+        p.click('[data-choice=yes]')
+        opts=next(a[2] for a in commands() if a[0]=='config')
+        assert opts['campaign_medium']=='cpc' and opts['campaign_source']=='google'
+        assert opts['campaign_name']=='kitafold_my_web'
+        assert opts['page_location']==landing.split('?')[0]
+        p.evaluate('''() => document.addEventListener('click',e=>{
+          if(e.target.closest('a')) e.preventDefault()
+        },true)''')
+        p.click('.row [data-share=business]')
+        p.locator('.share-networks a[href^="https://wa.me/"]').evaluate('a=>a.click()')
+        assert events()==['page_view']
+        p.keyboard.press('Escape')
+        p.locator('.footer-direct a[href^="https://wa.me/"]').evaluate('a=>a.click()')
+        assert events()==['page_view','whatsapp_click']
+        assert not any(s in json.dumps(commands(),default=str) for s in ('canary','Private-Click','?text=','wa.me'))
+        p.goto(origin+language+'/contact/?gclid=Private-Click-54321&utm_campaign=canary')
+        opts=next(a[2] for a in commands() if a[0]=='config')
+        assert opts['campaign_source']=='google' and opts['campaign_medium']=='cpc'
+        assert 'campaign_name' not in opts and 'Private-Click' not in json.dumps(commands(),default=str)
+        assert not errors, errors
+        print(width,'paid search, clean URL, sharing vs enquiries passed',flush=True)
         p.close()
     browser.close()

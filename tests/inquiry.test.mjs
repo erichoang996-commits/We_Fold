@@ -142,6 +142,23 @@ test('an explicit submission includes contact, estimate, monthly charges, and th
   assert.equal(sent['Customer estimate and brief'], example.text)
   assert.equal(inquiryFields({ ...example, reply: '+601112345678' }).phone, '+601112345678')
 })
+test('wait for a slow acknowledgement without resending or counting a timeout as success', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let requests = 0
+  const delayed = (delay) => (_, { signal }) => new Promise((resolve, reject) => {
+    requests++
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+    setTimeout(() => resolve(Response.json({ success: 'true' })), delay)
+  })
+  const late = deliverInquiry(url, example, delayed(25_000))
+  t.mock.timers.tick(25_000)
+  await late
+  assert.equal(requests, 1)
+  const timedOut = deliverInquiry(url, example, delayed(90_000))
+  t.mock.timers.tick(60_000)
+  await assert.rejects(timedOut, { name: 'AbortError' })
+  assert.equal(requests, 2)
+})
 test('reject unsent, malformed, inactive and unconfirmed responses', async () => {
   for (const response of [
     new Response(null, { status: 403 }),

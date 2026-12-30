@@ -12,6 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
   $('.hello button').onclick = () => {
     $('.hello').hidden = true
   }
+  // Keep the floating contact card clear of portfolio images and controls.
+  const hello = $('.hello')
+  new IntersectionObserver(([entry]) => {
+    hello.inert = !entry.isIntersecting
+    hello.style.visibility = entry.isIntersecting ? '' : 'hidden'
+  }).observe($('.hero'))
   function trackPage() {
     const length = document.documentElement.scrollHeight - innerHeight
     topLink.classList.toggle('show', scrollY > innerHeight * 0.4)
@@ -66,70 +72,49 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.goal-controls button').forEach((button, i) => (button.onclick = () => advanceGoal(i ? 1 : -1)))
   swipe(visual, advanceGoal)
 
-  // Show the four featured projects. No second video download or autoplaying audio.
-  const projects = $$('.works .project')
-  $('.watch').onclick = () => {
-    detail.innerHTML = `<div class="reel">
-      <div class="reel-art" aria-hidden="true"></div>
-      <div class="reel-panel">
-        <small></small><h2 id="title"></h2><p></p>
-        <a class="pill lime"></a>
-        <div class="reel-progress" aria-hidden="true"></div>
-        <div class="reel-controls">
-          <button aria-label="${t.back}">←</button>
-          <button class="pause"></button>
-          <button aria-label="${t.next}">→</button>
-        </div>
-      </div>
-    </div>`
-    const reel = $('.reel')
-    const art = $('.reel-art')
-    const [prev, play, next] = $$('.reel-controls button')
-    const viewProject = $('.reel .pill')
-    let index = 0
-    function pause(value) {
-      state(play, value)
-      reel.classList.toggle('hold', value)
-    }
-    function select(direction) {
-      index = (index + direction + projects.length) % projects.length
-      const project = projects[index]
-      const frame = project.querySelector('.sample').cloneNode(true)
-      frame.querySelector('img').loading = 'eager'
-      art.replaceChildren(frame)
-      $('.reel small').textContent = `0${index + 1} / 0${projects.length} · KitaFold`
-      $('#title').textContent = project.querySelector('strong').textContent
-      $('.reel p').textContent = project.dataset.caption
-      viewProject.textContent = t.work + ' ↗'
-      viewProject.href = project.href
-      const line = document.createElement('i')
-      line.onanimationend = () => {
-        if (!reel.isConnected) return
-        if (index === projects.length - 1) pause(true)
-        else select(1)
+  // Keep both language versions out of the critical loading path.
+  const tour = $('.tour-link')
+  function playTour() {
+    film?.querySelector('video')?.pause()
+    detail.replaceChildren($('#tour-player').content.cloneNode(true))
+    $('.reel h2').id = 'title'
+    const player = $('.reel video')
+    const voices = $$('.tour-languages button')
+    function setVoice(lang) {
+      const position = player.currentTime
+      const paused = player.paused && player.currentSrc && !player.ended
+      const track = document.createElement('track')
+      track.kind = 'captions'
+      track.srclang = lang
+      track.label = lang === 'en' ? 'English' : '中文'
+      track.src = tour.dataset.path + lang + '.vtt'
+      const captions = player.textTracks[0]?.mode === 'showing'
+      track.default = captions
+      player.replaceChildren(track)
+      if (captions) track.track.mode = 'showing'
+      for (const option of voices)
+        option.setAttribute('aria-pressed', String(option.dataset.voice === lang))
+      player.src = tour.dataset.path + lang + '.mp4'
+      player.onloadedmetadata = () => {
+        if (position && position < player.duration) player.currentTime = position
       }
-      $('.reel-progress').replaceChildren(line)
+      // A paused video needs a metadata request to resume at the same time.
+      if (paused) player.load()
+      else player.play().catch(() => {}) // Native controls remain available.
     }
-    play.hidden = quiet.matches
-    pause(quiet.matches)
-    select(0)
-    play.onclick = () => {
-      if (
-        reel.classList.contains('hold') &&
-        index === projects.length - 1 &&
-        $('.reel-progress i').getAnimations()[0]?.playState === 'finished'
-      )
-        select(1)
-      pause(!reel.classList.contains('hold'))
+    for (const option of voices) option.onclick = () => {
+      if (option.getAttribute('aria-pressed') !== 'true') setVoice(option.dataset.voice)
     }
-    const move = (direction) => {
-      pause(true)
-      select(direction)
-    }
-    prev.onclick = () => move(-1)
-    next.onclick = () => move(1)
-    swipe(art, move)
+    modal.addEventListener('close', () => {
+      player.pause()
+      player.onloadedmetadata = null
+      player.removeAttribute('src')
+      player.replaceChildren()
+      player.load()
+    }, { once: true })
     modal.showModal()
     modal.scrollTop = 0
+    setVoice(tour.dataset.audio)
   }
+  $('.watch').onclick = tour.onclick = playTour
 })

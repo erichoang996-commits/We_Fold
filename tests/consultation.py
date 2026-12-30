@@ -68,7 +68,7 @@ with sync_playwright() as pw:
 
     tab.fill('#brief-note','A'*600)
     tab.goto(base+'work/#portfolio')
-    assert tab.locator('a.use-style').count()==11
+    assert tab.locator('a.use-style').count()==12
     tab.click('a.use-style[href$="ref=06-global-mars"]')
     assert tab.inner_text('#chosen-style bdi')=='GLOBAL MARS'
     assert tab.input_value('#brief-note')=='A'*600

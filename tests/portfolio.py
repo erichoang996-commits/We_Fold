@@ -15,31 +15,31 @@ with sync_playwright() as pw:
         tab.on('pageerror', lambda e: errors.append(str(e)))
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang)
-        link = tab.locator('.hero-links a[href$="work/index.html"]')
-        assert link.locator('b').inner_text() == '11'
+        link = tab.locator('.hero-links a[href*="work/"]')
+        assert link.locator('b').inner_text() == '12'
         link.click()
-        tab.wait_for_url(base + lang + 'work/index.html')
+        tab.wait_for_url(base + lang + 'work/**')
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
-        assert tab.locator('.website img[loading=lazy]').count() == 11
-        assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 12)]
-        # The art wall uses compact previews. Approaching the catalogue fetches originals.
-        for cover in tab.locator('.website img').all():
-            cover.scroll_into_view_if_needed()
-            tab.wait_for_function("img => !img.hasAttribute('srcset')",arg=cover.element_handle())
-        assert tab.locator('.website img').evaluate_all("""images=>Promise.all(images.map(async img=>{
-            img.loading='eager'
-            await img.decode()
-            return img.naturalWidth===+img.getAttribute('width') &&
-                   img.naturalHeight===+img.getAttribute('height')
-        })).then(values=>values.length===11 && values.every(Boolean))""")
+        assert tab.locator('.wall-print img').count() == 12
+        assert not tab.locator('.website img').count()
+        assert tab.locator('.website-no').all_inner_texts() == [f'{n:02}' for n in range(1, 13)]
+        # Original photos must still be available on demand from the list.
+        for row in tab.locator('.website[data-kind=demo]').all():
+            row.locator('.view-screen').click()
+            assert tab.locator('dialog img').evaluate("""async img=>{
+                await img.decode()
+                return img.naturalWidth===+img.getAttribute('width') &&
+                       img.naturalHeight===+img.getAttribute('height')
+            }""")
+            tab.click('#close')
         assert tab.locator('.website[data-kind=demo] .website-no').all_inner_texts() == [
-            '01', '02', '03', '04', '05', '06', '07']
-        assert tab.locator('.website[data-kind=demo] small').all_inner_texts() == ['DEMO'] * 7
+            '01', '02', '03', '04', '05', '06', '07', '08']
+        assert tab.locator('.website[data-kind=demo] small').all_inner_texts() == ['DEMO'] * 8
         assert not tab.locator('.website[data-kind=reference],[data-sector=reference],.sample-selector').count()
         visible = tab.locator('.website:visible')
         query = tab.locator('.find-website input')
-        for sector, count in [('retail', 2), ('lifestyle', 3), ('business', 1), ('food', 1),
-                              ('demo', 7), ('kitago', 4), ('all', 11)]:
+        for sector, count in [('retail', 2), ('lifestyle', 3), ('business', 2), ('food', 1),
+                              ('demo', 8), ('kitago', 4), ('all', 12)]:
             tab.click(f'[data-sector={sector}]')
             assert visible.count() == count, (sector, visible.count())
             assert int(tab.inner_text('.find-website output b')) == count
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         tab.click('[data-sector=kitago]')
         assert not visible.count() and tab.is_visible('.work-empty')
         tab.click('.work-empty button')
-        assert visible.count() == 11 and query.evaluate('el=>el===document.activeElement')
+        assert visible.count() == 12 and query.evaluate('el=>el===document.activeElement')
         query.fill('kennykitchendemo.cfd')
         assert visible.locator('bdi').inner_text() == 'KENNY KITCHEN'
         query.fill('')
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         assert visible.get_attribute('id') == 'kita-go-driver'
         tab.click('.work-head a[href="#kita-go"]')
         assert visible.count() == 4
-        tab.goto(base + lang + 'work/index.html#kita-go')
+        tab.goto(base + lang + 'work/#kita-go')
         tab.reload()
         assert visible.count() == 4
         assert tab.locator('#kita-go-customer a[target=_blank]').get_attribute('href') == 'https://go.kitagota.my/ride1/customer/'
@@ -83,7 +83,7 @@ with sync_playwright() as pw:
             assert zoom.get_attribute('aria-pressed') == 'false'
             tab.click('#close')
         tab.click('[data-sector=all]')
-        assert visible.count() == 11
+        assert visible.count() == 12
         if width == 1440:
             for entry in visible.filter(has=tab.locator('a[target=_blank]')).all():
                 url = entry.locator('a[target]').evaluate('a=>a.href')
@@ -103,6 +103,6 @@ with sync_playwright() as pw:
         tab.context.close()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(base + 'work/')
-    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 11
+    assert not plain.is_visible('.work-toolbar') and plain.locator('.website a:visible').count() == 12
     browser.close()
 assert not errors, errors

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from subprocess import run, check_output
 from tempfile import TemporaryDirectory
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 from share_target import share_target
 from playwright.sync_api import sync_playwright, expect
 
@@ -81,7 +81,7 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         # Carry a real catalogue choice into an existing draft without replacing services.
         p.goto(site+'zh-Hans/work/#portfolio')
         p.click('.website .use-style[href$="ref=04-kenny-store"]')
-        assert p.inner_text('#chosen-style bdi')=='KENNY STORE'
+        expect(p.locator('#chosen-style bdi')).to_have_text('KENNY STORE',timeout=20000)
         assert p.input_value('#brief-note')=='网站需要中英文，增加一个关于我们页面。'
         assert 'ref=' not in p.url and not submitted
         p.reload()
@@ -93,11 +93,24 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         assert p.locator('dialog').is_visible()
         assert not submitted
         assert p.locator('#deliver').is_disabled()
+        # The generic dialog input rule must not turn a checkbox into a full-width field.
+        assert p.locator('.consent input').evaluate('el=>el.offsetWidth===20')
+        assert p.locator('.consent').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        assert p.locator('dialog').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         p.check('.consent input')
         p.click('#deliver')
         expect(p.locator('#submission-status')).to_contain_text('暂时无法确认')
+        assert submitted[0]['Reference'] in p.inner_text('#submission-status')
+        assert p.locator('#review-wa').is_enabled()
         assert 'US$516.14' in p.inner_text('.receipt')
         assert p.locator('#deliver').is_enabled()
+        reference = submitted[0]['Reference']
+        p.reload()
+        assert reference in unquote(share_target(p))
+        p.click('#review')
+        assert reference in p.inner_text('#submission-status')
+        assert p.locator('#deliver').is_disabled() and len(submitted)==1
+        p.check('.consent input')
         p.evaluate("()=>{document.getElementById('deliver').click();document.getElementById('deliver').click()}")
         expect(p.locator('#submission-status')).to_contain_text('询价已提交')
         assert len(submitted)==2 and submitted[0]==submitted[1]

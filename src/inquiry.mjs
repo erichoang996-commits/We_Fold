@@ -55,7 +55,9 @@ export function inquiryFields(receipt) {
 }
 async function postForm(url, data, request) {
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 15000)
+  // Forwarding can complete before the provider acknowledges the POST. Wait for
+  // the original response and never retry it automatically on a slow connection.
+  const timeout = setTimeout(() => controller.abort(), 60_000)
   try {
     const response = await request(url, {
       method: 'POST',

@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         p.click('#pause')
         if width<=960:p.click('#menu')
         p.click('nav a[href*="work/"]')
-        assert p.locator('.website[data-kind=demo]').count()==7
+        assert p.locator('.website[data-kind=demo]').count()==8
         p.click('.work-head [data-lab]')
         p.click('[data-demo=shop]')
         p.click('.variants button:nth-child(2)')

@@ -1940,8 +1940,10 @@ dialog:has(.example) #close {
   right: 6%;
   top: 27%;
   aspect-ratio: 1.04;
-  background: url(assets/showcase.webp) 100% 0 / 201% 201%;
-  filter: grayscale(0.8);
+  background: linear-gradient(145deg, transparent 54%, #c7c9bf 54% 69%, transparent 69%),
+    linear-gradient(34deg, #afb3a9 38%, transparent 38%),
+    radial-gradient(circle at 70% 22%, #fafbf6 0 8%, transparent 8.5%), #e6e6df;
+  border: 1px solid #bbbeb5;
 }
 .divider {
   position: absolute;
@@ -2261,7 +2263,7 @@ aside button {
   font-variant-numeric: tabular-nums;
 }
 textarea,
-dialog :is(input:not([type='radio']), select) {
+dialog :is(input:not([type='radio'], [type='checkbox']), select) {
   width: 100%;
   background: white;
   color: #10110f;
@@ -3668,12 +3670,16 @@ aside h2 {
 }
 .consent {
   display: flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   gap: 0.7em;
   cursor: pointer;
 }
 .consent input {
   width: 20px;
   height: 20px;
+  margin: 0.1em 0 0;
   flex: none;
   accent-color: var(--ink);
   cursor: pointer;
@@ -3682,9 +3688,16 @@ aside h2 {
   font-size: 1em;
   margin: 0;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 #submission-status:empty {
   display: none;
+}
+#submission-status.unconfirmed {
+  background: #fff4db;
+  border-left: 4px solid #a96200;
+  padding: 0.75em 1em;
+  border-radius: 4px 12px 12px 4px;
 }
 .delivered {
   background: #dcffab;
@@ -3844,6 +3857,22 @@ aside h2 {
     overflow: auto;
     overscroll-behavior: contain;
   }
+}
+.footer-direct {
+  display: flex;
+  margin-top: 2em;
+  gap: 1em 2em;
+  flex-wrap: wrap;
+  font-size: 1.22em;
+}
+.footer-direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.footer-direct a:hover,
+.footer-direct .kf-icon {
+  color: var(--green);
 }
 .journey-links,
 .footer-links,
@@ -4181,6 +4210,9 @@ html:is(:lang(km), :lang(th)) :is(.client-body, .finder) :is(h2, h3, summary) {
   }
   .data-notice > div {
     padding: 1.65em 0;
+  }
+  .footer-direct {
+    font-size: 1em;
   }
   .goal-actions,
   .journey-links,

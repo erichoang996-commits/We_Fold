@@ -33,6 +33,9 @@ function checkRoutes(dir) {
       for (const role of ['owner', 'driver', 'merchant'])
         assert.ok(html.includes(`href="#kita-go-${role}"`))
     }
+    const direct = html.match(/<div class="footer-direct">(.*?)<\/div>/s)?.[1] || ''
+    assert.ok(direct.includes('href="https://wa.me/601128347635"'), path)
+    assert.ok(direct.includes('href="mailto:Sales@kitafold.com"'), path)
     pages.set(path, html)
   }
   assert.equal(pages.size, Object.keys(locales).length * 19 + 24 + 15)
@@ -177,15 +180,25 @@ test('public pages have clean links, distinct metadata and reciprocal language a
     const lang = html.match(/<html lang="([^"]+)"/)[1]
     const slug = lang === 'en' ? pathname.slice(1) : pathname.slice(lang.length + 2)
     if (slug === 'work/') {
-      assert.equal((html.match(/data-kind="demo"/g) || []).length, 7)
+      assert.equal((html.match(/data-kind="demo"/g) || []).length, 8)
       assert.equal((html.match(/data-kind="project"/g) || []).length, 4)
       assert.doesNotMatch(html, /data-kind="reference"|class="sample-selector"/)
     }
     if (slug === '') {
       const work = html.split('id="projects"')[1].split('</section>')[0]
-      assert.equal((work.match(/class="work-photo"/g) || []).length, 6)
+      const photos = [...work.matchAll(/class="work-photo".*?src="([^"]+)"/g)].map(match => match[1])
+      assert.equal(photos.length, 12)
+      assert.equal(new Set(photos).size, photos.length)
+      assert.ok(photos.some(src => src.endsWith('/01-rs-antique.webp')))
+      assert.match(work, /class="tour-link"/)
+      assert.ok(work.includes('data-audio="' + (lang.startsWith('zh') ? 'zh' : 'en') + '"'))
+      assert.doesNotMatch(work, /src="[^"]*tour-.*?mp4/)
       assert.doesNotMatch(work, /data-demo=|sample-corporate|sample-shop/)
     }
+    const artwork = [...html.matchAll(/<img\b[^>]*? src="([^"]+)"/g)]
+      .map(match => match[1])
+      .filter(src => !src.endsWith('/k.svg') && !src.includes('/flags/'))
+    assert.equal(new Set(artwork).size, artwork.length, 'Repeated image in ' + url)
     const head = html.split('</head>')[0]
     const tag = '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"'
     assert.equal(head.split(tag).length, 2)

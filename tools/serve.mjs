@@ -9,6 +9,7 @@ const mime = {
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.m4a': 'audio/mp4',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
