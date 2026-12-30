@@ -19,6 +19,7 @@ with sync_playwright() as pw:
     for lang in langs:
         site = base + ('' if lang == 'en' else lang + '/')
         tab.goto(site)
+        tab.click('dialog[open] #close')
         tab.evaluate('document.fonts.ready')
         assert tab.get_attribute('.hero-actions .under','href')=='https://wa.me/601128347635'
         assert tab.get_attribute('.hero-actions .pill','href').endswith('quote/index.html')
@@ -51,6 +52,7 @@ with sync_playwright() as pw:
         row.locator('[data-clear]').click()
         assert tab.evaluate('document.body.scrollWidth <= innerWidth')
         tab.goto(site)
+        tab.click('dialog[open] #close')
         tab.click('.hero-links a[href$="#compare-plans"]')
         tab.wait_for_url('**/pricing/index.html#compare-plans')
         pair = tab.locator('.choose-pair select')

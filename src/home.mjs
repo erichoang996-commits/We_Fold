@@ -23,8 +23,10 @@ export function homeSections({
   const diagonal = `<svg viewBox="0 0 100 100" aria-hidden="true" class="diagonal"><path d="M6 79 57 28H14V6H94V86H72V43L21 94Z"/></svg>`
   const audio = lang.startsWith('zh') ? 'zh' : 'en'
   const count = portfolio.length
+  const [sound, prompt] = soundLabels[lang] || soundLabels.en
   const tour = lang === 'zh-Hans' ? `看全部 ${count} 项作品` : audio === 'zh' ? `看全部 ${count} 項作品`
     : lang === 'en' ? `Watch all ${count} projects` : t.play + ' · ' + t.work
+  const openingLabel = lang === 'zh-Hans' ? '开场动画' : audio === 'zh' ? '開場動畫' : lang === 'en' ? 'Studio intro' : t.services
   const hero = `<section class="hero ruled" aria-labelledby="welcome">
       <div class="hero-scene" aria-hidden="true"><img src="${root}assets/hero.webp" width="621" height="621" alt="" fetchpriority="high"></div>
       <div class="hero-copy">
@@ -48,7 +50,7 @@ export function homeSections({
           ${reach?`<a href="#industries"><b>${icon('lab')}12</b>${reach.view}</a>`:`<a href="${link('lab')}"><b>${icon('lab')}05</b>${t.lab}</a>`}
         </div>
       </div>
-      <button class="watch" aria-haspopup="dialog" aria-label="${tour} · 00:48">
+      <button class="watch" id="showreel" aria-haspopup="dialog" aria-label="${tour} · 00:48">
         <svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="orbit" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
           <text><textPath href="#orbit" textLength="296" lengthAdjust="spacing">PLAY SHOWREEL • 00:48 • PLAY SHOWREEL • 00:48 •</textPath></text></svg>
         <span></span>
@@ -81,6 +83,7 @@ export function homeSections({
         <details class="eric-film"><summary>▶ &nbsp; Eric / KitaFold &nbsp; · &nbsp; 00:22 &nbsp; EN</summary>
           <video width="1280" height="720" preload="none" controls playsinline muted aria-label="Eric / KitaFold · ${t.web} · SEO" src="${root}assets/meet-eric.mp4"></video>
         </details>
+        <button type="button" class="intro-replay" hidden>${icon('motionWeb')}${openingLabel} · 00:19</button>
         <div class="disciplines">${['web', 'seo'].map((k) => `<a href="${link('quote')}?add=${k}">${icon(k)}${t[k]} ${arrow()}</a>`).join('')}</div>
         <div class="bio-links">${btn('studio', t.moreAbout, 'outline')}
           <a class="under" href="${link('studio')}#kitafold">${d.caseTitle}${arrow()}</a>
@@ -115,14 +118,18 @@ export function homeSections({
   }
   const gallery = `<section id="projects" class="dark ruled">
       ${ribbon(labels.heading, arrow)}
-      <button class="tour-link" id="showreel" type="button" aria-haspopup="dialog" data-audio="${audio}" data-path="${root}assets/tour-">
-        ${icon('motionWeb')}${tour}<small>00:48</small>
-      </button>
-      <template id="tour-player">
+      <template id="tour-player" data-audio="${audio}">
         <div class="reel">
           <h2>${tour} <small>00:48</small></h2>
-          <video width="1280" height="720" controls playsinline preload="metadata" aria-label="${tour}"></video>
+          <div class="reel-screen">
+            <video width="1280" height="720" controls playsinline preload="auto" aria-label="${tour}"></video>
+            <button class="reel-start" type="button" hidden>${icon('motionWeb')}${t.play}</button>
+          </div>
+          <a class="reel-fallback under" href="${link('work')}" hidden>${t.work} ${arrow()}</a>
           <div class="reel-panel">
+            <button class="reel-sound" type="button" aria-label="${sound}" aria-pressed="true" data-label="${sound}" data-prompt="${prompt}">
+              ${speaker}<span>${sound}</span>
+            </button>
             <div class="tour-languages" role="group" aria-label="Audio">
               <button type="button" data-voice="en" lang="en">EN</button>
               <button type="button" data-voice="zh" lang="zh">中文</button>
@@ -154,6 +161,11 @@ const openingServices = [
   ['maintenance', 'Website care'],
   ['seo', 'SEO'],
 ]
+const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+      </svg>`
 const soundLabels = {
   en: ['Sound', 'Tap for sound'],
   'zh-Hans': ['声音', '轻点开启声音'],
@@ -180,11 +192,7 @@ export function homeOpening(t, lang, root) {
     <audio preload="none" data-src="${root}assets/opening.m4a"></audio>
     <button type="button" class="opening-audio" aria-pressed="false" aria-label="${sound}" hidden>
       <span>${prompt}</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
-        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
-        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
-      </svg>
+      ${speaker}
     </button>
     <div class="opening-type" aria-hidden="true" lang="en">
       <div class="opening-pair">

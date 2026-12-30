@@ -1,18 +1,14 @@
-// Run with the first home markup so the landing page never flashes ahead of
-// the opening. The rest of the site loads normally while the type is moving.
-;(() => {
-  const screen = document.getElementById('intro')
-  const root = document.documentElement
-  const seen = 'kitafold-opening-v1'
-  const requested = location.hash === '#intro'
-  if (!requested) {
-    // Section links should land on the requested content.
-    if ((location.hash && location.hash !== '#top') || window.kfOffline?.enter) return
-    try {
-      if (sessionStorage.getItem(seen)) return
-    } catch {}
+// Leave the original sound and kinetic intro available on demand. A normal
+// home visit starts the portfolio film instead, never two soundtracks.
+;(function showOpening(event) {
+  if (!event) {
+    document.addEventListener('kf-opening', showOpening)
+    if (location.hash !== '#intro') return
   }
-  if (!screen.animate) return
+  const screen = document.getElementById('intro')
+  if (!screen.hidden || !screen.animate || document.querySelector('dialog[open]')) return
+  const original = screen.cloneNode(true)
+  const root = document.documentElement
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
   const animations = []
   const one = (selector) => screen.querySelector(selector)
@@ -59,10 +55,7 @@
     for (const node of blocked) node.inert = false
     for (const motion of animations) motion.cancel()
     // Release the sliced copies and their compositor layers after playback.
-    screen.replaceChildren()
-    try {
-      sessionStorage.setItem(seen, '1')
-    } catch {}
+    screen.replaceWith(original)
   }
 
   function play(node, frames, delay, length, easing = 'linear', fill = 'both') {
@@ -304,7 +297,8 @@
     if (!quiet.matches) animateType()
     screen.hidden = false
     root.setAttribute('data-opening', quiet.matches ? 'still' : 'playing')
-    document.addEventListener('DOMContentLoaded', protectPage, { once: true })
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', protectPage, { once: true })
+    else protectPage()
     // Even if the animation engine stops reporting completion, the site reopens.
     const exit = play(
       screen,

@@ -30,15 +30,9 @@ with sync_playwright() as pw:
         p.goto(base + path)
         p.locator('#intro').wait_for(state='hidden', timeout=24000)
         p.evaluate('document.fonts.ready')
-        if not touch:
-            assert p.locator('.hello a').get_attribute('href') == 'https://wa.me/601128347635'
-            p.click('.hello button')
-            assert not p.is_visible('.hello')
         assert p.locator('.works img.work-photo:visible').count() == 12
-        assert p.evaluate("!performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/tour-'))")
-        p.click('.watch')
         player = p.locator('.reel video')
-        assert player.is_visible()
+        player.wait_for(state='visible')
         voice = 'zh' if 'zh-' in path else 'en'
         assert player.get_attribute('src').endswith('tour-' + voice + '.mp4')
         p.wait_for_function("document.querySelector('.reel video').currentTime > 0")
@@ -56,6 +50,10 @@ with sync_playwright() as pw:
         p.keyboard.press('Escape')
         p.wait_for_selector('dialog', state='hidden')
         p.wait_for_function("v=>v.paused && !v.hasAttribute('src')",arg=node)
+        if not touch:
+            assert p.locator('.hello a').get_attribute('href') == 'https://wa.me/601128347635'
+            p.click('.hello button')
+            assert not p.is_visible('.hello')
         p.click('.fold-controls [data-forward]')
         assert p.inner_text('.fold-controls output') == '02'
         p.click('.fold-controls [data-back]')
@@ -83,7 +81,7 @@ with sync_playwright() as pw:
         p.click('.to-top')
         p.wait_for_function('scrollY===0')
         assert p.evaluate('document.body.scrollWidth<=innerWidth')
-        p.click('.tour-link')
+        p.click('.watch')
         assert p.is_visible('.reel video')
         p.click('#close')
         print(width, 'original portfolio reel, artwork, goal controls, back to top OK', flush=True)

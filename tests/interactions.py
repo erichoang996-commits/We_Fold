@@ -14,6 +14,7 @@ with sync_playwright() as pw:
         p.set_default_timeout(5500)
         p.goto(url)
         p.locator('#intro').wait_for(state='hidden', timeout=24000)
+        p.click('dialog[open] #close')
         assert p.locator('#welcome').inner_text() == 'Hi, I’m Eric.'
         assert p.locator('.hero-scene img').evaluate('img=>img.naturalWidth>0')
         assert not p.locator('.stage').count()

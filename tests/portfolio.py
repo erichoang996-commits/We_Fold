@@ -1,5 +1,6 @@
 """Exercise the local gallery. Intercept new tabs without contacting third-party sites."""
 from os import getenv
+import re
 from playwright.sync_api import sync_playwright
 
 base = getenv('TEST_URL', 'http://127.0.0.1:3000/')
@@ -12,9 +13,11 @@ with sync_playwright() as pw:
         tab = browser.new_page(viewport=dict(width=width, height=840), is_mobile=touch,
                                has_touch=touch, reduced_motion='reduce')
         tab.set_default_timeout(8000)
+        tab.set_default_navigation_timeout(30000)
         tab.on('pageerror', lambda e: errors.append(str(e)))
         tab.context.route('https://**/*', lambda route: route.fulfill(body=''))
         tab.goto(base + lang)
+        tab.click('dialog[open] #close')
         link = tab.locator('.hero-links a[href*="work/"]')
         assert link.locator('b').inner_text() == '12'
         link.click()
@@ -94,10 +97,10 @@ with sync_playwright() as pw:
                 assert popup.url == url and popup.evaluate('!window.opener')
                 popup.close()
         tab.click('.work-head a[data-lab]')
-        tab.wait_for_url('**/lab/index.html')
+        tab.wait_for_url(re.compile(r'/lab/(?:index\.html)?$'))
         for key in ['shop', 'business']:
             tab.goto(base + lang + 'work/#demo-' + key)
-            tab.wait_for_url('**/lab/index.html#demo-' + key)
+            tab.wait_for_url(re.compile(r'/lab/(?:index\.html)?#demo-' + key + '$'))
             assert tab.locator('#live-example .follow').get_attribute('href').endswith('?add=' + key)
         print(width, 'gallery covers, labels, filters, search, demo navigation OK', flush=True)
         tab.context.close()

@@ -1547,24 +1547,22 @@
     padding-bottom: 2.75em;
   }
 }
-/* The film only mounts in the shared dialog after a visitor asks to play. */
-.tour-link {
+/* Welcome film. Keep controls visible even with the mobile address bar open. */
+#showreel {scroll-margin-top: calc(var(--mast) + 1em)}
+.reel small, .reel .under:hover, .intro-replay {color: var(--green)}
+.reel small {font-variant-numeric: tabular-nums;letter-spacing: .03em}
+.intro-replay {
   display: flex;
   align-items: center;
-  gap: .75em;
-  max-width: 92%;
-  margin: 1.1em auto clamp(24px, 3vw, 56px);
-  scroll-margin-top: calc(var(--mast) + 1em);
-  border: 1px solid #ffffff45;
-  border-radius: 3em;
-  padding: .8em 1.25em;
-  font-weight: 620;
+  gap: .5em;
+  min-height: 44px;
+  margin: -1.5em 0 1.6em;
+  font-size: .94em;
 }
-.tour-link small, .tour-link .kf-icon, .reel small, .reel .under:hover {color: var(--green)}
-.tour-link:hover {border-color: var(--green)}
-.tour-link small, .reel small {font-variant-numeric:tabular-nums;letter-spacing: .03em}
+.intro-replay:hover {text-decoration: underline;text-underline-offset: .26em}
+body:has(dialog[open] .reel) #analytics-choice {display: none}
 dialog:has(.reel) {
-  width: min(1100px, 95%);
+  width: min(1100px, 95%, max(620px, (96svh - 150px) * 16 / 9));
   max-height: 96svh;
   background: #101110;
   color: white;
@@ -1592,27 +1590,96 @@ dialog:has(.reel) #detail {padding: 0}
 #detail .reel video {
   display: block;
   height: auto;
-  max-height: 72svh;
+  max-height: max(170px, 96svh - 150px);
   border-radius: 0;
   background: #080908;
 }
-.reel-panel, .tour-languages {display: flex;align-items: center}
+.reel-screen {position: relative}
+.reel-panel, .tour-languages, .reel-sound, .reel-start {
+  display: flex;
+  align-items: center;
+}
+.reel-sound, .reel-start {
+  justify-content: center;
+  gap: .55em;
+  padding: .65em 1em;
+  min-height: 46px;
+  border-radius: 2em;
+  font-weight: 620;
+  border: 1px solid #ffffff40;
+  line-height: 1.24;
+}
+.reel-sound svg {width: 21px;height: 21px;flex-shrink: 0}
+.reel-sound[aria-pressed=true] svg {color: var(--green)}
+.reel-sound[aria-pressed=true] .muted, .reel-sound[aria-pressed=false] .waves {display: none}
+.reel-sound[aria-pressed=false] {color: #111;background: var(--green)}
+.reel-start {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  background: var(--green);
+  color: #0b0c0a;
+  box-shadow: 0 4px 30px #0007;
+}
+.reel-fallback {margin: 1.6em}
+.reel button:focus-visible {outline: 2px solid var(--green);outline-offset: 3px}
 .reel-panel {
   flex-wrap: wrap;
-  gap: .75em 1.3em;
+  gap: .75em 1.2em;
   padding: 14px clamp(14px, 2vw, 28px);
   font-size: clamp(14px, 1.1vw, 20px);
 }
-#detail .reel-panel .pill {margin: 0;min-height: 46px;padding: .8em 1.25em}
+#detail .reel-panel .pill {
+  margin: 0;
+  min-height: 46px;
+  padding: .8em 1.25em;
+  white-space: normal;
+  text-align: center;
+  gap: .55em;
+}
 .tour-languages {margin-right: auto;border: 1px solid #ffffff40;border-radius: 3em;padding: 3px}
 .tour-languages button {border-radius: 3em;padding: .4em .88em;min-height: 38px}
 .tour-languages [aria-pressed=true] {background: white;color: #101110}
-@media (max-width: 540px) {
-  #detail .reel-panel .pill {width: 100%;justify-content: center}
-  .reel-panel {justify-content: center;column-gap: .6em}
+@media (max-width: 735px) {
+  .reel-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(104px, 42%, 15em);
+    gap: .75em;
+  }
+  .reel-panel > * {justify-self: center}
+  .tour-languages {margin: 0}
+  .reel-sound, #detail .reel-panel .pill {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding-inline: .6em;
+  }
+  .reel-sound[aria-pressed=true] {background: #1d1f1a}
+  .reel-panel .under {justify-content: center;min-height: 44px}
+  #detail .reel video {max-height: max(140px, 96svh - 210px)}
 }
-@media (max-height: 500px) {
-  #detail .reel video {max-height: 74svh}
+@media (max-height: 590px) and (orientation: landscape) {
+  dialog:has(.reel) {width: min(96%, 960px)}
+  .reel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(154px, 27vw, 230px);
+    align-items: center;
+  }
+  #detail .reel h2 {grid-column: 1/-1;min-height: 56px;padding-block: .3em}
+  dialog:has(.reel) #close {top: 6px}
+  .reel-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    padding: 6px;
+    font-size: 14px;
+  }
+  .reel-sound, #detail .reel-panel .pill {max-width: 100%;padding-inline: .6em}
+  .tour-languages {margin: 0}
+  #detail .reel video {max-height: calc(96svh - 60px)}
 }
 
 /* Home opening. All proportions use the same type scale so the roll and

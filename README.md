@@ -9,12 +9,12 @@
 - `index.html` 是模板。入口、页面和元数据来自 `build.mjs`，导航及文案来自 `src/text.mjs` 与 `src/regions.mjs`。15 个站内语言及地区版本共 165 页，均有独立网址。
 - `style.css` 负责排版、响应式布局和动态效果。标志在 `assets/k.svg`，荧光绿为 `#a3ff19`。
 - `src/motion.js` 负责桌面鼠标跟随、滚轮缓动、标题进场、作品悬停预览及首页服务区的自动展开。触屏沿用原生滚动，开启系统减少动态效果后可手动展开服务。页面过渡采用 View Transition API，旧版浏览器沿用正常跳转。
-- 首页在当前标签页第一次访问时播放约 18.7 秒的服务介绍。开场逻辑在 `src/opening.js`，服务和提示在 `src/home.mjs`。直接加载 `/#intro` 或 `/zh-Hans/#intro` 可重播。指向具体内容的链接直接到达对应区块。系统开启减少动态效果时会短暂显示静态服务清单。
+- 直接进入或刷新首页会弹出 48 秒作品视频。站内返回、历史导航和指向具体内容的链接可直接浏览。首页个人介绍区可重播约 18.7 秒的原开场动画，也可直接打开 `/#intro` 或 `/zh-Hans/#intro`。开场逻辑在 `src/opening.js`，系统开启减少动态效果时会短暂显示静态服务清单。
 - `assets/opening.m4a` 从提供的录屏直接提取。进入动态开场时尝试有声播放，浏览器要求手势时可点画面开声。右下角按钮只控制声音。可运行 `python tests/opening.py` 和 `python tests/opening_audio.py` 检查两种自动播放策略及画面同步。
 - 首页以 Eric 的个人照片为背景。`assets/eric.webp` 是在用户提供的照片基础上用 AI 扩展的横向版本，人物和场景细节可能与原照略有不同。首页快捷联系方式由 `src/contact.mjs` 提供。首页和个人介绍页共用可拖动的网站改版对比和 `src/guides.mjs` 中的五篇本地化网站增长指南。
 - 个人介绍页使用 `sculpture.js` 提供 GPU 动画，`assets/anim*.mp4` 与 `mobile.mp4` 为预渲染版本。原版黑底作品是独立的 `assets/fold.mp4`。
 - 首页作品区、作品墙和询价参考共用 `src/portfolio.mjs` 中的 8 个演示站与 4 张 Kita GO 界面。只有顾客端外链到 Kita GO。其他三端使用原始截图，可放大查看。原站的 `/work/#demo-*` 书签会转到对应的功能体验页。
-- 首页 `#showreel` 在用户点击后加载 48 秒的 `assets/tour-{en,zh}.mp4` 和对应 WebVTT 字幕。两版使用真实项目截图和合成旁白，切换语言时保留播放进度。作品目录直接使用墙上的同一组图片，点击预览时才读取原图。
+- 首页弹窗、首屏播放按钮和 `#showreel` 共用 `src/home.js` 中的播放器。两版 `assets/tour-{en,zh}.mp4` 使用真实项目截图、音乐和合成旁白，配有 WebVTT 字幕。优先有声播放，若受限则静音播放并提示点按开声，若完全禁止自动播放则显示播放按钮。开声和切换语言保留进度。可运行 `python tests/welcome.py` 检查。作品目录直接使用墙上的同一组图片，点击预览时才读取原图。
 - 页眉、开场、页脚、浏览器图标和报价分享卡共用折叠 K 矢量文件 `assets/k.svg`。社交链接预览为 `assets/kitafold-share.png`。
 - `src/features.mjs`、`src/features.js`、`src/features.css` 和 `src/gallery.mjs` 实现「功能体验」。保留 `/lab/` 网址，支持 `#demo-book`、`#demo-shop`、`#demo-landing`、`#demo-corporate` 和 `#demo-seo`。另有海报、任务看板和动效控制。预约与下单仅在本地演示，商品单价由访客选填，和服务报价相互独立。导出的日历文件仅代表下载时的模拟预约。
 - 首页和服务页的 `#self-check` 由 `src/self-check.mjs`、`src/check-copy.mjs` 和 `src/self-check.js` 提供。回答仅在当前标签页的 sessionStorage 保存问题编号和选项。访客可复制或下载建议，点击 WhatsApp 后仅预填问题标题。关闭 JavaScript 后可以展开查看两种答案的建议。

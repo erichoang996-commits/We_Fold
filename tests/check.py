@@ -27,6 +27,8 @@ with sync_playwright() as p:
         for route in routes+(regional if lang in editions else []):
             path=('' if lang=='en' else lang+'/')+route
             t.goto(site+path)
+            if not route:
+                t.click('dialog[open] #close')
             t.evaluate('document.fonts.ready')
             assert t.locator('html').get_attribute('lang')==lang
             assert t.locator('h1').count()==1

@@ -40,6 +40,8 @@ def check(browser):
     context.route('**/*', intercept)
     page.on('response', inspect)
     page.goto(SITE, wait_until='domcontentloaded', timeout=30000)
+    page.wait_for_selector('dialog[open] .reel video', timeout=15000)
+    page.click('dialog[open] #close')
     page.wait_for_selector('#analytics-choice', timeout=25000)
     assert page.locator('head > script[src*="googletagmanager.com/"]').count() == 1
     assert not events, 'Unexpected collection before opt-in'

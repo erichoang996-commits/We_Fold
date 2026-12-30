@@ -12,6 +12,7 @@ def load(browser, **options):
     tab.set_default_timeout(5500)
     tab.goto(site)
     tab.locator('#intro').wait_for(state='hidden', timeout=24000)
+    tab.click('dialog[open] #close')
     tab.wait_for_function("!!document.querySelector('.pointer')")
     return tab
 

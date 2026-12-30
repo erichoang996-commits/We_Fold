@@ -1,4 +1,4 @@
-"""Check the opening on fresh visits, including real input and actual elapsed playback."""
+"""Check the on-demand studio opening with real input and elapsed playback."""
 from os import getenv
 from playwright.sync_api import sync_playwright
 
@@ -16,7 +16,7 @@ with sync_playwright() as pw:
         page.evaluate('document.fonts.ready')
         return page
 
-    phone = visit('zh-Hans/',390,844)
+    phone = visit('zh-Hans/#intro',390,844)
     assert phone.is_visible('#intro') and not phone.locator('#intro :is(a,button,input):not(.opening-audio)').count()
     assert phone.locator('#intro button.opening-audio').count()==1
     assert phone.locator('main').evaluate('el=>el.inert')
@@ -61,15 +61,15 @@ with sync_playwright() as pw:
     assert phone.evaluate('!document.querySelector("[inert]") && !document.documentElement.dataset.opening')
     phone.click('#menu')
     assert phone.is_visible('#nav')
-    phone.reload()
-    assert not phone.is_visible('#intro')
+    phone.goto(site+'zh-Hans/')
+    assert phone.is_visible('dialog[open] .reel') and not phone.is_visible('#intro')
     phone.goto(site)
     assert not phone.is_visible('#intro')
     phone.goto(site+'#intro')
     phone.reload()
     assert phone.is_visible('#intro')
     phone.close()
-    print('Six services, real-time playback, no skip, brand, release, session and replay OK',flush=True)
+    print('Six services, real-time playback, no skip, brand, release, welcome film and replay OK',flush=True)
 
     for path in ['#self-check','zh-Hans/#projects','work/','quote/']:
         p=visit(path,1280,720)
@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     p=visit('',1280,720,java_script_enabled=False)
     assert not p.is_visible('#intro') and p.is_visible('main')
     p.close()
-    p=visit('zh-Hans/',320,568,reduced_motion='reduce')
+    p=visit('zh-Hans/#intro',320,568,reduced_motion='reduce')
     assert p.is_visible('.opening-summary') and p.locator('.opening-summary div:visible').count()==6
     assert not p.is_visible('.opening-action')
     p.keyboard.press('Escape')
@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     assert len(locales)==15
     p.close()
 
-    p=visit('',1440,850)
+    p=visit('#intro',1440,850)
     p.add_init_script("""Object.defineProperty(window,'sessionStorage',{get(){throw Error('Unavailable')}})""")
     for locale in locales:
         p.goto(site+('' if locale=='en' else locale+'/')+'#intro')

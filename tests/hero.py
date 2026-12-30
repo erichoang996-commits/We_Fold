@@ -15,6 +15,7 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(site+path)
         page.locator('#intro').wait_for(state='hidden', timeout=24000)
+        page.click('dialog[open] #close')
         page.evaluate("document.fonts.ready")
         assert page.inner_text('#welcome') == 'Hi, I’m Eric.'
         assert 'SEO' in page.inner_text('.hero-copy p')
