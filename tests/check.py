@@ -65,8 +65,8 @@ with sync_playwright() as p:
                 assert images==[site+'assets/portfolio/'+e['cover'] for e in portfolio]
             for raw,href in t.locator('a[href]').evaluate_all('els=>els.map(el=>[el.getAttribute("href"),el.href.split(/[?#]/)[0]])'):
                 if route=='work/' and raw in external:continue
-                if href=='https://wa.me/601137952214' and route.startswith('industries/'):continue
-                if href in ('mailto:Sales@kitafold.com','https://wa.me/601137952214'):
+                if href=='https://wa.me/601128347635' and route.startswith('industries/'):continue
+                if href in ('mailto:Sales@kitafold.com','https://wa.me/601128347635'):
                     assert route in ('','contact/','privacy/'), (path,href)
                     continue
                 assert href.startswith(site) and (root/href[len(site):]).exists(),href

@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         site = base + ('' if lang == 'en' else lang + '/')
         tab.goto(site)
         tab.evaluate('document.fonts.ready')
-        assert tab.get_attribute('.hero-actions .under','href')=='https://wa.me/601137952214'
+        assert tab.get_attribute('.hero-actions .under','href')=='https://wa.me/601128347635'
         assert tab.get_attribute('.hero-actions .pill','href').endswith('quote/index.html')
         for w,h in [(320,568),(390,844),(768,1024),(820,800),(1024,768),(1280,720),(1440,900)]:
             tab.set_viewport_size(dict(width=w,height=h))

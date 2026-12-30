@@ -103,7 +103,7 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
         p.click('.brief-privacy a')
         assert 'FormSubmit' in p.inner_text('.data-notice') and '{provider}' not in p.inner_text('main')
         p.click('.footer-links a[href*="contact/"]')
-        assert p.get_attribute('.reach .pill','href')=='https://wa.me/601137952214'
+        assert p.get_attribute('.reach .pill','href')=='https://wa.me/601128347635'
         assert p.get_attribute('.reach-info > .under','href')=='mailto:Sales@kitafold.com'
         p.click('.reach-quote a[href*="process/"]')
         assert p.locator('.steps-guide li').count()==4 and 'US$388.00' in p.inner_text('.process-example')

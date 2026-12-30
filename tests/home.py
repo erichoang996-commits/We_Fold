@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         p.locator('#intro').wait_for(state='hidden', timeout=24000)
         p.evaluate('document.fonts.ready')
         if not touch:
-            assert p.locator('.hello a').get_attribute('href') == 'https://wa.me/601137952214'
+            assert p.locator('.hello a').get_attribute('href') == 'https://wa.me/601128347635'
             p.click('.hello button')
             assert not p.is_visible('.hello')
         p.click('.watch')

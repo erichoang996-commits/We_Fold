@@ -69,7 +69,7 @@ with sync_playwright() as pw, TemporaryDirectory() as temp:
     assert p.text_content('[data-issue=lead] [data-route=yes] p') not in plan.inner_text()
     wa=urlparse(share_target(p, '[data-discuss]'))
     text=parse_qs(wa.query)['text'][0]
-    assert wa.netloc=='wa.me' and wa.path=='/601137952214'
+    assert wa.netloc=='wa.me' and wa.path=='/601128347635'
     assert '没人询价' in text and '购物车' in text and 'keep my draft' not in text
     p.context.grant_permissions(['clipboard-write','clipboard-read'])
     plan.locator('[data-copy]').click()

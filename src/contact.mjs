@@ -2,7 +2,7 @@
 const email = 'Sales@kitafold.com'
 export const businessContact = {
   email,
-  whatsapp: '601137952214',
+  whatsapp: '601128347635',
   inquiry: 'https://formsubmit.co/ajax/' + email,
 }
 

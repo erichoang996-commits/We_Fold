@@ -81,7 +81,7 @@ with sync_playwright() as pw:
         p.click('.kit-action')
         expect(p.locator('.kit-receipt')).to_contain_text('16:00')
         link=unquote(p.locator('#kit-discuss').get_attribute('href'))
-        assert link.startswith('https://wa.me/601137952214?text=') and '601111111111' not in link and 'Orchid' not in link
+        assert link.startswith('https://wa.me/601128347635?text=') and '601111111111' not in link and 'Orchid' not in link
         p.click('#kit-plan')
         choose(p,False)
         p.goto(root+'lab/#demo-book')

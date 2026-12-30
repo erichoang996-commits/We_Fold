@@ -112,7 +112,7 @@ test('approved gross USD rates cover every quote item and already include tax', 
   )
 })
 test('business contacts and approved public endpoints', () => {
-  assert.equal(businessContact.whatsapp, '601137952214')
+  assert.equal(businessContact.whatsapp, '601128347635')
   assert.equal(inquiryProvider(url), 'FormSubmit')
   assert.equal(inquiryProvider('https://formspree.io/f/abc123'), 'Formspree')
   for (const endpoint of [
@@ -124,7 +124,7 @@ test('business contacts and approved public endpoints', () => {
   ])
     assert.throws(() => inquiryProvider(endpoint))
   assert.equal(contactType('a@b.co'), 'email')
-  assert.equal(contactType('+60 11-3795 2214'), 'phone')
+  assert.equal(contactType('+60 11-2834 7635'), 'phone')
   for (const s of ['123', 'a@b', 'abc\n@x.com', '+123xxx4567']) assert.equal(contactType(s), '')
 })
 test('an explicit submission includes contact, estimate, monthly charges, and the quote reference', async () => {

@@ -105,7 +105,7 @@ with TemporaryDirectory() as temp, sync_playwright() as pl:
         assert data['email']=='hello@example.com' and data['Website']=='business'
         assert data['One-time estimate']=='USD 516.14' and data['Monthly estimate']=='USD 108.00'
         wa=urlparse(share_target(p, '#review-wa'))
-        assert wa.netloc=='wa.me' and wa.path=='/601137952214'
+        assert wa.netloc=='wa.me' and wa.path=='/601128347635'
         message=parse_qs(wa.query)['text'][0]
         assert message==data['Reference']+'\n'+data['Customer estimate and brief']
         assert message.count('KENNY STORE')==1

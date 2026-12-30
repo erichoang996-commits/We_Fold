@@ -48,14 +48,15 @@ import {
   unitQuote,
 } from './pricing.mjs'
 const demo = process.argv.includes('--demo')
+const hosted = process.argv.includes('--public')
 if (demo && process.env.CI) throw Error('Test rates are disabled for deployments')
 const config = demo ? (await import('./tests/example.mjs')).example() : load().output
 if (!demo) {
-  config.whatsapp ||= businessContact.whatsapp
+  // Public forms must use the same inbox as the site's direct links.
+  if (hosted || !config.whatsapp) config.whatsapp = businessContact.whatsapp
   config.inquiry ||= businessContact.inquiry
 }
 const dataDir = demo ? 'demo-dist' : 'dist'
-const hosted = process.argv.includes('--public')
 const template = readFileSync('index.html', 'utf8')
 const openingScript = readFileSync('src/opening.js', 'utf8')
 const primary = ['work', 'services', 'lab', 'pricing', 'studio']

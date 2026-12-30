@@ -118,7 +118,7 @@ jobs:
           const page = await response.text()
           const {config} = JSON.parse(page.match(/<script type="application\/json" id="state">(.*?)<\/script>/s)[1])
           assert.ok(!config.demo && !page.includes('class="test-strip"'))
-          assert.equal(config.whatsapp,'601137952214')
+          assert.equal(config.whatsapp,'601128347635')
           assert.ok(page.includes('data-ga="G-R8XEL5Q5TQ"'))
           const head = page.split('</head>')[0]
           assert.equal(head.split('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRD95GT2"').length, 2)

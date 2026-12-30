@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         assert page.locator('.hero-scene img').evaluate('img=>img.naturalWidth>0')
         assert not page.locator('.stage,.hero video,.feature video').count()
         assert page.locator('.hero-contact a').evaluate_all('nodes=>nodes.map(n=>n.href)') == [
-            'mailto:Sales@kitafold.com','https://wa.me/601137952214']
+            'mailto:Sales@kitafold.com','https://wa.me/601128347635']
         assert page.locator('.about-link').bounding_box()['y'] > page.locator('header').bounding_box()['height']
         assert page.locator('.hero').bounding_box()['height'] <= height+1
         assert page.locator('body').evaluate('el=>el.scrollWidth<=innerWidth')

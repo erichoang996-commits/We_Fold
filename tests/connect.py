@@ -55,7 +55,7 @@ with sync_playwright() as pw:
             t.check('.connect-consent input')
             t.click('[data-chat]')
             chat=unquote(t.evaluate('window.testChat'))
-            assert chat.startswith('https://wa.me/601137952214?text=') and 'A local test' in chat
+            assert chat.startswith('https://wa.me/601128347635?text=') and 'A local test' in chat
             t.click('[data-deliver]')
             t.wait_for_selector('#connect-status[data-error]')
             assert len(requests)==count+1
